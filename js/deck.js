@@ -535,7 +535,7 @@ const SLIDE_VER = { 29: 2, 43: 2, 37: 3, 16: 4, 18: 4, 19: 3, 22: 2, 23: 2, 24: 
 // 이전 메모: // 16쪽 CASE FILE 단서카드 지급 수정본 (2026-11-01) · 18쪽 단서 카드 안내, 30쪽 탈출 실패 (Data/이미지_03·01), 19쪽 단서카드 지급 (Data/이미지_09) (2026-11-04)
 // 요청사항24 24-10 (2026-11-19): 웹앱 쪽 · 41쪽(원 그래프) = 메인 화면 캡처본 (media/slides/cap-<쪽 이름>.webp, 1920×1080 을 960×540 으로). 영상 단계 쪽은 빼고 영상의 작은 그림 그대로
 // 보조 화면 「현재 화면」 · 「▶ 다음 화면」 · 목차의 작은 그림이 씀. 메인 화면 배치나 글이 바뀌면 다시 찍고 CAP_VER 를 올림
-const CAP_VER = 4; // 요청사항27 (2026-11-30): 30장 모두 다시 찍음 (27-1 로 쪽 수 102 · 27-16 효과음 버튼 · 27-22 수첩 · 27-23 학생 화면 · 27-26 결과 돌아보기) // 26-4 (2026-11-22): 학생이 패드를 쓰는 쪽 19장을 새 배치(왼쪽 학생 화면 · 오른쪽 안내말과 학생 수)로 다시 찍음
+const CAP_VER = 5; // 요청사항28 28-10 (2026-12-02): 맨 위 바 효과음 스위치로 30장 다시 찍음 // 요청사항27 (2026-11-30): 30장 모두 다시 찍음 (27-1 로 쪽 수 102 · 27-16 효과음 버튼 · 27-22 수첩 · 27-23 학생 화면 · 27-26 결과 돌아보기) // 26-4 (2026-11-22): 학생이 패드를 쓰는 쪽 19장을 새 배치(왼쪽 학생 화면 · 오른쪽 안내말과 학생 수)로 다시 찍음
 const deckHasCap = (e) => (typeof APP_SLOTS !== "undefined" && APP_SLOTS[e] && APP_SLOTS[e]?.stage?.step !== "video") || (typeof R39_ENTRY !== "undefined" && String(e) === String(R39_ENTRY));
 const deckCapSrc = (e) => `./media/slides/cap-${String(e).replace(/:/g, "-")}.webp?v=${CAP_VER}`;
 const deckSlideSrc = (n) => (SLIDE_EXTRA[n] ? `./media/slides/${SLIDE_EXTRA[n].file}` : `./media/slides/slide-${pad2(n)}.webp${SLIDE_VER[n] ? `?v=${SLIDE_VER[n]}` : ""}`);
@@ -1085,7 +1085,8 @@ function deckRender() {
 }
 
 // 요청사항27 27-16 (2026-11-30): 효과음만 끄고 켜는 버튼 (sound.js sfxOff). 끄면 지금 울리는 효과음도 바로 끊음
-const deckSfxBtn = () => { const off = localStorage.getItem(SFX_OFF_KEY) === "1"; return `<button class="deck-btn alt sfx-btn${off ? " off" : ""}" onclick="deckSfxToggle(this)" title="${off ? "효과음을 다시 켭니다" : "효과음만 끕니다 (영상 소리는 그대로)"}">효과음 ${off ? "끔" : "켬"}</button>`; };
+// 요청사항28 28-10 (2026-12-02): 글 「효과음」 + 밀어 켜는 스위치 (켬 = 동그라미 오른쪽 · 초록, 끔 = 왼쪽 · 회색). 글을 눌러도 같음
+const deckSfxBtn = () => { const off = localStorage.getItem(SFX_OFF_KEY) === "1"; return `<button class="deck-btn alt sfx-btn${off ? " off" : ""}" role="switch" aria-checked="${!off}" onclick="deckSfxToggle(this)" title="${off ? "효과음을 다시 켭니다" : "효과음만 끕니다 (영상 소리는 그대로)"}">효과음<i class="sfx-sw" aria-hidden="true"></i></button>`; };
 function deckSfxToggle(btn) {
   const off = localStorage.getItem(SFX_OFF_KEY) !== "1";
   localStorage.setItem(SFX_OFF_KEY, off ? "1" : "0");
