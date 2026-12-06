@@ -6106,16 +6106,16 @@ body.deck-on:not(.monitor-on) .tv-stage > .tv-slide.html:not(.mid) {
   92% { transform:translate(var(--sx), var(--sy)) scale(var(--sc)); opacity:1; box-shadow:0 0 30px rgba(82,217,255,.7); }
   100% { transform:translate(var(--sx), var(--sy)) scale(var(--sc)); opacity:0; }
 }
-/* 요청사항21 21-26: 작아지는 동안 색이 빠져 흑백, 칸 안에 흑백으로 남음 (위 keyframes 대신 shrink-in2) */
+/* 요청사항21 21-26: 작아지며 칸 안에 남음 (위 keyframes 대신 shrink-in2) · 31-6: 흑백 대신 차츰 어두워짐(불 꺼진 느낌) */
 .shrink-page .shrink-in { animation-name:shrink-in2; }
 @keyframes shrink-in2 {
-  0%, 55% { transform:translate(0, 0) scale(1); filter:grayscale(0) brightness(1); clip-path:polygon(0 0, 100% 0, 100% 0, 100% 100%, 100% 100%, 0 100%, 0 100%, 0 0); box-shadow:0 0 0 rgba(0,0,0,0); }
-  92% { transform:translate(var(--sx), var(--sy)) scale(var(--sc)); filter:grayscale(1) brightness(.6); box-shadow:0 0 30px rgba(82,217,255,.7); clip-path:var(--cut); }
-  100% { transform:translate(var(--sx), var(--sy)) scale(var(--sc)); filter:grayscale(1) brightness(.6); box-shadow:0 0 0 rgba(0,0,0,0); clip-path:var(--cut); }
+  0%, 55% { transform:translate(0, 0) scale(1); filter:saturate(1) brightness(1); clip-path:polygon(0 0, 100% 0, 100% 0, 100% 100%, 100% 100%, 0 100%, 0 100%, 0 0); box-shadow:0 0 0 rgba(0,0,0,0); }
+  92% { transform:translate(var(--sx), var(--sy)) scale(var(--sc)); filter:saturate(.7) brightness(.45); box-shadow:0 0 30px rgba(82,217,255,.7); clip-path:var(--cut); }
+  100% { transform:translate(var(--sx), var(--sy)) scale(var(--sc)); filter:saturate(.7) brightness(.45); box-shadow:0 0 0 rgba(0,0,0,0); clip-path:var(--cut); }
 }
 .shrink-page .shrink-back { position:absolute; background:#0b0d12; opacity:0; animation:shrink-back .3s ease 1.5s both; pointer-events:none; }
 @keyframes shrink-back { to { opacity:1; } }
-.shrink-page.still .shrink-in { animation:none; transform:translate(var(--sx), var(--sy)) scale(var(--sc)); filter:grayscale(1) brightness(.6); clip-path:var(--cut); } /* 요청사항22 22-3: 회색 = 흑백 + 밝기 60% */
+.shrink-page.still .shrink-in { animation:none; transform:translate(var(--sx), var(--sy)) scale(var(--sc)); filter:saturate(.7) brightness(.45); clip-path:var(--cut); } /* 요청사항31 31-6: 불 꺼진 모습 = 색은 남기고 채도 70% · 밝기 45% (전: 22-3 흑백 + 밝기 60%) · slide-40c.webp 칸도 같은 값 */
 /* 22-3: 칸 모서리가 깎여 있어 판과 회색 그림도 같은 크기로 깎음 (--cx, --cy = deck.js shrinkMarkup) */
 .shrink-page { --cut:polygon(var(--cx, 0%) 0, calc(100% - var(--cx, 0%)) 0, 100% var(--cy, 0%), 100% calc(100% - var(--cy, 0%)), calc(100% - var(--cx, 0%)) 100%, var(--cx, 0%) 100%, 0 calc(100% - var(--cy, 0%)), 0 var(--cy, 0%)); }
 .shrink-page .shrink-back { clip-path:var(--cut); }
@@ -7086,24 +7086,6 @@ body.demo-pick #app::-webkit-scrollbar-track { background:#0b1a30; }
 .tut-pd .pd-btns { display:flex; justify-content:flex-end; gap:.5cqw; margin-top:1cqw; }
 .tut-pd .pd-btns span { padding:.35cqw 1.1cqw; border:.08cqw solid #c4c7cc; border-radius:.3cqw; font-size:1cqw; color:#1a73e8; }
 .tut-pd .pd-btns span.ok { background:#1a73e8; border-color:#1a73e8; color:#fff; }
-/* 29-16 단서카드 앞뒷면 · 접기 · 이름표 */
-.tut-duplex, .tut-folded { display:flex; gap:1.6cqw; justify-content:center; align-items:flex-start; }
-.tut-duplex figure, .tut-folded figure { margin:0; flex:1; }
-.tut-big .tut-duplex img { width:100%; background:#fff; }
-.tut-duplex figcaption, .tut-folded figcaption { margin-top:.4cqw; font-size:1.3cqw; font-weight:900; color:#ffd84a; }
-.tut-fold { position:relative; width:62%; aspect-ratio:1100 / 778; margin:1cqw auto 2cqw; perspective:120cqw; }
-.tut-fold .tf-under { position:absolute; top:0; bottom:0; left:50%; right:0; border:.08cqw solid #b9c4d3; background:#f4f6fa; transform:translate(calc(var(--n) * .9cqw), calc(var(--n) * -.9cqw)); }
-.tut-fold .tf-under::before { content:""; position:absolute; top:-.08cqw; bottom:-.08cqw; right:100%; width:100%; border:inherit; background:inherit; transform-origin:right center; animation:tfFold 3s ease-in-out infinite; } /* 겹친 종이도 함께 접힘 */
-.tut-fold .tf-sheet { position:absolute; inset:0; }
-.tf-half, .tf-half b, .tf-pg { background-size:200% 100%; background-repeat:no-repeat; background-color:#fff; }
-.tut-fold .tf-half { position:absolute; top:0; bottom:0; width:50%; }
-.tut-fold .tf-half.r { right:0; box-shadow:-.2cqw 0 .6cqw rgba(0,0,0,.25); }
-.tut-fold .tf-half.l { left:0; transform-origin:right center; animation:tfFold 3s ease-in-out infinite; }
-.tut-fold .tf-half b { position:absolute; inset:0; }
-.tut-fold .tf-half b.bk { display:none; }
-@keyframes tfFold { 0%, 20% { transform:scaleX(1); filter:none; } 60%, 90% { transform:scaleX(0); filter:brightness(.6); } 100% { transform:scaleX(1); filter:none; } } /* 왼쪽 반(4쪽)이 가운데 접는 선 뒤로 접혀 들어감 */
-.tut-folded figure { flex:0 0 26%; }
-.tut-folded .tf-pg { aspect-ratio:550 / 778; box-shadow:0 .3cqw 1cqw rgba(0,0,0,.5); outline:.25cqw solid #ffd84a; }
 /* 29-24 연습용 새 창 */
 .tut-big.win { width:60%; }
 .tut-win { border:.15cqw solid #7fe3ff; border-radius:.5cqw; overflow:hidden; background:#0b1a30; }
@@ -7125,3 +7107,64 @@ body.demo-pick #app::-webkit-scrollbar-track { background:#0b1a30; }
 .tut-sum .join-count { margin:.3cqw 0 0; font-size:1.3cqw; }
 .tut-sum small { font-size:.95cqw; color:#9fb6cc; }
 .nb27 .tv5-say.wrap u { white-space:normal; } /* 29-8: 12자 넘는 안내말(예: 「지금부터 수사를 시작하세요」)은 예전처럼 두 줄 */
+/* 요청사항30 30-3 (2026-12-06): 쪽 번호 = 늘 「목차」 바로 왼쪽. 웹앱 쪽의 단계 이름은 쪽 번호 왼쪽, 도전 1 · 2 · 3 스티커는 왼쪽 방 코드 옆 그대로 */
+body.deck-on:not(.deck-slide) .deck-pos { margin-left:0; }
+.deck-bar .deck-head { display:contents; }
+.deck-bar .deck-head-t { margin-left:auto; margin-right:-6px; font-weight:700; color:#7dd3fc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.deck-bar .deck-head-t::after { content:" ·"; }
+/* 요청사항30 30-2 (2026-12-06): 「수사 안내」 수첩 안 글씨체 = 학교안심 받아쓰기 B (교육저작권지원센터, OFL) · 버튼(.tv5-act)과 그 아래 알림 글(.nb-go · .nb-warn)은 그대로 */
+@font-face { font-family:"Hakgyoansim Badasseugi B"; src:url("../media/fonts/HakgyoansimBadasseugi-B.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
+.nb27 .nb-cover, .nb27 .tv5-say, .nb27 .tv5-tx, .nb27 .tv5-n { font-family:"Hakgyoansim Badasseugi B", Arial, "Noto Sans KR", sans-serif; font-synthesis:none; }
+/* 요청사항30 30-5: 단서카드 접기 (펼친 2쪽 · 3쪽 → 오른쪽 반이 접혀 겉에 4쪽 → 뒤집어 1쪽) · 30-4: 겹쳐 접은 묶음에서 바깥쪽 카드부터 빠짐 */
+.f3-p, .sk { background-size:200% 100%; background-repeat:no-repeat; background-color:#fff; }
+.tut-f3 { padding:1cqw 0 .4cqw; }
+.f3-card { position:relative; width:56%; aspect-ratio:1100 / 778; margin:0 auto; }
+.f3-p { position:absolute; top:0; bottom:0; width:50%; box-shadow:0 .3cqw 1cqw rgba(0,0,0,.5); transition:transform .6s ease-in-out; }
+.f3-p b { position:absolute; left:50%; bottom:.6cqw; transform:translateX(-50%); padding:.15cqw .8cqw; border-radius:.4cqw; background:#ffd84a; color:#1c1611; font-size:1.5cqw; font-weight:900; }
+.f3-p.l { left:0; }
+.f3-p.r { left:50%; transform-origin:left center; }
+.f3-p.o4, .f3-p.o1 { left:0; transform:scaleX(0); outline:.25cqw solid #ffd84a; }
+.f3-p.o4 { transform-origin:right center; transition-delay:.6s; }
+.f3-p.o1 { transition-delay:0s; }
+.tut-f3[data-s="2"] .f3-p.r, .tut-f3[data-s="3"] .f3-p.r { transform:scaleX(0); }
+.tut-f3[data-s="2"] .f3-p.o4 { transform:scaleX(1); }
+.tut-f3[data-s="3"] .f3-p.o4 { transform-origin:center; transition-delay:0s; transition-duration:.35s; }
+.tut-f3[data-s="3"] .f3-p.o1 { transform-origin:center; transform:scaleX(1); transition-delay:.35s; transition-duration:.35s; }
+.tut-f3[data-s="3"] .f3-p.l { opacity:0; }
+.tut-f3[data-s="2"] .f3-p.l b { opacity:0; }
+.tut-f3.rs .f3-p { transition:none !important; }
+.f3-cap { position:relative; height:2.4cqw; margin:.8cqw 0 0; font-size:1.6cqw; font-weight:900; color:#ffd84a; }
+.f3-cap span { position:absolute; inset:0; opacity:0; transition:opacity .3s; }
+.tut-f3[data-s="1"] .c1, .tut-f3[data-s="2"] .c2, .tut-f3[data-s="3"] .c3 { opacity:1; }
+.tut-stack { position:relative; height:28cqw; }
+.sk-pile { position:absolute; left:22%; top:1.5cqw; width:17cqw; aspect-ratio:550 / 778; }
+.sk { position:absolute; inset:0; outline:.08cqw solid #9aa6b8; box-shadow:0 .2cqw .5cqw rgba(0,0,0,.35); }
+.sk.n6 { transform:translate(1.5cqw, 1.5cqw); } .sk.n5 { transform:translate(1.2cqw, 1.2cqw); } .sk.n4 { transform:translate(.9cqw, .9cqw); }
+.sk.n3 { transform:translate(.6cqw, .6cqw); animation:skOut3 6s ease-in-out infinite; }
+.sk.n2 { transform:translate(.3cqw, .3cqw); animation:skOut2 6s ease-in-out infinite; }
+.sk.n1 { animation:skOut1 6s ease-in-out infinite; outline:.25cqw solid #ffd84a; }
+.sk-to { position:absolute; right:14%; top:45%; padding:.5cqw 1.2cqw; border:.15cqw dashed #ffd84a; border-radius:.6cqw; font-size:1.6cqw; font-weight:900; color:#ffd84a; }
+@keyframes skOut1 { 0%, 8% { transform:none; opacity:1; } 24% { transform:translate(34cqw, 2cqw) rotate(6deg); opacity:1; } 28%, 94% { transform:translate(34cqw, 2cqw) rotate(6deg); opacity:0; } 100% { transform:none; opacity:0; } }
+@keyframes skOut2 { 0%, 33% { transform:translate(.3cqw, .3cqw); opacity:1; } 49% { transform:translate(34cqw, 2cqw) rotate(6deg); opacity:1; } 53%, 94% { transform:translate(34cqw, 2cqw) rotate(6deg); opacity:0; } 100% { transform:translate(.3cqw, .3cqw); opacity:0; } }
+@keyframes skOut3 { 0%, 58% { transform:translate(.6cqw, .6cqw); opacity:1; } 74% { transform:translate(34cqw, 2cqw) rotate(6deg); opacity:1; } 78%, 94% { transform:translate(34cqw, 2cqw) rotate(6deg); opacity:0; } 100% { transform:translate(.6cqw, .6cqw); opacity:0; } }
+/* 30-12: 브리핑 끝 · 더 알아보기 카드 (버튼 여러 개) · 30-7: 누를 곳 안의 넣을 숫자 */
+.tut-gos { display:flex; gap:1.2cqw; justify-content:center; flex-wrap:wrap; }
+.tut-more { display:grid; grid-template-columns:repeat(3, 1fr); gap:1cqw; width:70%; }
+.tut-mi { padding:1.1cqw .8cqw; border:.15cqw solid #36c8ff; border-radius:.8cqw; background:#0b2236; color:#fff; font:inherit; font-size:1.6cqw; font-weight:800; cursor:pointer; }
+.tut-mi:hover { background:#11405e; }
+.tut-mi.seen { border-color:#4b6a85; color:#9fb6cc; }
+.tut-hot.tx { display:flex; align-items:center; padding-left:.6cqw; }
+.tut-hot.tx { container-type:size; }
+.tut-hot.tx span { font-size:62cqh; line-height:1; font-weight:900; letter-spacing:.1em; color:#ffd84a; text-shadow:0 0 .6cqw rgba(255,216,74,.8); } /* 칸 높이에 맞춤 */
+.tut-hot.tx:not(.tut-on) span { display:none; }
+/* 요청사항31 31-3: 47쪽 상자가 나올 때 0.5초 지직거림 (그 상자 자리만, 빨강 · 청록 어긋남) */
+.steps-page .step-band.gl { animation:stepGl .5s steps(1, end) both; }
+@keyframes stepGl {
+  0% { opacity:1; transform:translate(-10px, 0); filter:drop-shadow(-8px 0 rgba(255,40,80,.9)) drop-shadow(8px 0 rgba(0,240,255,.9)) brightness(1.4); }
+  15% { transform:translate(8px, 2px) skewX(4deg); filter:drop-shadow(6px 0 rgba(255,40,80,.9)) drop-shadow(-6px 0 rgba(0,240,255,.9)); opacity:.6; }
+  30% { transform:translate(-6px, -1px); filter:drop-shadow(-5px 0 rgba(255,40,80,.8)) drop-shadow(5px 0 rgba(0,240,255,.8)) contrast(1.6); opacity:1; }
+  45% { transform:translate(5px, 0) skewX(-3deg); opacity:.4; }
+  60% { transform:translate(-3px, 1px); filter:drop-shadow(3px 0 rgba(255,40,80,.7)) drop-shadow(-3px 0 rgba(0,240,255,.7)); opacity:1; }
+  80% { transform:translate(2px, 0); filter:none; }
+  100% { transform:none; filter:none; opacity:1; }
+}

@@ -56,7 +56,9 @@ const DECK_ORDER = [
   37, // Data/이미지_21 「사람은 처음 가진 생각을 잘 안 바꾸려 한다」(LIFE 하트 2개)로 교체 (29번)
   "37a", "37b", // Data/이미지_22 「보고 싶은 것만 보고…」 · 이미지_23 「이런 현상을 뭐라고 할까?」 (29번)
   38, // 「확증편향」 뜻: 지직거림 + 경고음 + 「영상으로 알아보기」 버튼 (30번)
+  "t54a", // 요청사항32 32-2 (2026-12-06): 영상 앞 새 쪽 = Data/이미지_86 「확증편향의 위험성과 극복 방법을 영상을 통해 자세히 알아봅시다.」 (「영상으로 알아보기」는 38 에서 이 쪽으로)
   "36a", // 유튜브 영상 칸 0:25~2:13 (30번 · 요청사항7 7-6) — SLIDE_YT
+  "t54b", // 요청사항32 32-1 (2026-12-06): 영상 뒤 새 쪽 = Data/이미지_85 「첫 번째 정답 획득! 함정의 정체: 확증편향」
   // 2026-11-10 요청사항7 7-7: 49 → 50 영상 → 51 영상(예전 52쪽) → 52 질문(예전 51쪽) → 53 멈추다
   // 요청사항21 21-19 · 21-20 (2026-11-17): 55쪽(t54a)을 지우고 차례를 36a(영상) → 38c → t52a → 40a(영상)로 → 전체 100쪽
   // 요청사항25 25-7 (2026-11-22): 54쪽 · 55쪽 맞바꿈 → 53쪽 영상, 54쪽 38a, 55쪽 38c, 56쪽 영상(40a)
@@ -161,7 +163,7 @@ const SLIDE_GLITCH = new Set([30, 38]); // 38 = 50쪽 「확증편향」 뜻 (20
 // 2026-11-10 요청사항7 7-8: 그림 위 버튼은 없애고, 그 쪽에서는 화면 오른쪽 ▶ 가 「영상으로 알아보기 ▶」 넓은 버튼으로 바뀌고 살짝 빛남 (누르는 동작은 ▶ 와 같음)
 // 49쪽(38) → 50쪽 영상, 56쪽(40d) → 57쪽 영상. 52쪽(38d)은 7-7 뒤 다음 쪽이 영상이 아니므로 보통 ▶
 const SLIDE_VIDBTN = {};
-const SLIDE_VIDNEXT = new Set([38, "38c", "40d"]); // 25-7: 영상(40a) 앞 쪽이 38a 에서 38c 로 // 23-12: 영상(40a) 앞 쪽이 t52a 에서 38a 로 // 요청사항21 21-20: 영상(40a) 앞 쪽이 38c 에서 t52a 로 // 요청사항13 13-14: 50쪽 영상(36a) 다음이 38c 그림이 되어 36a 대신 38c // 다음 쪽이 영상인 쪽(49 · 50 · 56쪽): ▶ 옆 설명 「영상으로 알아보기」 (요청사항10 10-13)
+const SLIDE_VIDNEXT = new Set(["t54a", "38c", "40d"]); // 32-2: 영상(36a) 앞 쪽이 38 에서 t54a 로 // 25-7: 영상(40a) 앞 쪽이 38a 에서 38c 로 // 23-12: 영상(40a) 앞 쪽이 t52a 에서 38a 로 // 요청사항21 21-20: 영상(40a) 앞 쪽이 38c 에서 t52a 로 // 요청사항13 13-14: 50쪽 영상(36a) 다음이 38c 그림이 되어 36a 대신 38c // 다음 쪽이 영상인 쪽(49 · 50 · 56쪽): ▶ 옆 설명 「영상으로 알아보기」 (요청사항10 10-13)
 // (2026-11-06) 확대는 16쪽 사본(16b) → 16a 로 옮김. 16 → 16b 는 그냥 넘어감
 // 16쪽 → 16-1쪽 (2026-11-04 세 번째 설계): ▶ 로 16-1쪽에 갈 때 16쪽의 01 상자(번호 배지~상자 아래, x 2~32% · y 25.5~83.5%)가
 // 화면 높이에 거의 꽉 차도록 0.6초 동안 확대된 뒤 0.3초 동안 어두워지며 사라지고(페이드 아웃), 이어서 16-1쪽이 0.5초 동안 나타남(페이드 인)
@@ -191,11 +193,9 @@ const SLIDE_TODO = {
   // "25c"(21-25) = 37쪽에 Data/이미지_68 이 들어가 지움 (2026-11-19)
   // 47쪽(35a) · 59쪽(t57a) 띠는 붙이지 않음: 요청사항22 22-1 · 22-2 로 새 그림이 옴 (전달 md 2026-11-17)
   // 37(49쪽, 21-25) = 요청사항25 25-6 으로 띠를 뗌 (그림은 그대로, 2026-11-22)
-  "38c": "21-25 · 맨 아랫줄 「콩이 사건에서는 어떤 오해가 생길 수 있었나요?」를 뺀 그림으로",
   // 요청사항27 (2026-11-30): 그림 안의 글을 바꿀 세 쪽 (새 그림 = Data/이미지_79 부터)
-  t17a: "27-18 · 큰 글 「모두가 하나의 결론에 도달해야만」을 「모두가 같은 결론에 도달해야만」으로",
-  18: "27-19 · 아래 붉은 띠 「시작 전 절대 열지 않기!」를 「시작 전 단서카드를 열지 않기!」로",
-  "19a": "27-20 · 아래 글 「다른 친구와 단서에 대한 내용을」을 「다른 탐정 친구와 단서에 대한 내용을」로",
+  // t17a(27-18) · 18(27-19) · "38c"(21-25) = 요청사항30 30-14: 새 그림(Data/이미지_79 · 80 · 81)이 와서 지움 (2026-12-06)
+  // "19a"(27-20) = 요청사항30 30-13: 그림을 고치지 않기로 해 띠를 뗌 (2026-12-06)
   // t41a(19-2) · t57b(19-3) = 그림이 와서 지움 (2026-11-15)
 };
 // 요청사항17 17-17 · 17-18 · 17-21 (2026-11-14): 그림이 아직 없는 새 쪽 = 어두운 빈 화면에 「슬라이드 제공 예정」 + 들어갈 내용 (그림이 오면 SLIDE_EXTRA 로 옮기고 여기서 지움)
@@ -207,7 +207,7 @@ const SLIDE_PENDING = {
 const SLIDE_GLOW = new Set(["t41a", "t39a"]); // 27-1: 39쪽 「02 영상 수사 시작」은 도착하면 바로 빛남
 // 요청사항27 27-13 (2026-11-30): 대사가 한 글자씩 나오는 쪽(4~13쪽) = 글자가 나오는 동안 ▶ 는 빛나지 않고, 마지막 글자가 나온 뒤 크게 빛남 (fxTypeStart)
 // 영상이 있는 쪽(15쪽 · 53 · 56 · 65쪽 유튜브 · 96쪽 CCTV · 99쪽) = 영상이 끝나면 크게 빛남. 8쪽 = 막대가 다 차면 (27-15). 빛나기 전에도 ▶ 는 누를 수 있음
-const deckGlowLater = (e) => (typeof SLIDE_FX !== "undefined" && SLIDE_FX[e]?.lines.some((l) => l.cuts)) || Boolean(SLIDE_BOOT[e]);
+const deckGlowLater = (e) => (typeof SLIDE_FX !== "undefined" && SLIDE_FX[e]?.lines.some((l) => l.cuts)) || Boolean(SLIDE_BOOT[e]) || Boolean(SLIDE_STEPS[e]); // 31-3: 상자가 다 나온 뒤 빛남 (◀로 돌아오면 다 보여 바로 빛남)
 function deckGlowNext() {
   const r = document.querySelector(".deck-sides .deck-side.right");
   if (!r || r.disabled || isAppEntry(deckEntry())) return;
@@ -236,9 +236,10 @@ const SLIDE_NOTICE = {
 };
 // 요청사항14 14-24: 66쪽(35)에서 ▶ → 쪽은 그대로, 지아강 메시지 (말풍선 → 「…」 1.5초 → 지아강이 보낸 「영상 보기」) → 「영상 보기」나 ▶ → 67쪽 영상. ◀ 로 돌아온 66쪽에서는 메시지 없이 바로 넘어감
 const SLIDE_PRE_MSG = { 35: { from: "지아강", body: "탐정님, 콩이를 찾아주셔서 감사합니다! 🐶💛", go: "영상 보기", thumb: "./media/opening/p49-greeting-first.webp?v=1" } }; // 24-2: thumb = 다음 쪽 영상의 첫 장면 (영상 미리보기 말풍선)
-// 2026-11-06 · ▶ 를 누를 때마다 한 줄씩 나타나는 쪽 (43쪽 = 이미지_19). bg = 줄과 구분선을 지운 그림, bands = 줄(과 그 위 구분선)의 위·아래 px
+// 2026-11-06 · ▶ 를 누를 때마다 한 줄씩 나타나는 쪽 (43쪽 = 이미지_19). bg = 줄과 구분선을 지운 그림 (31-3: 47쪽 = 상자 · 화살표를 지운 그림), bands(31-3부터 rects) = 줄(과 그 위 구분선)의 위·아래 px
 // 도착하면 첫 줄만 보임(예전 36쪽과 같음). ◀ 는 마지막 줄부터 하나씩 숨기고, 다 숨기면 앞 쪽으로. 뒤 쪽에서 ◀ 로 돌아오면 네 줄 모두 보임
-const SLIDE_STEPS = { 34: { bg: "p34-bg.webp?v=2", bands: [[190, 285], [285, 424], [424, 574], [574, 800]], shown: 1 } }; // 요청사항17 17-22 (2026-11-15): Data/이미지_46 으로 바꾸고 줄 자리를 다시 잼 (마지막 줄 = 분홍 두 줄)
+// 요청사항31 31-3 (2026-12-06): 47쪽 = Data/이미지_83. 도착하면 제목만, ▶마다 상자 하나씩(둘째 · 셋째 상자는 앞 화살표와 함께) 지직거리며. rects = 1600×900 [왼, 위, 오른, 아래]
+const SLIDE_STEPS = { 34: { bg: "p34-bg.webp?v=3", rects: [[58, 240, 529, 772], [529, 240, 1029, 772], [1029, 240, 1542, 772]], shown: 0 } }; // 요청사항17 17-22 (2026-11-15): Data/이미지_46 으로 바꾸고 줄 자리를 다시 잼 (마지막 줄 = 분홍 두 줄)
 let deckTimer = null;
 // 2026-11-06 (요청사항_메인 13·19번) 유튜브 영상 칸: id = 유튜브 영상 번호(주소의 v= 뒤), start·end = 구간(초). id 가 비어 있으면 빈 영상 칸
 // 도착하면 구간 처음부터 재생, 구간이 끝나면 멈춤, 영상을 누르면 일시정지 / 계속 (유튜브 플레이어 기본 동작). 수업 중 인터넷 연결 필요
@@ -491,11 +492,11 @@ const SLIDE_EXTRA = {
   "25b": { file: "slide-25b.webp", label: "25-2쪽" }, // Data/이미지_13 (6번)
   "25c": { file: "slide-25c.webp?v=3", label: "25-3쪽" }, // 2026-11-19 사용자 지시: 37쪽 = Data/이미지_68 「4개만 볼 수 있으므로 영상을 신중하게 선택하세요.」 · Data/이미지_14 (6번) · 요청사항20 20-17: Data/이미지_58
   "25d": { file: "slide-25d.webp?v=3", label: "25-4쪽" }, // 2026-11-19 사용자 지시: 38쪽 가운데 = Data/이미지_73 「첫 번째로 살펴볼 영상을 선택하세요.」 (이미지_68 은 37쪽으로) · Data/이미지_15 (6번)
-  "29a": { file: "slide-29a.webp?v=2", label: "29-1쪽" }, // Data/이미지_18 「멈추고 내 생각 확인하기」 (12번) · 요청사항21 21-30: Data/이미지_66
+  "29a": { file: "slide-29a.webp?v=3", label: "29-1쪽" }, // 요청사항31 31-6: Data/이미지_82 「SKILL 01 | 멈추기」 // Data/이미지_18 「멈추고 내 생각 확인하기」 (12번) · 요청사항21 21-30: Data/이미지_66
   "36a": { file: "slide-36a.webp", label: "36-1쪽" }, // 빈 쪽: 확증편향 영상 자리 (13번)
   "40a": { file: "slide-40a.webp", label: "40-1쪽" }, // 빈 쪽: 영상 하나 더 자리 (13번)
   "40b": { file: "slide-40b.webp", label: "40-2쪽" }, // 빈 쪽: 알고리즘 끄는 퍼포먼스 자리 (19번)
-  "35a": { file: "slide-35a.webp?v=2", label: "35-1쪽" }, // 요청사항22 22-1: Data/이미지_70 「진짜 미션」 · Data/이미지_02.png "진짜 미션" (2026-11-04)
+  "35a": { file: "slide-35a.webp?v=3", label: "35-1쪽" }, // 요청사항31 31-4: Data/이미지_84 (두 칸 차례 · 글 바뀜, 네온 자리 그대로 맞음) // 요청사항22 22-1: Data/이미지_70 「진짜 미션」 · Data/이미지_02.png "진짜 미션" (2026-11-04)
   "16a": { file: "slide-16a.webp", label: "16-1쪽" }, // Data/이미지_06 "단서카드의 단서 보고 사건 추리하기" (2026-11-04)
   "18a": { file: "slide-18a.webp", label: "18-1쪽" }, // Data/이미지_04 "수사 주의사항을 지키겠다는 여러분의 약속을 음성 기록으로" (2026-11-04)
   "18b": { file: "slide-18b.webp?v=2", label: "18-2쪽" }, // 요청사항21 21-1: Data/이미지_64 「잠시 후 음성 인식을 진행합니다.」 · // Data/이미지_05 "모든 수사 주의사항을 지킬 수 있습니까?" (2026-11-04)
@@ -503,11 +504,11 @@ const SLIDE_EXTRA = {
   "19a": { file: "slide-19a.webp?v=2", label: "19-1쪽" }, // 24쪽. Data/이미지_11 "카운트다운이 끝나면 단서카드 2쪽을 펼치고 1분동안 추리를 하시오" (2026-11-04 교체, 처음 그림은 이미지_08)
   "19b": { file: "slide-19b.webp", label: "19-2쪽" }, // Data/이미지_10 "시작!" (2026-11-04)
   "25a": { file: "slide-25a.webp", label: "25-1쪽" }, // 1분 초시계. 빈 시계 그림(목차용). 뷰어에서는 SLIDE_TIMER 로 그림
-  "38c": { file: "slide-38c.webp", label: "38-1쪽" }, // 페이지 추가_03.png "확증편향을 알아차리지 못하면?" (2026-10-11). 2026-11-07 뷰어에서 뺌 (31번) → 2026-11-14 요청사항13 13-14 로 다시 넣음 (51쪽)
+  "38c": { file: "slide-38c.webp?v=2", label: "38-1쪽" }, // 30-14: Data/이미지_81 (맨 아랫줄 뺌) // 페이지 추가_03.png "확증편향을 알아차리지 못하면?" (2026-10-11). 2026-11-07 뷰어에서 뺌 (31번) → 2026-11-14 요청사항13 13-14 로 다시 넣음 (51쪽)
   "37a": { file: "slide-37a.webp?v=2", label: "37-1쪽" }, // Data/이미지_22 (29번) · 요청사항20 20-18: 존댓말 그림 Data/이미지_60
   "37b": { file: "slide-37b.webp?v=2", label: "37-2쪽" }, // Data/이미지_23 (29번) · 20-18: Data/이미지_61
   "38d": { file: "slide-38d.webp?v=2", label: "38-4쪽" }, // Data/이미지_24 (31번) · 20-18: Data/이미지_62
-  "40c": { file: "slide-40c.webp?v=3", label: "40-3쪽" }, // 요청사항22 22-3: Data/이미지_72 + 회색 45쪽 칸 · Data/이미지_25 (33번)
+  "40c": { file: "slide-40c.webp?v=4", label: "40-3쪽" }, // 31-6: 「활동 1」 칸 = 새 46쪽 그림, 불 꺼진 모습(밝기 45% · 채도 70%) // 요청사항22 22-3: Data/이미지_72 + 회색 45쪽 칸 · Data/이미지_25 (33번)
   "40d": { file: "slide-40d.webp", label: "40-4쪽" }, // Data/이미지_26 (34번)
   "38a": { file: "slide-38a.webp", label: "38-2쪽" }, // 페이지 추가_01.png "알고리즘과 여론도 확증편향을 더 강화한다"
   "38b": { file: "slide-38b.webp", label: "38-3쪽" }, // 페이지 추가_02.png "확증편향은 나의 생각을 더 굳게 만든다" (뷰어 순서에서 제외)
@@ -518,24 +519,26 @@ const SLIDE_EXTRA = {
   t20a: { file: "slide-t20a.webp", label: "새 쪽" }, // 23쪽 Data/이미지_50 「여러분은 탐정들이지만 지금은 수업시간입니다」 (17-18)
   // t54a (55쪽, 이미지_51) = 요청사항21 21-19 로 쪽을 지움 · 그림은 Data/반영 완료/Project_Rev.11에서 뺀 파일/ 로 (2026-11-17)
   // t54a: { file: "slide-t54a.webp", label: "새 쪽" }, // 55쪽 Data/이미지_51 「우리는 확증편향에 빠졌다는 사실조차…」 (17-26)
+  t54a: { file: "slide-t54a.webp", label: "새 쪽" }, // 32-2: Data/이미지_86
+  t54b: { file: "slide-t54b.webp", label: "새 쪽" }, // 32-1: Data/이미지_85
   t57c: { file: "slide-t57c.webp", label: "새 쪽" }, // 24-3: 58쪽 Data/이미지_73 「뒤집어서 생각하고, 다양한 가능성을 살펴봐야 합니다.」
   t57d: { file: "slide-t57d.webp", label: "새 쪽" }, // 24-3: 59쪽 Data/이미지_74 「하지만 확증편향에 빠져 있을 땐 다른 가능성이 눈에 들어오지 않습니다.」
   t57a: { file: "slide-t57a.webp?v=2", label: "새 쪽" }, // 요청사항22 22-2: Data/이미지_71 · 59쪽 Data/이미지_52 「수사 포인트 · 인지하기!」 (17-24 새 쪽 1)
   // 요청사항19 (2026-11-15): 그림이 온 새 쪽
   t41a: { file: "slide-t41a.webp", label: "새 쪽" }, // 43쪽 Data/이미지_55 「여러분은 지금 함정에 빠졌습니다. 함정에서 빠져나오기 위해서는…」 (19-2)
   t52a: { file: "slide-t52a.webp", label: "새 쪽" }, // 53쪽 Data/이미지_56 「확증편향에 갇혔는지 알아차리기 어려운데 어떻게 하나요?」 (19-32)
-  t17a: { file: "slide-t17a.webp", label: "새 쪽" }, // 요청사항20 20-10: 17쪽 Data/이미지_57 「탈출 조건 안내」
+  t17a: { file: "slide-t17a.webp?v=2", label: "새 쪽" }, // 30-14: Data/이미지_79 (「같은 결론」) // 요청사항20 20-10: 17쪽 Data/이미지_57 「탈출 조건 안내」
   t39a: { file: "slide-app1.webp", label: "새 쪽" }, // 요청사항27 27-1: 39쪽 「02 영상 수사 시작」 (Data/이미지_16, 예전 1차 수사 쪽 가운데 그림)
   t57b: { file: "slide-t57b.webp", label: "새 쪽" }  // 59쪽 Data/이미지_51 (54쪽 t54a 와 같은 그림, 19-3 답변 칸 비어 있어 「가」 = 두 쪽 모두에) · ▶ 옆 「스킬 획득하기」 그대로
 };
 const isAppEntry = (e) => typeof e === "string" && e in APP_SLOTS;
 const isImageEntry = (e) => typeof e === "number" || e in SLIDE_EXTRA;
 // 같은 파일 이름으로 바꾼 슬라이드는 여기 번호를 올려 브라우저가 새 그림을 받게 함
-const SLIDE_VER = { 29: 2, 43: 2, 37: 3, 16: 4, 18: 4, 19: 3, 22: 2, 23: 2, 24: 2, 25: 2, 28: 3, 30: 2, 34: 4, 35: 2 }; // 2026-11-15 요청사항17: 16 = Data/이미지_45 (17-1), 18 = 이미지_44 (17-8), 34 = 이미지_46 (17-22) // 34 = 43쪽, 2026-11-10 Data/이미지_30 으로 교체 // 43 = 61쪽, 2026-11-08 Data/이미지_28 로 교체 (요청사항6 6-9) // 28·34·35 = 2026-11-06 Data/이미지_17·19·20 으로 교체 // 22∼25 = 21쪽 틀 + 숫자로 다시 만든 그림(목차용, 2026-11-04)
+const SLIDE_VER = { 29: 2, 43: 2, 37: 3, 16: 4, 18: 5, 19: 3, 22: 2, 23: 2, 24: 2, 25: 2, 28: 3, 30: 2, 34: 5, 35: 2 }; // 31-3: 34 = Data/이미지_83 // 요청사항30 30-14: 18 = Data/이미지_80 (「시작 전 단서카드를 열어 보지 않기!」) // 2026-11-15 요청사항17: 16 = Data/이미지_45 (17-1), 18 = 이미지_44 (17-8), 34 = 이미지_46 (17-22) // 34 = 43쪽, 2026-11-10 Data/이미지_30 으로 교체 // 43 = 61쪽, 2026-11-08 Data/이미지_28 로 교체 (요청사항6 6-9) // 28·34·35 = 2026-11-06 Data/이미지_17·19·20 으로 교체 // 22∼25 = 21쪽 틀 + 숫자로 다시 만든 그림(목차용, 2026-11-04)
 // 이전 메모: // 16쪽 CASE FILE 단서카드 지급 수정본 (2026-11-01) · 18쪽 단서 카드 안내, 30쪽 탈출 실패 (Data/이미지_03·01), 19쪽 단서카드 지급 (Data/이미지_09) (2026-11-04)
 // 요청사항24 24-10 (2026-11-19): 웹앱 쪽 · 41쪽(원 그래프) = 메인 화면 캡처본 (media/slides/cap-<쪽 이름>.webp, 1920×1080 을 960×540 으로). 영상 단계 쪽은 빼고 영상의 작은 그림 그대로
 // 보조 화면 「현재 화면」 · 「▶ 다음 화면」 · 목차의 작은 그림이 씀. 메인 화면 배치나 글이 바뀌면 다시 찍고 CAP_VER 를 올림
-const CAP_VER = 6; // 요청사항29 (2026-12-03): 맨 위 바 · 38쪽 연습 화면 · 수첩 한 줄 · 도전 소개 틀로 30장 다시 찍음 // 요청사항28 28-10 (2026-12-02): 맨 위 바 효과음 스위치로 30장 다시 찍음 // 요청사항27 (2026-11-30): 30장 모두 다시 찍음 (27-1 로 쪽 수 102 · 27-16 효과음 버튼 · 27-22 수첩 · 27-23 학생 화면 · 27-26 결과 돌아보기) // 26-4 (2026-11-22): 학생이 패드를 쓰는 쪽 19장을 새 배치(왼쪽 학생 화면 · 오른쪽 안내말과 학생 수)로 다시 찍음
+const CAP_VER = 8; // 요청사항32 (2026-12-06): 새 쪽 둘로 쪽 번호(N / 104쪽)가 바뀌어 30장 다시 찍음 // 요청사항30 (2026-12-06): 수첩 글씨체 · 맨 위 바 쪽 번호 자리로 30장 다시 찍음 // 요청사항29 (2026-12-03): 맨 위 바 · 38쪽 연습 화면 · 수첩 한 줄 · 도전 소개 틀로 30장 다시 찍음 // 요청사항28 28-10 (2026-12-02): 맨 위 바 효과음 스위치로 30장 다시 찍음 // 요청사항27 (2026-11-30): 30장 모두 다시 찍음 (27-1 로 쪽 수 102 · 27-16 효과음 버튼 · 27-22 수첩 · 27-23 학생 화면 · 27-26 결과 돌아보기) // 26-4 (2026-11-22): 학생이 패드를 쓰는 쪽 19장을 새 배치(왼쪽 학생 화면 · 오른쪽 안내말과 학생 수)로 다시 찍음
 const deckHasCap = (e) => (typeof APP_SLOTS !== "undefined" && APP_SLOTS[e] && APP_SLOTS[e]?.stage?.step !== "video") || (typeof R39_ENTRY !== "undefined" && String(e) === String(R39_ENTRY));
 const deckCapSrc = (e) => `./media/slides/cap-${String(e).replace(/:/g, "-")}.webp?v=${CAP_VER}`;
 const deckSlideSrc = (n) => (SLIDE_EXTRA[n] ? `./media/slides/${SLIDE_EXTRA[n].file}` : `./media/slides/slide-${pad2(n)}.webp${SLIDE_VER[n] ? `?v=${SLIDE_VER[n]}` : ""}`);
@@ -574,7 +577,7 @@ async function deckOpen() {
 async function deckNewRoom() {
   if (!configured) return;
   const msg = deckCode
-    ? `새 방을 만들까요?\n지금 방(코드 ${deckCode})의 학생 기록과 연결이 끊어지고, 학생 화면과 보조 화면에서 새 방 코드를 입력해야 합니다.`
+    ? `새 방을 만들까요?\n지금 방(코드 ${deckCode})에 접속한 학생 번호와 제출한 답이 모두 초기화되고, 학생 화면과 보조 화면에서 새 방 코드를 입력해야 합니다.` // 30-8: 「초기화」
     : "새 방을 만들까요?";
   if (!(await uiConfirm(msg))) return;
   await deckMakeRoom();
@@ -1022,8 +1025,9 @@ function deckRender() {
   const next = deckIndex < DECK_ORDER.length - 1 ? deckEntry(deckIndex + 1) : null;
   const codeLabel = deckCode ? `방 코드 <b>${escapeHtml(deckCode)}</b>` : "콩이 실종 사건";
   // 요청사항29 29-5 (2026-12-03): 「새 방」 버튼 = 방 코드 옆 새로고침 그림 (연결 전에는 누를 수 없음)
-  const newRoomBtn = `<button class="deck-newroom" onclick="deckNewRoom()" ${configured ? "" : "disabled"} title="새 방을 만듭니다. 방 코드가 바뀌고, 학생 접속 번호와 학생 답이 모두 처음으로 돌아갑니다." aria-label="새 방 만들기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
-  const pos = `${deckIndex + 1} / ${DECK_ORDER.length}쪽${!isApp && entryName(entry) ? " · " + entryName(entry) : ""}`; // 24-4: 웹앱 쪽은 뒤 .deck-head 에 단계 이름 (teacher.js tvLayout)
+  const newRoomBtn = `<button class="deck-newroom" onclick="deckNewRoom()" ${configured ? "" : "disabled"} title="새 방을 만듭니다. 방 코드가 바뀌고, 접속한 학생 번호와 제출한 답이 모두 초기화됩니다." aria-label="새 방 만들기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
+  // 요청사항30 30-3 (2026-12-06): 쪽 번호 = 늘 「목차」 바로 왼쪽. 쪽 이름(그림 쪽) · 단계 이름(웹앱 쪽, .deck-head-t)은 쪽 번호 왼쪽에 붙음 (이름이 길어도 쪽 번호는 그 자리)
+  const pos = `${!isApp && entryName(entry) ? `<span class="deck-pos-n">${escapeHtml(entryName(entry))} · </span>` : ""}${deckIndex + 1} / ${DECK_ORDER.length}쪽`; // 24-4: 웹앱 쪽은 앞 .deck-head 에 단계 이름 (teacher.js tvLayout)
 
   // 상단 바·좌우 버튼은 매번 새로 그리고, 무대(.deck-stage)는 유지함
   // → 새 슬라이드 이미지가 준비될 때까지 이전 슬라이드를 그대로 두어 검은 화면이 끼어들지 않음
@@ -1031,7 +1035,7 @@ function deckRender() {
     host.innerHTML = `<nav class="deck-bar"></nav><div class="deck-sides"></div><section class="deck-stage"></section>`;
   }
   host.querySelector(".deck-bar").innerHTML = `<span class="deck-code">${codeLabel}</span>${newRoomBtn}
-  <span class="deck-pos">${pos}</span>${isApp ? `<span class="deck-head">${typeof tvHeadNow !== "undefined" && tvHeadNow ? tvHeadNow : escapeHtml(entryName(entry) || "")}</span>` : ""}
+  ${isApp ? `<span class="deck-head">${typeof tvHeadNow !== "undefined" && tvHeadNow ? tvHeadNow : `<span class="deck-head-t">${escapeHtml(entryName(entry) || "")}</span>`}</span>` : ""}<span class="deck-pos">${pos}</span>
   <button class="deck-btn alt" onclick="deckToc()">목차</button>
   <a class="deck-btn alt" href="./media/clue-cards.pdf?v=3" download="단서카드_출력본.pdf" title="단서카드 출력본(PDF)을 내려받습니다">단서카드</a>
   <button class="deck-btn alt" onclick="deckQr()" title="학생 입장 QR과 주소를 띄웁니다">학생 링크 · QR</button>
@@ -1043,7 +1047,7 @@ function deckRender() {
     ? `<button class="deck-side left" onclick="deckAppSide(-1)" ${prev === null ? "disabled" : ""} aria-label="이전 단계">◀</button>
 <button class="deck-side right" onclick="deckAppSide(1)" ${next === null ? "disabled" : ""} aria-label="다음 단계">▶</button>`
     : `<button class="deck-side left" onclick="deckStep(-1)" ${prev === null ? "disabled" : ""} aria-label="이전">◀</button>
-<button class="deck-side right${next === null ? "" : SLIDE_PENDING[entry]?.glow || SLIDE_GLOW.has(entry) ? " glow" : deckGlowLater(entry) ? "" : " soft"}" onclick="deckStep(1)" ${next === null ? "disabled" : ""} aria-label="${slideNextTip(entry) || "다음"}">▶</button>`;
+<button class="deck-side right${next === null ? "" : SLIDE_PENDING[entry]?.glow || SLIDE_GLOW.has(entry) || (SLIDE_STEPS[entry] && deckBack) ? " glow" : deckGlowLater(entry) ? "" : " soft"}" onclick="deckStep(1)" ${next === null ? "disabled" : ""} aria-label="${slideNextTip(entry) || "다음"}">▶</button>`;
   host.querySelector(".deck-sides").insertAdjacentHTML("beforeend", `<div class="deck-tip" hidden></div>${SLIDE_TODO[entry] && !isApp ? deckTodoHtml(entry) : ""}`);
   // 요청사항25 25-3 (2026-11-22): 학생이 패드로 고르거나 입력하는 쪽 = 도착할 때 가운데 큰 알림 「패드를 보세요」(2초) + 위쪽 가운데 딱지 「패드로 활동 중」(그 쪽에 있는 동안)
   if (isPadEntry(entry)) host.querySelector(".deck-sides").insertAdjacentHTML("beforeend", `<div class="pad-alert" aria-hidden="true">패드를 보세요</div><div class="pad-chip">패드로 활동 중</div>`); // 14-12 · 웹앱 쪽은 teacher.js tvLayout 이 가운데 그림 위에
@@ -1601,9 +1605,9 @@ function stepsMarkup(entry) {
   const st = SLIDE_STEPS[entry];
   if (!st) return null;
   const src = deckSlideSrc(entry);
-  const shown = deckBack ? st.bands.length : st.shown;
-  const bands = st.bands
-    .map(([y0, y1], k) => `<img class="step-band${k < shown ? " on" : ""}" src="${src}" style="clip-path:inset(${(y0 / 9).toFixed(3)}% 0 ${((900 - y1) / 9).toFixed(3)}% 0)" alt="">`)
+  const shown = deckBack ? st.rects.length : st.shown;
+  const bands = st.rects
+    .map(([x0, y0, x1, y1], k) => `<img class="step-band${k < shown ? " on" : ""}" src="${src}" style="clip-path:inset(${(y0 / 9).toFixed(3)}% ${((1600 - x1) / 16).toFixed(3)}% ${((900 - y1) / 9).toFixed(3)}% ${(x0 / 16).toFixed(3)}%)" alt="">`)
     .join("");
   return `<div class="fx-page steps-page" data-min="${st.shown}"><img class="fx-bg" src="./media/slides/fx/${st.bg}" alt="슬라이드 ${entryLabel(entry)}">${bands}</div>`;
 }
@@ -1614,11 +1618,13 @@ function deckStepReveal(d) {
   const bands = [...page.querySelectorAll(".step-band")];
   const on = bands.filter((b) => b.classList.contains("on")).length;
   if (d > 0 && on < bands.length) {
-    bands[on].classList.add("on");
+    bands[on].classList.add("on", "gl"); // 31-3: 나올 때만 지직거림 (숨길 때는 그냥 사라짐)
+    if (on + 1 === bands.length) deckGlowNext(); // 다 나오면 ▶ 빛남
     return true;
   }
   if (d < 0 && on > Number(page.dataset.min || 0)) {
-    bands[on - 1].classList.remove("on");
+    bands[on - 1].classList.remove("on", "gl");
+    document.querySelector(".deck-sides .deck-side.right")?.classList.remove("glow");
     return true;
   }
   return false;

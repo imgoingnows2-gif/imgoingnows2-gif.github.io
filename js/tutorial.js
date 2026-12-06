@@ -6,10 +6,12 @@
 //   누르는 곳: r = 그림 위 자리, sel = 연습 창(tut-big) 안의 버튼. due = 그 곳을 누를 차례가 되는 글 조각 (기본 = 누르는 차례 번호)
 //   누르면 글 조각 due+1 로. 누를 차례인 곳을 누르기 전에는 ▼ · 키로 넘어가지 않음
 //   보기만 하는 곳: seg = 그 글 조각에서만, after = 누른 수가 그만큼 된 뒤에만 (없으면 늘)
-// - on = { 글 조각: 연습 창 효과 } (단서카드 앞뒷면 · 접기 · 이름표)
+// - on = { 글 조각: 연습 창 효과 } (단서카드 접기 · 나눠 주기, "img:키" = 그 조각에서 그림을 바꿈) · hot.img = 그 hot 의 r 이 다른 그림 기준일 때 · hot.txt = 누를 곳 안에 빛나는 글(넣을 숫자)
+// - go = 「…시작」 버튼 하나 또는 [[이름, 갈 곳], …] (갈 곳: more = 더 알아보기 카드, student, close)
+// - more = 「더 알아보기」 항목 걸음 (그 항목의 마지막 걸음 뒤 · 첫 걸음의 ← = 더 알아보기 카드로)
 // - 맨 위 진행 막대 네모 = 그 걸음으로 바로. 「나가기」 = 닫기
 // 화면이나 기능이 바뀌면 이 걸음(그림 · hot 자리 · 글)도 함께 고치고 음성을 다시 만든 뒤 TUT_VER 를 올림
-const TUT_VER = 4; // 29: 걸음 · 글을 고치고 음성 다시 만듦 (목소리는 28 과 같음)
+const TUT_VER = 5; // 30: 핵심 편 + 더 알아보기로 다시 짜고 음성 다시 만듦 (목소리는 28 과 같음)
 const TUT_IMG = {
   // [파일, 원본 가로, 세로] · hot 의 r = 원본 픽셀 [왼, 위, 오른, 아래]
   main: ["main.webp", 1920, 1080], // 76쪽 도전 1 · 다 (29: 맨 위 바 「학생 링크 · QR」 · 방 코드 옆 새로고침 그림으로 다시 찍음)
@@ -27,6 +29,9 @@ const TUT_IMG = {
   monitors: ["monitors.webp", 1600, 900],
   tvpad: ["tvpad.webp", 1600, 900],
   pad: ["pad.webp", 1600, 900],
+  nr0: ["nr0.webp", 1600, 900], // 30-7: 새 방 연습 (학생 패드 · 보조 화면 실제 화면, 둘 다 새 방 코드 칸)
+  nr1: ["nr1.webp", 1600, 900], // 학생 패드에 새 방 코드를 넣은 모습
+  nr2: ["nr2.webp", 1600, 900], // 보조 화면도 새 방으로 들어간 모습
   s1: ["../slides/slide-01.webp", 1600, 900],
   s2: ["../slides/slide-02.webp", 1600, 900],
   s3: ["../slides/slide-03.webp", 1600, 900],
@@ -53,84 +58,70 @@ const TUT_SUM = `<div class="tut-sum"><div class="ts-list"><h2>수사실 입장 
 const TUT_STUDENT = [
   { part: "학생 준비", img: "pad", text: ["패드를 하나씩 꺼내 보세요."] },
   { part: "학생 준비", img: "main2", hot: [{ r: TUT_BAR["학생 링크 · QR"], do: "qrReal" }], text: ["TV의 QR을 찍거나, 학급 소통방에 올라온 링크를 눌러 들어와 보세요."] }, // 29-19 · 29-38: 지금 방의 실제 QR
-  { part: "학생 준비", img: "join", hot: [{ r: TUT_JOIN_NO, stage: "joinpick" }, { r: TUT_JOIN_GO, stage: "lobby" }], text: ["자기 번호를 눌러 보세요.", "이번에는 「입장」을 눌러 보세요.", "이 화면이 뜨면 잘 들어온 거예요. 수업이 시작되면 화면이 저절로 바뀌어요."] }, // 29-20
+  { part: "학생 준비", img: "join", hot: [{ r: TUT_JOIN_NO, stage: "joinpick" }, { r: TUT_JOIN_GO, stage: "lobby" }], text: ["자기 번호를 눌러 보세요.", "이번에는 「입장」을 눌러 보세요.", "이 화면이 뜨면 잘 들어온 거예요. 수업이 시작되면 TV의 진행에 맞춰 패드 화면도 자동으로 바뀌어요."] }, // 29-20 · 30-6
   { part: "학생 준비", card: tutCard("수사실 규칙", `${TUT_RULES}<p>수사 결과를 잃을 수 있어요. 실수로 눌렀다면 자기 번호로 다시 들어오세요.</p>`), text: ["남의 번호로 들어가지 마세요. 새로고침과 뒤로가기를 누르면 수사 결과를 잃을 수 있어요. 실수로 눌렀다면 자기 번호로 다시 들어오세요."] },
   { part: "학생 준비", img: "tvpad", hot: [{ r: [56, 156, 884, 634], see: "TV에 「패드를 보세요」", seg: 0 }, { r: [978, 228, 1542, 565], see: "패드에 기다려 달라는 글", seg: 1 }], text: ["TV에 「패드를 보세요」가 뜨면 패드를 보고 활동해요.", "패드에 「선생님의 다음 안내를 기다려 주세요.」가 뜨면 TV를 보세요."] }, // 29-22
   { part: "학생 준비", card: tutCard("수사에 집중", `<p>수사 중에 다른 화면에 들어가거나 패드를 덮으면<br>선생님 화면에 바로 나와요.</p>`), text: ["수사 중에 다른 화면에 들어가거나 패드를 덮으면 선생님 화면에 바로 나와요. 수사에 집중해 주세요."] }, // 28-15
   { part: "학생 준비", card: TUT_SUM, mute: true, text: [""] }, // 29-36: 음성 없음 · ▼ = 수사 개시
 ];
-// 28-8: 교사 튜토리얼의 학생 입장 걸음 = 교사에게 하는 말 (29-18: 패드 나눠 주기 → 학생 링크 · QR → 번호 정하기 → 입장)
-const TUT_TEACH_STU = [
-  { img: "p1", hot: [{ r: [976, 495, 1665, 702], see: "" }], text: ["지금은 교사 튜토리얼입니다. 학생에게 보여 주며 함께 준비하려면, 1쪽의 「학생 튜토리얼」을 TV에 띄우고 따라오게 하면 됩니다."] }, // 29-21
-  { img: "pad", text: ["학생에게 패드를 하나씩 나눠 줍니다."] },
-  {
-    img: "main2", // 29-17 · 29-19
-    hot: [{ r: TUT_BAR["학생 링크 · QR"], do: "qr" }, { sel: ".tut-qrlink", do: "qrlink" }, { sel: ".tut-qrcopy", do: "qrcopy" }],
-    text: ["학생이 들어오는 버튼입니다. 「학생 링크 · QR」을 눌러 보세요.", "QR을 TV에 띄워 학생이 찍게 합니다. QR 아래 주소를 누르면 그 주소로 바로 들어갑니다. 주소를 눌러 보세요.", "주소 옆 「복사」를 누르면 주소가 복사됩니다. 「복사」를 눌러 보세요.", "학급 소통방에 붙여 넣어 올려도 됩니다."],
-  },
-  { img: "join", text: ["학생마다 1~40번 가운데 번호 하나를 미리 정해 줍니다. 학생은 이 번호로 수사실에 들어옵니다."] },
-  { img: "join", hot: [{ r: TUT_JOIN_NO, stage: "joinpick" }, { r: TUT_JOIN_GO, stage: "lobby" }], text: ["학생은 자기 번호를 누르고 「입장」을 누릅니다. 번호 하나를 눌러 보세요.", "이번에는 「입장」을 눌러 보세요.", "이 화면 「수사실에 입장하셨습니다.」가 뜨면 잘 들어온 것입니다. 수업이 시작되면 이 화면은 저절로 바뀝니다."] }, // 29-20
-  { card: tutCard("학생에게 알려 줄 규칙", `${TUT_RULES}<p>실수로 눌렀다면 자기 번호로 다시 들어오면 됩니다.</p>`), text: ["학생에게 남의 번호로 들어가지 말고, 새로고침과 뒤로가기를 누르지 말라고 알려 주세요. 실수로 눌렀다면 자기 번호로 다시 들어오면 됩니다."] },
-  { img: "tvpad", hot: [{ r: [56, 156, 884, 634], see: "TV에 「패드를 보세요」", seg: 0 }, { r: [978, 228, 1542, 565], see: "패드에 기다려 달라는 글", seg: 1 }], text: ["TV에 「패드를 보세요」가 뜨면 학생은 패드를 보고 활동합니다.", "패드에 「선생님의 다음 안내를 기다려 주세요.」가 뜨면 학생은 TV를 보고, 수업은 TV로 진행합니다."] }, // 29-22
-  { img: "mon", hot: [{ r: TUT_MON.away, stage: "monoff" }, { r: TUT_MON.n15, see: "", after: 1 }], text: ["학생이 수업 중에 다른 화면에 들어가면 보조 화면 「딴짓」 탭에 바로 나옵니다. 「딴짓 · 제외」 탭을 눌러 보세요.", "딴짓: 학생이 수업 화면을 벗어나서 다른 사이트로 가거나 패드를 덮으면, 그 번호가 붉은 테두리와 「다른 화면」 딱지로 나옵니다."] }, // 29-23 · 29-33
-].map((s) => ({ ...s, part: "1단계 준비물 · 학생 입장" }));
+// 요청사항30 30-12 (2026-12-06): 교사 튜토리얼 = 핵심 편(차례대로 다 봄) + 「더 알아보기」(끝에서 골라 봄)
+// 핵심 편: 모르면 수업을 시작하거나 진행할 수 없는 것 · 「더 알아보기」: 필요할 때 찾아봐도 되는 것. 진행 막대 · STEP 은 핵심 편만 셈
+// 30-11: 한 가지는 한 번만, 한 조각은 한두 문장, 이음말(「다음은」 등)과 화면에 보이는 것을 되풀이하는 말은 뺌
+const TUT_NR_PAD = [121, 400, 691, 429]; // nr0 · nr1 의 학생 패드 방 코드 칸
+const TUT_NR_MON = [1128, 410, 1252, 444]; // nr0 · nr1 의 보조 화면 방 코드 칸
+const TUT_LEFT = [1315, 597, 1723, 653]; // main · main0 수첩의 「아직」 줄
+const TUT_NEXT = [1854, 492, 1910, 588]; // main · main0 의 ▶
+// 더 알아보기 (항목 이름 = 고르는 카드의 버튼)
+const TUT_MORE = [
+  ["목차", [{ img: "main", hot: [{ r: TUT_BAR.목차, do: "toc", tip: "목차: 쪽 그림 목록에서 골라 바로 갑니다." }], text: ["목차에서는 쪽 그림 목록에서 골라 바로 갑니다. 「목차」를 눌러 보세요."] }]],
+  ["보조 링크", [{ img: "main", hot: [{ r: TUT_BAR["보조 링크"], do: "monwin", tip: "보조 링크: 보조 화면을 새 창으로 엽니다." }], text: ["「보조 링크」를 누르면 보조 화면이 새 창으로 열립니다. 그 창을 교사 모니터로 옮깁니다. 눌러 보세요."] }]],
+  [
+    "새 방",
+    [
+      // 30-7 · 30-8: 언제 쓰는지를 맨 먼저, 「초기화」라고 말함 · 확인 창의 「확인」 = 학생 패드와 보조 화면 연습 화면으로
+      { img: "main", hot: [{ r: TUT_BAR.새방, do: "newroom" }, { sel: ".tut-nrok", next: true }], text: ["새 방은 새로운 수업을 시작할 때 만듭니다. 방 코드 옆 새로고침 그림을 눌러 보세요.", "새 방 만들기는 초기화입니다. 접속한 학생 번호와 제출한 답이 모두 초기화됩니다. 수업 중에는 누르지 않습니다. 「확인」을 눌러 보세요."] },
+      // 실제 화면을 찍은 그림 (nr0 = 둘 다 새 방 코드 칸 · nr1 = 패드에 넣음 · nr2 = 보조 화면도 넣음). 넣을 숫자는 칸 안에 빛나게
+      { img: "nr0", hot: [{ r: TUT_NR_PAD, stage: "nr1", txt: "4821" }, { r: TUT_NR_MON, stage: "nr2", txt: "4821" }], text: ["학생 패드와 보조 화면에 새 방 코드 칸이 뜹니다. 학생 패드의 칸에 새 방 코드를 넣어 보세요.", "보조 화면의 칸에도 넣어 보세요.", "칸이 닫혀 있으면 「방 코드」 글이나 숫자를 누르면 열립니다."] },
+    ],
+  ],
+  ["효과음", [{ img: "main", hot: [{ r: TUT_BAR.효과음, do: "sfx" }], text: ["스위치가 초록색이면 효과음이 켜진 것, 회색이면 꺼진 것입니다. 영상 소리는 그대로 납니다. 눌러 보세요."] }]],
+  ["학생에게 알려 줄 규칙", [{ card: tutCard("학생에게 알려 줄 규칙", `${TUT_RULES}<p>실수로 눌렀다면 자기 번호로 다시 들어오면 됩니다.</p>`), text: ["남의 번호로 들어가지 않기, 새로고침과 뒤로가기 누르지 않기. 실수로 눌렀다면 자기 번호로 다시 들어오면 됩니다."] }]],
+  ["수업 타이머", [{ img: "mon", hot: [{ r: [14, 83, 297, 340], see: "수업 타이머", lab: "in" }], text: ["메인 화면이 4쪽에 오면 보조 화면의 수업 타이머가 저절로 시작합니다."] }]],
+];
 
 const TUT = {
   teacher: {
     title: "사건 브리핑 · 교사용",
     steps: [
-      { part: "브리핑", card: tutCard("사건 브리핑", `<ol class="tut-parts"><li>1단계 준비물</li><li>2단계 수업 안내</li><li>3단계 보조 화면</li></ol>${TUT_KEYS}`), go: "브리핑 시작", text: ["사건 브리핑을 시작합니다. 수업 전에 준비할 것과 수업을 이끄는 법을 세 단계로 알려 드립니다.", "오른쪽 화살표 키, 스페이스 바, 엔터 키나 대화창의 ▼로 다음으로 넘어갑니다. 왼쪽 화살표 키는 앞 걸음, Esc 키는 나가기입니다."] }, // 28-5 · 29-14: ▼로 둘째 글까지 본 뒤 「브리핑 시작」
+      { part: "브리핑", card: tutCard("사건 브리핑", `<ol class="tut-parts"><li>1단계 준비물</li><li>2단계 수업 안내</li><li>3단계 보조 화면</li></ol>${TUT_KEYS}`), go: "브리핑 시작", text: ["사건 브리핑을 시작합니다. 수업 준비와 진행 방법을 세 단계로 안내합니다.", "▼나 오른쪽 화살표 키로 넘깁니다. Esc 키는 나가기입니다."] },
       {
         part: "1단계 준비물",
         img: "main2",
         hot: [{ r: TUT_BAR.단서카드, do: "clue" }, { sel: ".tut-print", do: "print" }], // 29-15
-        on: { 3: "duplex", 4: "fold", 5: "label" }, // 29-16
-        text: ["「단서카드」를 눌러 보세요.", "단서카드 출력본입니다. 「프린트」를 눌러 보세요.", "인쇄 창에서 「양면 인쇄」를 고릅니다.", "단서카드는 양면 인쇄로 학생 수에 맞춰 뽑아 둡니다.", "한꺼번에 겹쳐서 반으로 접어 두면 됩니다.", "서로 다른 단서의 내용이 보이지 않도록 1쪽과 4쪽이 바깥으로 나오게 접습니다."],
+        on: { 3: "fold3", 4: "stack" }, // 30-5 접기 · 30-4 나눠 주기
+        text: ["「단서카드」를 눌러 보세요.", "「프린트」를 눌러 보세요.", "「양면 인쇄」로 학생 수만큼 뽑습니다.", "2쪽과 3쪽이 안으로 가게 반으로 접습니다. 겉에는 4쪽이, 뒤집으면 1쪽이 보입니다.", "여러 장을 한꺼번에 겹쳐 접어 두고, 바깥쪽 카드부터 한 장씩 빼서 나눠 줍니다."],
       },
-      { part: "1단계 준비물", img: "monitors", hot: [{ r: [836, 176, 1524, 575], see: "보조 화면 (교사만 봄)" }], text: ["모니터는 두 대가 기준입니다. 학생이 보는 화면에는 메인 화면을, 교사만 보는 화면에는 보조 화면을 띄웁니다.", "보조 화면은 1쪽 「보조 화면 열기」로 새 창을 띄워 교사 쪽 모니터로 옮깁니다. 맨 위 바의 「보조 링크」로도 열 수 있습니다."] }, // 29-24
-      ...TUT_TEACH_STU,
+      { part: "1단계 준비물", img: "monitors", hot: [{ r: [836, 176, 1524, 575], see: "보조 화면 (교사만 봄)" }], text: ["학생이 보는 TV에는 메인 화면을, 교사 모니터에는 보조 화면을 띄웁니다."] },
+      { part: "1단계 학생 입장", img: "pad", on: { 1: "img:p1" }, hot: [{ img: "p1", r: [976, 495, 1665, 702], see: "", seg: 1 }], text: ["학생에게 패드를 나눠 줍니다.", "학생과 함께 준비하려면 1쪽의 「학생 튜토리얼」을 TV에 띄웁니다."] },
       {
-        part: "2단계 수업 안내",
-        img: "main",
-        // 28-9: 누르면 실제와 같은 일이 연습 화면에서 일어남 + 그 버튼에 붙은 말풍선 · 29-25: 차례 = 목차, 보조 링크, 새로고침 그림(새 방), 효과음, 전체화면
-        hot: [
-          { r: TUT_BAR.목차, do: "toc", tip: "목차: 쪽 그림 목록에서 골라 바로 갑니다." },
-          { r: TUT_BAR["보조 링크"], do: "monwin", tip: "보조 링크: 보조 화면을 새 창으로 엽니다." },
-          { r: TUT_BAR.새방, do: "newroom", tip: "새 방: 새로운 수업을 시작할 때 씁니다." },
-          { r: TUT_BAR.효과음, do: "sfx", tip: "효과음: 효과음만 켜고 끕니다.", due: 6 },
-          { r: TUT_BAR.전체화면, do: "fs", tip: "전체화면: 화면을 가득 채웁니다.", due: 7 },
-        ],
-        on: { 6: "close" }, // 새 방 확인 창은 효과음 차례에서 닫음
-        text: [
-          "맨 위 바의 버튼을 직접 눌러 보겠습니다. 먼저 「목차」를 눌러 보세요.",
-          "목차에서는 쪽 그림 목록에서 골라 바로 갑니다. 다음은 「보조 링크」를 눌러 보세요.",
-          "보조 링크를 누르면 보조 화면이 새 창으로 열립니다. 그 창을 교사 쪽 모니터로 옮깁니다. 다음은 방 코드 옆 새로고침 그림을 눌러 보세요.",
-          "새 방은 새로운 수업을 시작할 때 씁니다.", // 29-26 ①
-          "새 방을 만들면 방 코드가 바뀝니다. 학생 패드와 보조 화면에도 새 방 코드를 다시 넣어야 합니다.", // ②
-          "학생 패드와 보조 화면에는 새 방 코드 칸이 저절로 뜹니다. 칸이 닫혀 있으면 「방 코드」 글이나 숫자를 눌러 새 방 코드를 넣습니다.", // ③ 29-26 답 「나」
-          "새 방을 만들면 앞 방에 들어와 있던 학생 번호와 학생들의 답이 모두 처음으로 돌아갑니다. 수업 중에는 누르지 않습니다. 다음은 「효과음」 스위치를 눌러 보세요.", // ④
-          "스위치가 회색이면 효과음이 꺼진 것, 초록색이면 켜진 것입니다. 영상 소리는 그대로 납니다. 마지막으로 「전체화면」을 눌러 보세요.",
-          "전체화면을 한 번 더 누르면 풀립니다. 수업은 전체화면으로 합니다.",
-        ],
+        part: "1단계 학생 입장",
+        img: "main2", // 29-17 · 29-19
+        hot: [{ r: TUT_BAR["학생 링크 · QR"], do: "qr" }, { sel: ".tut-qrlink", do: "qrlink" }, { sel: ".tut-qrcopy", do: "qrcopy" }],
+        text: ["「학생 링크 · QR」을 눌러 보세요.", "학생은 이 QR을 찍어 들어옵니다. QR 아래 주소를 누르면 바로 접속됩니다. 주소를 눌러 보세요.", "「복사」로 주소를 복사해 학급 소통방에 올려도 됩니다. 「복사」를 눌러 보세요."],
       },
-      { part: "2단계 수업 안내", img: "s1", hot: [{ r: [1500, 400, 1580, 500], arrow: true, stage: "s2" }, { r: [1500, 400, 1580, 500], arrow: true, stage: "s3" }], text: ["그림 쪽은 PPT처럼 ▶로 넘깁니다. 오른쪽 화살표 키, 스페이스 바, 엔터 키로도 넘어갑니다. ▶를 두 번 눌러 보세요."] }, // 29-27
-      { part: "2단계 수업 안내", img: "main", hot: [{ r: [1854, 492, 1910, 588], see: "▶ 빛남" }], text: ["▶가 빛나면 넘어가도 된다는 뜻입니다. 스페이스 바, 엔터 키, 화살표 키, 클릭으로 넘깁니다."] },
-      { part: "2단계 수업 안내", img: "main", hot: [{ r: [1315, 597, 1723, 653], see: "아직 내지 않은 학생 수" }], text: ["학생이 패드를 쓰는 쪽입니다. 오른쪽 수첩 「수사 안내」에 안내말과 입장, 제출, 아직 내지 않은 학생 수가 나옵니다. 아직 내지 않은 학생이 0명이 되면 ▶가 빛납니다."] }, // 29-28: 음성 「영 명」
-      { part: "2단계 수업 안내", img: "main0", hot: [{ r: [1315, 597, 1723, 653], see: "아직 0명" }, { r: [1854, 492, 1910, 588], next: true }], text: ["모두 내면 이렇게 ▶가 빛납니다. ▶를 눌러 다음으로 넘어갑니다."] }, // 29-29
-      { part: "2단계 수업 안내", img: "main", hot: [{ r: [164, 252, 1239, 925], see: "학생 패드의 화면" }], text: ["왼쪽은 학생 패드에 떠 있는 화면입니다. 각 학생이 어떤 답을 했는지는 보조 화면의 「학생 현황」 탭에서 자세히 확인할 수 있습니다."] }, // 28-11
-      { part: "3단계 보조 화면", img: "mon", hot: [{ r: [14, 83, 297, 340], see: "수업 타이머" }], text: ["여기는 교사만 보는 보조 화면입니다. 메인 화면이 4쪽에 오면 수업 타이머가 저절로 시작합니다."] },
-      { part: "3단계 보조 화면", img: "mon", hot: [{ r: [45, 664, 283, 720], see: "하늘색 칸: 지금 수업하고 있는 곳" }, { r: [14, 497, 44, 770], see: "노란 선: 계획대로라면 지금 있어야 할 곳" }], text: ["하늘색 칸은 지금 수업하고 있는 곳, 노란 선은 계획대로라면 지금 있어야 할 곳입니다.", "노란 선은 시간이 흐르는 대로 아래로 내려오고, 하늘색 칸은 수업 진도에 맞춰 아래로 내려옵니다. 노란 선이 하늘색 칸보다 아래에 있으면 수업이 늦은 것입니다."] }, // 28-12
-      { part: "3단계 보조 화면", img: "mon", hot: [{ r: [330, 151, 1056, 615], see: "현재 화면" }, { r: [1069, 151, 1582, 509], see: "다음 화면" }], text: ["PPT 발표자 보기처럼 지금 화면과 다음 화면을 함께 봅니다."] }, // 29-31
+      { part: "1단계 학생 입장", img: "join", hot: [{ r: TUT_JOIN_NO, stage: "joinpick" }, { r: TUT_JOIN_GO, stage: "lobby" }], text: ["학생은 미리 정해 준 번호(1~40번)를 누르고 「입장」을 누릅니다. 번호를 눌러 보세요.", "「입장」을 눌러 보세요.", "「수사실에 입장하셨습니다.」가 뜨면 잘 들어온 것입니다. 수업이 시작되면 메인 화면의 진행에 맞춰 학생 화면도 자동으로 바뀝니다."] }, // 29-20 · 30-6
+      { part: "1단계 학생 입장", img: "tvpad", hot: [{ r: [56, 156, 884, 634], see: "TV에 「패드를 보세요」", seg: 0 }, { r: [978, 228, 1542, 565], see: "패드에 기다려 달라는 글", seg: 1 }], text: ["TV에 「패드를 보세요」가 뜨면 학생은 패드를 보고 활동합니다.", "패드에 「선생님의 다음 안내를 기다려 주세요.」가 뜨면 학생은 TV를 보고, 수업은 TV로 진행합니다."] }, // 29-22
+      { part: "2단계 수업 안내", img: "s1", hot: [{ r: [1500, 400, 1580, 500], arrow: true, stage: "s2" }, { r: [1500, 400, 1580, 500], arrow: true, stage: "s3" }], text: ["그림 쪽은 ▶, 오른쪽 화살표 키, 스페이스 바, 엔터 키로 넘깁니다. ▶를 두 번 눌러 보세요."] }, // 30-10
+      // 30-10: 패드를 쓰는 쪽 = 두 조각 (둘째 조각에서 그림이 「아직 0명」 · ▶ 빛남으로 바뀜)
+      { part: "2단계 수업 안내", img: "main", on: { 1: "img:main0" }, hot: [{ r: TUT_LEFT, see: "아직 내지 않은 학생 수", seg: 0 }, { r: TUT_LEFT, see: "아직 0명", seg: 1 }, { r: TUT_NEXT, next: true, due: 1 }], text: ["학생이 패드를 쓰는 쪽입니다. 「수사 안내」에 아직 내지 않은 학생 수가 나옵니다.", "모두 내면 ▶가 빛납니다. ▶를 눌러 보세요."] },
+      { part: "2단계 수업 안내", img: "main", hot: [{ r: TUT_BAR.전체화면, do: "fs" }, { r: TUT_BAR.전체화면, do: "fs" }], text: ["수업은 전체화면으로 합니다. 「전체화면」을 눌러 보세요.", "한 번 더 누르면 풀립니다. 한 번 더 눌러 보세요."] }, // 30-9
+      { part: "3단계 보조 화면", img: "mon", hot: [{ r: [45, 664, 283, 720], see: "하늘색 칸: 지금 수업하고 있는 곳" }, { r: [14, 497, 44, 770], see: "노란 선: 계획대로라면 지금 있어야 할 곳" }], text: ["교사만 보는 보조 화면입니다. 하늘색 칸은 지금 수업하고 있는 곳, 노란 선은 계획대로라면 지금 있어야 할 곳입니다.", "노란 선이 하늘색 칸보다 아래에 있으면 수업이 늦은 것입니다."] },
+      { part: "3단계 보조 화면", img: "mon", hot: [{ r: [330, 151, 1056, 615], see: "현재 화면", seg: 0 }, { r: [1069, 151, 1582, 509], see: "다음 화면", seg: 0 }, { r: [1069, 521, 1582, 889], see: "교사 진행 대본", seg: 1 }, { r: [330, 628, 1056, 889], see: "지금 할 일", seg: 1 }], text: ["PPT 발표자 보기처럼 지금 화면과 다음 화면을 함께 봅니다.", "할 말은 「교사 진행 대본」에, 지금 할 일은 「지금 할 일」에 나옵니다."] },
+      { part: "3단계 보조 화면", img: "mon", hot: [{ r: TUT_MON.prog, stage: "monst" }, { r: TUT_MON.ans, stage: "monst2" }], text: ["「학생 현황」 탭을 눌러 보세요.", "학생마다 낸 답과 상태가 나옵니다. 「답변별」을 눌러 보세요.", "같은 답을 낸 학생끼리 묶여 나옵니다. 아직 내지 않은 학생은 그 아래에 번호순으로 나옵니다."] }, // 29-32
       {
         part: "3단계 보조 화면",
         img: "mon",
-        hot: [{ r: TUT_MON.prog, stage: "monst" }, { r: TUT_MON.ans, stage: "monst2" }], // 29-32
-        text: ["「학생 현황」 탭을 눌러 보세요.", "학생 현황 탭에서는 학생마다 지금 단계에서 낸 답과 상태를 봅니다. 아직 내지 않은 학생이 위에 나옵니다. 「답변별」을 눌러 보세요.", "「답변별」을 누르면 같은 답을 낸 학생끼리 묶여 나옵니다. 아직 내지 않은 학생은 그 아래에 번호순으로 나옵니다."],
-      },
-      {
-        part: "3단계 보조 화면",
-        img: "mon",
-        // 29-33 · 29-34 · 29-35: 딴짓 · 제외 설명, 20번을 눌러 제외해 보고 다시 눌러 되돌림
+        // 29-33 · 29-34 · 29-35: 딴짓 · 제외 설명, 20번을 눌러 제외해 보고 다시 눌러 되돌림 (30-11: 딴짓은 여기서만 설명)
         hot: [
           { r: TUT_MON.away, stage: "monoff" },
           { r: TUT_MON.n15, see: "", seg: 1 },
@@ -140,16 +131,11 @@ const TUT = {
           { r: TUT_MON.pend, see: "", seg: 3 },
           { r: TUT_MON.n20b, stage: "monoff", due: 3, pt: "below" },
         ],
-        text: [
-          "이번에는 「딴짓 · 제외」 탭을 눌러 보세요.",
-          "딴짓: 학생이 수업 화면을 벗어나서 다른 사이트로 가거나 패드를 덮으면, 그 번호가 붉은 테두리와 「다른 화면」 딱지로 나옵니다.",
-          "제외: 중간에 수업을 그만둔 학생이나, 실수로 쓰지 않는 번호를 누른 경우에 씁니다. 그 번호를 눌러 총 인원과 답변 제출 수에서 제외시킬 수 있습니다. 빼지 않으면 그 번호가 수업 내내 「아직 내지 않음」으로 남습니다. 빛나는 20번을 눌러 보세요.",
-          "20번이 흐려지고 「제외」 딱지가 붙었습니다. 제외는 2명이 되고, 아직 내지 않은 학생은 5명으로 줄었습니다. 20번을 한 번 더 눌러 보세요.",
-          "다시 누르면 제외가 취소되고 숫자도 돌아옵니다.",
-        ],
+        text: ["「딴짓 · 제외」 탭을 눌러 보세요.", "딴짓: 학생이 수업 화면을 벗어나서 다른 사이트로 가거나 패드를 덮으면, 그 번호가 붉은 테두리와 「다른 화면」 딱지로 나옵니다.", "제외: 쓰지 않는 번호나 수업을 그만둔 학생은, 그 번호를 눌러 총 인원과 답변 제출 수에서 제외시킬 수 있습니다. 20번을 눌러 보세요.", "한 번 더 누르면 제외가 취소됩니다. 20번을 다시 눌러 보세요."],
       },
-      { part: "3단계 보조 화면", img: "mon", hot: [{ r: [1069, 521, 1582, 889], see: "교사 진행 대본" }, { r: [330, 628, 1056, 889], see: "지금 할 일" }], text: ["쪽마다 할 말은 「교사 진행 대본」에, 교사와 학생이 지금 할 일은 「지금 할 일」에 따로 나옵니다."] }, // 28-12
-      { part: "브리핑 끝", card: tutCard("브리핑 끝", `<p>전체 사용 설명서: 1쪽 「? 사용 안내」</p>`), go: "학생 튜토리얼로", goTo: "student", text: ["1쪽의 「? 사용 안내」를 누르면 전체 사용 설명서를 글로 확인할 수 있습니다. 학생에게는 수업 전에 「학생 튜토리얼」을 TV에 띄워 줍니다."] }, // 28-13
+      { part: "브리핑 끝", card: tutCard("브리핑 끝", `<p>전체 사용 설명서: 1쪽 「? 사용 안내」</p>`), go: [["더 알아보기", "more"], ["학생 튜토리얼로", "student"], ["나가기", "close"]], text: ["브리핑을 마칩니다. 전체 사용 설명서는 1쪽 「? 사용 안내」에 있습니다."] },
+      { part: "더 알아보기", menu: true, card: tutCard("더 알아보기", `<div class="tut-more">${TUT_MORE.map(([n]) => `<button type="button" class="tut-mi" data-more="${n}">${n}</button>`).join("")}</div>`), go: [["학생 튜토리얼로", "student"], ["나가기", "close"]], text: ["더 알아볼 것을 고르세요. 고른 것만 보고 이 화면으로 돌아옵니다."] },
+      ...TUT_MORE.flatMap(([n, steps]) => steps.map((s) => ({ ...s, part: "더 알아보기", more: n }))),
     ],
   },
   student: {
@@ -180,6 +166,9 @@ const tutCur = () => {
   return k !== undefined && tutDue(s, k) <= tut.seg ? k : undefined;
 };
 const tutMis = (p) => (/^(\d)단계 /.exec(p) || [])[1];
+const tutCore = (steps) => steps.filter((x) => !x.more && !x.menu); // 진행 막대 · STEP = 핵심 편
+const tutMenuIdx = () => TUT[tut.kind].steps.findIndex((x) => x.menu);
+const tutGos = (s) => (Array.isArray(s.go) ? s.go : s.go ? [[s.go, s.goTo || ""]] : []);
 const TUT_DOOR = `<svg class="tut-door" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h9v15H5z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M5 17.5l5-2V4.5l-5-2" fill="currentColor" opacity=".35"/><circle cx="11.6" cy="10.4" r="1.1" fill="currentColor"/></svg>`;
 // 29-13: 「음성 끄기」 = 스피커, 「음성 켜기」 = 빗금 친 스피커
 const tutSpk = (on) => `<svg class="tut-door" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.5h3.2L10.5 4v12l-4.3-3.5H3z" fill="currentColor"/>${on ? `<path d="M13.2 7.2a4 4 0 0 1 0 5.6M15.4 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>` : `<path d="M13 7l5 6M18 7l-5 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>`}</svg>`;
@@ -193,7 +182,7 @@ function tutOpen(kind) {
   box.setAttribute("role", "dialog");
   box.setAttribute("aria-modal", "true");
   document.body.append(box);
-  tut = { kind, i: 0, h: 0, seg: 0, audio: new Audio(), lastM: null, sfxOff: false };
+  tut = { kind, i: 0, h: 0, seg: 0, audio: new Audio(), lastM: null, sfxOff: false, seen: new Set() };
   box.addEventListener("click", tutClick);
   window.addEventListener("keydown", tutKey, true);
   tutRender();
@@ -203,6 +192,7 @@ function tutClose() {
   tut.audio.pause();
   clearInterval(tut.tw);
   clearTimeout(tut.fxT);
+  clearInterval(tut.cyc);
   if (typeof joinCountStop === "function") joinCountStop("tutCount");
   window.removeEventListener("keydown", tutKey, true);
   document.getElementById("tut")?.remove();
@@ -214,7 +204,7 @@ function tutKey(e) {
   e.stopImmediatePropagation();
   if (e.target.closest?.("button") && (e.key === "Enter" || e.key === " ")) return; // 초점 있는 버튼은 그 버튼
   if (["ArrowRight", "PageDown", "Enter", " "].includes(e.key)) tutNext();
-  else if (["ArrowLeft", "PageUp"].includes(e.key)) tutGo(tut.i - 1);
+  else if (["ArrowLeft", "PageUp"].includes(e.key)) tutBack();
   else if (e.key === "Escape") tutClose();
   else return;
   e.preventDefault();
@@ -226,8 +216,18 @@ function tutNext() {
   if (tutCur() !== undefined) return tutNudge();
   if (tut.seg < s.text.length - 1) return tutSay(tut.seg + 1);
   if (!tutDone()) return tutNudge();
+  if (s.menu) return; // 더 알아보기 카드 = 항목을 골라야 함
   if (s.go) return tutGoBtn();
+  const nx = TUT[tut.kind].steps[tut.i + 1];
+  if (s.more && (!nx || nx.more !== s.more)) return tutGo(tutMenuIdx()); // 30-12: 항목을 다 보면 더 알아보기 카드로
   tutGo(tut.i + 1);
+}
+// ← 키: 앞 걸음 (더 알아보기 항목의 첫 걸음 = 카드, 카드 = 브리핑 끝)
+function tutBack() {
+  const steps = TUT[tut.kind].steps;
+  const s = tutStep();
+  if (s.more && steps[tut.i - 1]?.more !== s.more) return tutGo(tutMenuIdx());
+  tutGo(tut.i - 1);
 }
 function tutNudge() {
   const p = document.querySelector("#tut .tut-point");
@@ -236,11 +236,13 @@ function tutNudge() {
   void p.offsetWidth;
   p.classList.add("nudge");
 }
-function tutGoBtn() {
+function tutGoBtn(to) {
   const s = tutStep();
   if (document.querySelector("#tut [data-go]")?.disabled) return tutNudge();
-  if (s.goTo === "student") return tutOpen("student");
-  if (s.goTo === "close") return tutClose();
+  if (to === undefined) to = tutGos(s)[0]?.[1] || "";
+  if (to === "student") return tutOpen("student");
+  if (to === "close") return tutClose();
+  if (to === "more") return tutGo(tutMenuIdx());
   tutGo(tut.i + 1);
 }
 function tutGo(j) {
@@ -249,6 +251,7 @@ function tutGo(j) {
   if (j >= steps.length) return tutClose();
   tut.i = j;
   tut.h = 0;
+  if (steps[j].more) tut.seen.add(steps[j].more);
   tutRender();
 }
 function tutStage(src) {
@@ -271,9 +274,10 @@ function tutRender() {
   const s = tutStep();
   const hot = s.hot || [];
   clearTimeout(tut.fxT);
+  clearInterval(tut.cyc);
   if (typeof joinCountStop === "function") joinCountStop("tutCount");
   let stage;
-  if (s.card) stage = `<div class="tut-card${s.fx ? " fx-" + s.fx : ""}">${s.card}${s.go ? `<button class="tut-go" data-go disabled>${s.go}</button>` : ""}</div>`;
+  if (s.card) stage = `<div class="tut-card${s.fx ? " fx-" + s.fx : ""}">${s.card}${tutGos(s).length ? `<div class="tut-gos">${tutGos(s).map(([n, to]) => `<button class="tut-go" data-go data-to="${to}" disabled>${n}</button>`).join("")}</div>` : ""}</div>`;
   else {
     const [f, W, H] = TUT_IMG[s.img];
     const sw = hot.some((h) => h.do === "sfx") ? `<i class="sfx-sw tut-sw" style="${tutPct(TUT_SW, W, H)}"></i>` : "";
@@ -282,15 +286,17 @@ function tutRender() {
         h.sel
           ? ""
           : "see" in h
-            ? `<div class="tut-see" data-k="${k}" style="${tutPct(h.r, W, H)}">${h.see ? `<span class="tut-lab${h.lab ? " " + h.lab : (h.r[3] - h.r[1]) / H > 0.3 ? " in" : h.up || h.r[3] / H > 0.8 ? " up" : ""}${h.r[0] / W > 0.6 ? " rt" : ""}">${escapeHtml(h.see)}</span>` : ""}</div>`
-            : `<button class="tut-hot${h.arrow ? " arrow" : ""}" data-h="${k}" style="${tutPct(h.r, W, H)}" aria-label="여기를 누르세요">${h.arrow ? "▶" : ""}</button>`
+            ? `<div class="tut-see" data-k="${k}" style="${tutPct(h.r, ...TUT_IMG[h.img || s.img].slice(1))}">${h.see ? `<span class="tut-lab${h.lab ? " " + h.lab : (h.r[3] - h.r[1]) / H > 0.3 ? " in" : h.up || h.r[3] / H > 0.8 ? " up" : ""}${h.r[0] / W > 0.6 ? " rt" : ""}">${escapeHtml(h.see)}</span>` : ""}</div>`
+            : `<button class="tut-hot${h.arrow ? " arrow" : ""}${h.txt ? " tx" : ""}" data-h="${k}" style="${tutPct(h.r, W, H)}" aria-label="여기를 누르세요">${h.arrow ? "▶" : h.txt ? `<span>${escapeHtml(h.txt)}</span>` : ""}</button>`
       )
       .join("")}<div class="tut-point" hidden><i></i><u></u><b>눌러 보세요</b></div><div class="tut-pop" hidden></div><div class="tut-big" hidden></div><div class="tut-toast" hidden></div>`;
   }
   const m = tutMis(s.part);
+  const core = tutCore(steps);
+  const extra = s.more || s.menu; // 30-12: 더 알아보기 = STEP · 진행 막대에서 셈하지 않음
   box.innerHTML = `<div class="tut-box" aria-label="${title}">
-  <div class="tut-head"><span class="tut-ms">${m ? `MISSION ${m} / 3` : "BRIEFING"}</span><span class="tut-part">${m ? s.part.replace(/^\d단계 /, "") : s.part}</span><span class="tut-no-step">STEP ${String(tut.i + 1).padStart(2, "0")} / ${steps.length}</span></div>
-  <div class="tut-pg">${steps.map((x, k) => `<button type="button" class="tut-sq ${k < tut.i ? "d" : k === tut.i ? "c" : ""}${k + 1 < steps.length && tutMis(steps[k + 1].part) !== tutMis(x.part) ? " g" : ""}" data-j="${k}" title="${k + 1}. ${escapeHtml(x.part)}" aria-label="${k + 1}번째 걸음으로"></button>`).join("")}</div>
+  <div class="tut-head"><span class="tut-ms">${extra ? "MORE" : m ? `MISSION ${m} / 3` : "BRIEFING"}</span><span class="tut-part">${s.more ? `더 알아보기 · ${escapeHtml(s.more)}` : m ? s.part.replace(/^\d단계 /, "") : s.part}</span><span class="tut-no-step">${extra ? "" : `STEP ${String(tut.i + 1).padStart(2, "0")} / ${core.length}`}</span></div>
+  <div class="tut-pg">${core.map((x, k) => `<button type="button" class="tut-sq ${extra || k < tut.i ? "d" : k === tut.i ? "c" : ""}${k + 1 < core.length && tutMis(core[k + 1].part) !== tutMis(x.part) ? " g" : ""}" data-j="${k}" title="${k + 1}. ${escapeHtml(x.part)}" aria-label="${k + 1}번째 걸음으로"></button>`).join("")}</div>
   <div class="tut-stage">${stage}</div>
   <div class="tut-dlg"><span class="tut-who">브리핑</span><div class="tut-btns"><button class="deck-btn alt tut-exit" data-b="voice">${tutVoiceBtn()}</button><button class="deck-btn alt tut-fast${tutFast() ? " on" : ""}" data-b="fast" aria-pressed="${tutFast()}">대사 바로 보기</button><button class="deck-btn alt tut-exit" data-b="close">${TUT_DOOR}나가기</button></div><p class="tut-text"></p><button class="tut-nx" data-b="next" aria-label="다음">▼</button></div>
 </div>`;
@@ -298,6 +304,7 @@ function tutRender() {
   if (m && m !== tut.lastM) box.querySelector(".tut-box").insertAdjacentHTML("beforeend", `<div class="tut-ban"><b>MISSION ${m}</b><span>${escapeHtml(s.part.replace(/^\d단계 /, ""))}</span></div>`);
   tut.lastM = m;
   tutGlitch();
+  box.querySelectorAll(".tut-mi").forEach((b) => b.classList.toggle("seen", tut.seen.has(b.dataset.more)));
   const sumJoin = box.querySelector("[data-sumjoin]");
   if (sumJoin) tutSumJoin(sumJoin); // 29-36
   if (s.fx === "start") {
@@ -318,6 +325,7 @@ function tutSay(n) {
   if (text == null) return;
   tut.seg = n;
   if (s.on?.[n]) tutClueFx(s.on[n]);
+  else if (s.on && n > 0 && s.on[n - 1] && !String(s.on[n - 1]).startsWith("img:")) clearInterval(tut.cyc);
   const p = document.querySelector("#tut .tut-text");
   clearInterval(tut.tw);
   let c = 0;
@@ -353,7 +361,7 @@ function tutSay(n) {
 // 누를 곳 / 보기만 하는 곳의 자리 (그림 위 % · sel 이면 연습 창 안 버튼의 자리)
 function tutHotPct(h) {
   if (h.r) {
-    const [, W, H] = TUT_IMG[tutStep().img];
+    const [, W, H] = TUT_IMG[h.img || tutStep().img];
     return { l: (h.r[0] / W) * 100, t: (h.r[1] / H) * 100, r: (h.r[2] / W) * 100, b: (h.r[3] / H) * 100, bar: h.r[3] / H < 0.06 };
   }
   const el = document.querySelector(`#tut .tut-stage ${h.sel}`);
@@ -396,11 +404,11 @@ function tutMark() {
   const ready = cur === undefined && (!last || tutDone());
   const nx = document.querySelector("#tut .tut-nx");
   if (nx && s.fx !== "start") nx.classList.toggle("tut-on", ready && (!last || !s.go));
-  const g = document.querySelector("#tut [data-go]");
-  if (g && s.fx !== "start") {
-    g.disabled = !(last && tutDone()); // 29-14: 마지막 글 조각까지 본 뒤에 켜짐
-    g.classList.toggle("tut-on", !g.disabled);
-  }
+  if (s.fx !== "start")
+    document.querySelectorAll("#tut [data-go]").forEach((g, k) => {
+      g.disabled = !(last && tutDone()); // 29-14: 마지막 글 조각까지 본 뒤에 켜짐
+      g.classList.toggle("tut-on", !g.disabled && k === 0);
+    });
 }
 // 누른 버튼 바로 아래에 꼬리 달린 말풍선 (그 버튼의 설명)
 function tutTip(text, r) {
@@ -443,13 +451,27 @@ function tutQrHtml(real) {
 const TUT_PRINT = `<div class="tut-pd"><div class="pd-prev"><img src="${TUT_FRONT}" alt=""></div><div class="pd-side"><h3>인쇄</h3>
 <p><span>대상</span><b>교실 프린터</b></p><p><span>페이지</span><b>모두</b></p><p><span>매수</span><b>학생 수만큼</b></p><p><span>레이아웃</span><b>가로</b></p>
 <p class="pd-on"><span>양면</span><b><i></i>양면 인쇄</b></p><div class="pd-btns"><span>취소</span><span class="ok">인쇄</span></div></div></div><small>연습 화면이라 실제로 인쇄되지 않습니다.</small>`;
-// 29-16: 단서카드 앞뒷면 · 겹쳐서 반으로 접기 · 바깥 두 면 이름표
+// 30-5: 펼친 2쪽 · 3쪽 → 반으로 접음(겉 4쪽) → 뒤집음(1쪽)을 되풀이 · 30-4: 겹쳐 접은 묶음에서 바깥쪽 카드부터 한 장씩 빠짐
+// 단서카드 파일: 앞면 = 4쪽 | 1쪽, 뒷면 = 2쪽 | 3쪽
 function tutClueFx(kind) {
   const half = (side, src = TUT_FRONT) => `background-image:url('${src}');background-position:${side} center`;
-  if (kind === "duplex") tutBig(`<div class="tut-duplex"><figure><img src="${TUT_FRONT}" alt=""><figcaption>앞면</figcaption></figure><figure><img src="${TUT_BACK}" alt=""><figcaption>뒷면</figcaption></figure></div>`, "wide");
-  else if (kind === "fold") tutBig(`<div class="tut-fold"><i class="tf-under" style="--n:2"></i><i class="tf-under" style="--n:1"></i><div class="tf-sheet"><div class="tf-half r" style="${half("right")}"></div><div class="tf-half l"><b class="f" style="${half("left")}"></b><b class="bk" style="${half("right", TUT_BACK)}"></b></div></div></div>`, "wide");
-  else if (kind === "close") ["tut-big", "tut-pop"].forEach((c) => document.querySelector(`#tut .${c}`)?.setAttribute("hidden", ""));
-  else if (kind === "label") tutBig(`<div class="tut-folded"><figure><div class="tf-pg" style="${half("right")}"></div><figcaption>1쪽</figcaption></figure><figure><div class="tf-pg" style="${half("left")}"></div><figcaption>4쪽</figcaption></figure></div>`, "wide");
+  clearInterval(tut.cyc);
+  if (kind.startsWith("img:")) return tutStage(kind.slice(4));
+  if (kind === "fold3") {
+    const pg = (side, src, n, cls) => `<div class="f3-p ${cls}" style="${half(side, src)}"><b>${n}쪽</b></div>`;
+    tutBig(`<div class="tut-f3" data-s="1"><div class="f3-card">${pg("left", TUT_BACK, 2, "l")}${pg("right", TUT_BACK, 3, "r")}${pg("left", TUT_FRONT, 4, "o4")}${pg("right", TUT_FRONT, 1, "o1")}</div><p class="f3-cap"><span class="c1">펼친 면: 2쪽 · 3쪽</span><span class="c2">반으로 접으면 겉에 4쪽</span><span class="c3">뒤집으면 1쪽</span></p></div>`, "wide");
+    const el = document.querySelector("#tut .tut-f3");
+    let k = 1;
+    tut.cyc = setInterval(() => {
+      k = k % 3 + 1;
+      if (k === 1) el.classList.add("rs"), void el.offsetWidth; // 처음으로 = 움직임 없이 되돌림
+      el.dataset.s = k;
+      if (k === 1) requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("rs")));
+    }, 2400);
+    return;
+  }
+  if (kind === "stack") return tutBig(`<div class="tut-stack"><div class="sk-pile">${[6, 5, 4, 3, 2, 1].map((n) => `<i class="sk n${n}" style="${half("left")}"></i>`).join("")}</div><span class="sk-to">학생에게</span></div>`, "wide");
+
 }
 // 29-36: 요약 장 오른쪽 = 지금 방의 실제 QR · 주소 · 「현재 N명 입장했습니다.」
 function tutSumJoin(el) {
@@ -468,7 +490,7 @@ function tutDo(h) {
   else if (h.do === "qrcopy") tutToast("학생 입장 주소를 복사했습니다.");
   else if (h.do === "toc") tutBig(`<img src="./media/tutorial/toc.webp" alt="목차 창"><small>목차 창 (연습이라 쪽은 움직이지 않습니다)</small>`);
   else if (h.do === "monwin") tutBig(`<div class="tut-win"><div class="tw-bar"><i></i><i></i><i></i><span>보조 화면 · 새 창</span></div><img src="./media/tutorial/mon.webp" alt="보조 화면"></div><small>연습이라 창은 열리지 않습니다.</small>`, "win"); // 29-24
-  else if (h.do === "newroom") tutBig(`<div class="ui-dialog tut-dlgx"><p class="ui-msg">새 방을 만들까요?\n지금 방(코드 0000)의 학생 기록과 연결이 끊어지고, 학생 화면과 보조 화면에서 새 방 코드를 입력해야 합니다.</p><div class="ui-row"><button type="button" class="btn alt" data-x>취소</button><button type="button" class="btn" data-x>확인</button></div></div><small>연습이라 방은 바뀌지 않습니다.</small>`);
+  else if (h.do === "newroom") tutBig(`<div class="ui-dialog tut-dlgx"><p class="ui-msg">새 방을 만들까요?\n지금 방(코드 0000)에 접속한 학생 번호와 제출한 답이 모두 초기화되고, 학생 화면과 보조 화면에서 새 방 코드를 입력해야 합니다.</p><div class="ui-row"><button type="button" class="btn alt">취소</button><button type="button" class="btn tut-nrok" data-h="1">확인</button></div></div><small>연습이라 방은 바뀌지 않습니다.</small>`); // 30-8: 실제 확인 창과 같은 글 · 「확인」 = 다음 걸음
   else if (h.do === "sfx") tutSfx();
   else if (h.do === "fs") {
     const d = document.documentElement;
@@ -505,7 +527,8 @@ function tutClick(e) {
     if (tutFast()) tut.full?.();
     return;
   }
-  if ("go" in b.dataset) return tutGoBtn();
+  if ("go" in b.dataset) return tutGoBtn(b.dataset.to);
+  if (b.dataset.more) return tutGo(TUT[tut.kind].steps.findIndex((x) => x.more === b.dataset.more)); // 30-12: 더 알아보기 항목
   if (!("h" in b.dataset)) return;
   const k = Number(b.dataset.h);
   const h = s.hot[k];
