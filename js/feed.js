@@ -261,6 +261,59 @@ function demoPickDone() {
   app.querySelector(".kv-modal")?.remove();
   app.insertAdjacentHTML("beforeend", `<div class="kv-modal" role="dialog" aria-modal="true"><div class="kv-dialog pick-dialog"><h2>연습이 끝났습니다.</h2><div class="kv-dialog-actions"><button class="kv-dialog-btn pick-ok" onclick="demoPick=null;pickModalHidden=null;feedLobby('act1',null,null,{pick:true});app.scrollTop=0">처음으로</button></div></div></div>`);
 }
+// 요청사항33 33-3 (2026-12-08): 38쪽 시범 = 저절로 되풀이 (약 10초: 쉬기 2 · 내려가기 3 · 고르기 1.5 · 「확정」 1.5 · 확정된 모습 2). 사람 손은 막음
+function demoPickAuto() {
+  document.body.classList.add("demo-auto");
+  for (const ev of ["click", "wheel", "touchstart", "touchmove", "keydown", "mousedown"]) document.addEventListener(ev, (e) => e.isTrusted && (e.stopImmediatePropagation(), e.preventDefault()), { capture: true, passive: false });
+  const cur = document.createElement("div");
+  cur.className = "demo-cursor";
+  document.body.append(cur);
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const pointAt = (el) => {
+    const r = el.getBoundingClientRect();
+    cur.style.left = r.left + r.width / 2 + "px";
+    cur.style.top = r.top + r.height / 2 + "px";
+    cur.classList.add("on");
+  };
+  const tap = async (el) => {
+    pointAt(el);
+    await wait(700);
+    cur.classList.add("tap");
+    await wait(250);
+    cur.classList.remove("tap");
+  };
+  const scrollTo = (y, ms) => new Promise((done) => {
+    const y0 = app.scrollTop, t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+      app.scrollTop = y0 + (y - y0) * e;
+      k < 1 ? requestAnimationFrame(step) : done();
+    };
+    requestAnimationFrame(step);
+  });
+  (async () => {
+    for (;;) {
+      demoPick = null;
+      pickModalHidden = null;
+      feedLobby("act1", null, null, { pick: true });
+      app.scrollTop = 0;
+      cur.classList.remove("on");
+      await wait(2000);
+      const card = app.querySelectorAll(".kongi-grid .kongi-card")[6];
+      if (!card) { await wait(1000); continue; }
+      await scrollTo(Math.max(0, card.offsetTop - app.clientHeight * 0.35), 3000);
+      await tap(card);
+      pickVideo(6);
+      await wait(600);
+      const ok = app.querySelector(".pick-ok");
+      if (ok) await tap(ok);
+      app.querySelector(".kv-modal")?.remove();
+      app.insertAdjacentHTML("beforeend", pickModalHtml(6, true));
+      cur.classList.remove("on");
+      await wait(2000);
+    }
+  })();
+}
 function pickReselect(i) {
   pickModalHidden = i;
   app.querySelector(".kv-modal")?.remove();

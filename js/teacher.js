@@ -368,7 +368,7 @@ const TV_CENTER = {
   app1: "./media/slides/slide-app1.webp", // Data/이미지_16 「02 영상 수사 시작」 (16번) — 「전원 시작」 뒤에만
   app2: "./media/slides/slide-41.webp", // 55쪽 「콩이 사건 다시 조사하기」 그림을 한 번 더 (시안 정할 것 1) · 14-20 뒤로는 재수사 시작 전 · 결과 입력 때만
   app2watch: "./media/slides/tv-act2-lobby.webp?v=7", // 27-23: 1280×720 학생 화면에서 양옆 · 위 빈 띠를 뺀 1111×678 로 다시 찍음 // 23-10: 1180×664 로 다시 찍음 // 요청사항20 20-9: 아래 검은 띠 30px 잘라 냄 (태블릿 테두리) // 요청사항17 17-12: a-4 새 제목으로 다시 찍음 // 요청사항15 15-20: c-1 새 제목 · 작은 그림으로 다시 찍음 // 요청사항14 14-20: 재수사 중 = 학생 패드 KONGI VIDEO 영상 목록 (재수사 · 본 영상 0 / 16, 1180 폭에서 찍음)
-  app2input: "./media/slides/tv-act2-input.webp?v=2", // 27-23 · 27-28: 새 제목 「…어떻게 바뀌었나요?」로 1111×678 다시 찍음 // 요청사항20 20-8: 69쪽 재수사 결과 입력 = 학생 패드 「재수사를 마친 지금, 내 생각은 어디에 있나요?」 캡처 (1차 판단을 낸 학생)
+  app2input: "./media/slides/tv-act2-input.webp?v=3", // 요청사항33 33-15: 카드를 패드 화면 위아래 가운데로 (위 빈 곳 101px) // 27-23 · 27-28: 새 제목 「…어떻게 바뀌었나요?」로 1111×678 다시 찍음 // 요청사항20 20-8: 69쪽 재수사 결과 입력 = 학생 패드 「재수사를 마친 지금, 내 생각은 어디에 있나요?」 캡처 (1차 판단을 낸 학생)
   algo: "./media/slides/algo-still.webp" // 요청사항20 20-9: 학생 화면 캡처가 아닌 방송 장면이라 태블릿 테두리 없음 · 59쪽 ② 알고리즘 설정 스틸컷 = Data/이미지_27 (1920×1200 비율 그대로 · 요청사항2_메인 35번)
 };
 // 학생 화면 사진(media/caseN/screen-단계.webp) 아래쪽 빈 곳을 잘라 보이던 TV_SHOT_H 는 요청사항23 23-10 으로 없앰 (16:9 틀 · tvPad)
@@ -435,7 +435,7 @@ function tvLayout(o) {
       const total = o.rows.length;
       const done = o.rows.filter((r) => !r[2]).length;
       const nums = o.progCount === false ? [["입장", total]] : [["입장", total], ["제출", done], ["아직", total - done]];
-      const big = countOnly || !plain ? "패드를 보세요" : String(o.status).replace(/\s*·\s*\d+명 남음$/, ""); // 「N명 남음」은 아래 「아직」 줄과 같음
+      const big = o.say ? o.say : countOnly || !plain ? "패드를 보세요" : String(o.status).replace(/\s*·\s*\d+명 남음$/, ""); // 「N명 남음」은 아래 「아직」 줄과 같음
       // 요청사항27 27-22 (2026-11-30): 연한 하늘색 바탕 + 오른쪽 = 고리 달린 수첩 틀 「수사 안내」 (돋보기 · 안내말 · 학생 수 · ▶ 를 누르면 일어날 일). 시안 Data/반영 완료/시안_27-22_패드 쓰는 쪽 바탕과 탐정 노트.html
       const fl = typeof tvFlow !== "undefined" && tvFlow?.entry === deckEntry() ? tvFlow : null; // ▶ 옆 설명(deck-tip)은 이 쪽에서 수첩 아래로
       return `<div class="tv-split tv4 tv5">
@@ -495,7 +495,8 @@ function tvIntroSlide(src, line, alt) {
 const tvSayCls = (t) => { const n = (String(t).match(/[가-힣]/g) || []).length; return n > 9 ? " wrap" : n > 6 ? " long" : ""; };
 // 요청사항29 29-6 (2026-12-03): 38쪽 태블릿 안 = 내려 보고 눌러 볼 수 있는 연습 학생 화면 (iframe ?role=student&demo=pick · 저장 없음)
 // 교사 화면은 학생이 낼 때마다 다시 그려지므로, iframe 은 body 에 한 번 만들어 두고 태블릿 화면 자리(.tv-live-slot) 위에 겹쳐 맞춤 (옮기면 다시 불러옴)
-const TV_LIVE_HTML = `<div class="tv-slide shot"><div class="shot-cap">학생 화면<span class="tv-live-tag">연습 화면 · 내려 보고 눌러 볼 수 있습니다</span></div><div class="tv-tablet"><div class="tv-scr tv-live-slot"></div></div></div>`;
+// 요청사항33 33-3 (2026-12-08): 태블릿 안 = 저절로 되풀이되는 시범 (내려가기 → 영상 고르기 → 「확정」, &auto=1 · 누를 수 없음) · 위 글 「영상 선택하는 방법」
+const TV_LIVE_HTML = `<div class="tv-slide shot"><div class="shot-cap">영상 선택하는 방법</div><div class="tv-tablet"><div class="tv-scr tv-live-slot"></div></div></div>`;
 function tvLiveSync() {
   const slot = document.querySelector("#app .tv-live-slot");
   let box = document.getElementById("tvLive");
@@ -503,7 +504,7 @@ function tvLiveSync() {
   if (!box) {
     box = document.createElement("div");
     box.id = "tvLive";
-    box.innerHTML = `<iframe src="?role=student&demo=pick" title="연습 학생 화면"></iframe>`;
+    box.innerHTML = `<iframe src="?role=student&demo=pick&auto=1" title="영상 선택하는 방법 시범" tabindex="-1"></iframe>`; // 33-3
     document.body.append(box);
   }
   const r = frameRect(slot);
@@ -623,7 +624,8 @@ function teacherPick(code, joined, picks, pickOks = []) {
     head: "① 활동 1 · 첫 영상 고르기",
     status: canStart ? "모두 확정했습니다" : `확정 ${joined.length - notPicked.length} / ${joined.length}`,
     statusCls: canStart ? "done" : "",
-    statusSub: canStart ? "" : "첫 번째로 볼<br>영상 1개를 고르세요", // 요청사항27 27-21: 「패드를 보세요」 아래 한 줄 (수첩 폭에서 「고르세요」만 따로 떨어지지 않게 줄을 나눔)
+    say: "영상 수사하는 법", // 요청사항33 33-3: 수첩 = 「영상 수사하는 법」 + 설명 한 문장 (입장 · 제출 · 아직 · 버튼은 그대로)
+    statusSub: "스크롤을 내려 수사하고 싶은 영상을 선택하고, 바꿀 생각이 없다면 '확정'을 누릅니다.", // 전: 「첫 번째로 볼 영상 1개를 고르세요」 // 요청사항27 27-21: 「패드를 보세요」 아래 한 줄 (수첩 폭에서 「고르세요」만 따로 떨어지지 않게 줄을 나눔)
     stats: [[joined.length, "입장"], [notPicked.length, "아직 확정 안 함"]],
     note: canStart ? "모두 확정했습니다. ▶를 눌러 시작하세요." : "학생들이 첫 번째로 수사할 영상을 선택하는 중입니다. 모든 학생이 영상을 확정하면 다음 슬라이드로 이동하여 영상을 재생시키세요.", // 요청사항13 13-9 · 요청사항14 14-10
     noteCls: canStart ? "done" : "",
@@ -736,7 +738,7 @@ async function teacherActivity2(code, room) {
     action = ""; // 요청사항2_메인 36번 (예전 이름 「재수사 결과 입력하기」)
   } else {
     // 요청사항6 6-1: 결과 입력을 연 뒤 「한 명 뽑기」 (2차 판단을 낸 학생이 없으면 누를 수 없음)
-    action = `<button class="btn tv-pick-btn" onclick="tvPickDo('${code}')"${second.length ? "" : " disabled"}>발표자 뽑기</button>`; // 요청사항13 13-23: 39쪽과 같은 이름 // 10-15: 오른쪽 바에 남는 버튼은 이것 하나
+    action = `<button class="btn tv-pick-btn" onclick="tvPickDo('${code}')"${second.length ? "" : " disabled"}>발표자 뽑기</button><p class="tv-pick-help">누르면 발표할 학생을 한 명 뽑습니다. 발표를 거부하면 「다시 뽑기」를 누릅니다.</p>`; // 요청사항33 33-23 다: 버튼 바로 아래 설명 한 줄 (창의 버튼 이름 = 「다시 뽑기」) // 요청사항13 13-23: 39쪽과 같은 이름 // 10-15: 오른쪽 바에 남는 버튼은 이것 하나
   }
   // 16-1: ▶ = 다음 쪽(재수사 시작 · 결과 입력 열기 · 활동 2 마치기), ◀ = 앞 쪽 (재수사 · 결과 입력에서는 안 낸 학생이 있을 때만 창)
   const left2 = total - second.length;

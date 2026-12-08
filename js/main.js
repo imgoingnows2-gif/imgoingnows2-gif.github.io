@@ -27,6 +27,7 @@ function home() {
       window.DEMO_PICK = true;
       document.body.classList.add("demo-pick");
       feedLobby("act1", null, null, { pick: true });
+      if (params.get("auto") === "1") demoPickAuto(); // 요청사항33 33-3: 메인 화면 38쪽 시범 (feed.js)
       return;
     }
     if (params.get("view") !== "1") document.body.insertAdjacentHTML("beforeend", fsButtonHtml("fs-student"));
