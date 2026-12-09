@@ -557,13 +557,13 @@ const TIME_PLAN = [
   { group: "활동 1", name: "활동1. ② 영상 수사", from: 17, to: "app1", work: "패드 사용 주의점, 첫 영상 고르기, 영상 4개, 수사 결과 제출, 단서카드 3쪽 쓰기", min: 10 },
   { group: "활동 1", name: "활동1 돌아보기", from: 27, to: "35a", work: "추리 결과와 발표, 왜 결론이 다를까, 진짜 미션", min: 5 },
   { group: "활동 2", name: "활동2. 확증편향의 정의와 문제점", from: 36, to: "t54a", work: "02. 확증편향 알아보기, 영상" /* 33-8: 38c 가 두 번째 영상 뒤로 가서 끝 = t54a */, min: 5 },
-  { group: "활동 2", name: "활동2. 멈추다 전략", from: "40a", to: "40c", work: "영상 「확증편향 벗어나기」, 멈·추·다 정리", min: 4 },
+  { group: "활동 2", name: "활동2. 멈추다 전략", from: "40a", to: "t65b" /* 34-2: 새 쪽 둘 */, work: "영상 「확증편향 벗어나기」, 멈·추·다 정리", min: 4 },
   { group: "활동 2", name: "활동2. 알고리즘 끄기", from: "40d", to: 41, work: "알고리즘에 갇힘, 시청 기록 끄기, MISSION 02", min: 5 },
   { group: "활동 2", name: "활동2. 영상 재수사", from: "app2:watch", to: "app2:input", work: "영상 16개, 결과 입력, 발표자 뽑기", min: 11 },
   { group: "활동 3", name: "활동3. 도전1", from: 43, to: "app3:1:video", work: "03. 확증편향 멈추기, 도전 1 (검색)", min: 7 },
   { group: "활동 3", name: "활동3. 도전2", from: "app3:2:intro", to: "app3:2:core", work: "도전 2 (SNS)", min: 6 },
   { group: "활동 3", name: "활동3. 도전3", from: "app3:3:intro", to: "app3:clear", work: "도전 3 (AI 채팅), 모든 도전 완료", min: 8 },
-  { group: "정리", name: "정리. CCTV 풀버전 확인", from: "cctv", to: "cctv", work: "CCTV 영상(52초)", min: 2 },
+  { group: "정리", name: "정리. CCTV 풀버전 확인", from: "cctv", to: "t98b" /* 34-2: 새 쪽 둘 */, work: "CCTV 영상(52초)", min: 2 },
   { group: "정리", name: "정리. 다시 판단하기", from: "app4", to: "app4", work: "위치 보내기", min: 2 },
   { group: "정리", name: "정리. 단서 카드 4쪽", from: 35, to: "49b", work: "MISSION RESULT, 단서카드 4쪽, 마무리", min: 5 }
 ].map((s) => ({ ...s, fromKey: s.from, toKey: s.to, get from() { return entryNo(this.fromKey); }, get to() { return entryNo(this.toKey); } }));

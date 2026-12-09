@@ -496,7 +496,7 @@ const tvSayCls = (t) => { const n = (String(t).match(/[가-힣]/g) || []).length
 // 요청사항29 29-6 (2026-12-03): 38쪽 태블릿 안 = 내려 보고 눌러 볼 수 있는 연습 학생 화면 (iframe ?role=student&demo=pick · 저장 없음)
 // 교사 화면은 학생이 낼 때마다 다시 그려지므로, iframe 은 body 에 한 번 만들어 두고 태블릿 화면 자리(.tv-live-slot) 위에 겹쳐 맞춤 (옮기면 다시 불러옴)
 // 요청사항33 33-3 (2026-12-08): 태블릿 안 = 저절로 되풀이되는 시범 (내려가기 → 영상 고르기 → 「확정」, &auto=1 · 누를 수 없음) · 위 글 「영상 선택하는 방법」
-const TV_LIVE_HTML = `<div class="tv-slide shot"><div class="shot-cap">영상 선택하는 방법</div><div class="tv-tablet"><div class="tv-scr tv-live-slot"></div></div></div>`;
+const TV_LIVE_HTML = `<div class="tv-slide shot"><div class="shot-cap demo-cap">영상 선택하는 방법</div><div class="tv-tablet"><div class="tv-scr tv-live-slot"></div></div></div>`;
 function tvLiveSync() {
   const slot = document.querySelector("#app .tv-live-slot");
   let box = document.getElementById("tvLive");

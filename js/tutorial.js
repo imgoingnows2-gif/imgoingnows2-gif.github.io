@@ -11,11 +11,12 @@
 // - more = 「더 알아보기」 항목 걸음 (그 항목의 마지막 걸음 뒤 · 첫 걸음의 ← = 더 알아보기 카드로)
 // - 맨 위 진행 막대 네모 = 그 걸음으로 바로. 「나가기」 = 닫기
 // 화면이나 기능이 바뀌면 이 걸음(그림 · hot 자리 · 글)도 함께 고치고 음성을 다시 만든 뒤 TUT_VER 를 올림
-const TUT_VER = 6; // 요청사항33 (2026-12-08): ◀ ▶ · 교사 튜토리얼 음성 없앰(33-25) · 걸음 정리 // 30: 핵심 편 + 더 알아보기로 다시 짜고 음성 다시 만듦 (목소리는 28 과 같음)
+const TUT_VER = 7; // 요청사항34 (2026-12-09): 단서카드 묶음 · 학생 입장 장면 뺌 · 키 설명 한 번 · 도전 2 그림 // 요청사항33 (2026-12-08): ◀ ▶ · 교사 튜토리얼 음성 없앰(33-25) · 걸음 정리 // 30: 핵심 편 + 더 알아보기로 다시 짜고 음성 다시 만듦 (목소리는 28 과 같음)
 const TUT_IMG = {
   // [파일, 원본 가로, 세로] · hot 의 r = 원본 픽셀 [왼, 위, 오른, 아래]
   main: ["main.webp", 1920, 1080], // 76쪽 도전 1 · 다 (29: 맨 위 바 「학생 링크 · QR」 · 방 코드 옆 새로고침 그림으로 다시 찍음)
   main2: ["main2.webp", 1920, 1080], // 29-19: 2쪽 (수업 전 화면) · 맨 위 바
+  ch2: ["ch2.webp", 1920, 1080], // 34-8: 도전 2 첫 쪽 메인 화면
   main0: ["main0.webp", 1920, 1080], // 29-29: 76쪽 · 입장 24명 · 제출 24명 · 아직 0명 · ▶ 빛남
   p1: ["p1.webp", 1920, 1080], // 29-21: 1쪽
   mon: ["mon.webp", 1600, 900], // 보조 화면 (지금 화면 탭 · 「예시 화면」)
@@ -41,7 +42,7 @@ const TUT_IMG = {
 const TUT_BAR = { 새방: [133, 12, 165, 44], 목차: [1337, 10, 1387, 45], 단서카드: [1401, 10, 1479, 46], "학생 링크 · QR": [1493, 10, 1603, 45], "보조 링크": [1617, 10, 1696, 45], 효과음: [1710, 10, 1815, 45], 전체화면: [1829, 10, 1904, 45] };
 const TUT_SW = [1768, 19, 1802, 37]; // main.webp 속 효과음 스위치 자리 (연습 화면에서 켜고 끄는 모양을 그 위에 겹침)
 // 요청사항33 33-17 · 33-18 (2026-12-08): ▼ 대신 ◀ ▶ (대화창 오른쪽 끝에 둘) · 맨 위 막대 칸을 누르면 그 걸음으로
-const TUT_KEYS = `<div class="tut-keys"><span><kbd>→</kbd><kbd>스페이스 바</kbd><kbd>엔터</kbd><kbd>▶</kbd>다음</span><span><kbd>←</kbd><kbd>◀</kbd>앞 걸음</span><span><kbd>Esc</kbd>나가기</span></div><p class="tut-jump">맨 위 막대의 칸을 누르면 그 걸음으로 바로 갑니다.</p>`;
+const TUT_KEYS = `<div class="tut-keys"><span><kbd>→</kbd><kbd>스페이스 바</kbd><kbd>엔터</kbd><kbd>▶</kbd>다음</span><span><kbd>←</kbd><kbd>◀</kbd>앞 장면</span><span><kbd>Esc</kbd>나가기</span></div><p class="tut-jump">맨 위 막대의 칸을 누르면 그 장면으로 바로 갑니다.</p>`;
 const tutCard = (h, body) => `<h2>${h}</h2>${body}`;
 const TUT_RULES = `<ul class="tut-no"><li><s>남의 번호로 입장</s></li><li><s>새로고침</s></li><li><s>뒤로가기</s></li></ul>`;
 const TUT_JOIN_NO = [644, 320, 769, 371]; // join.webp 의 5번
@@ -89,7 +90,7 @@ const TUT_MORE = [
   ],
   ["효과음", [{ img: "main", hot: [{ r: TUT_BAR.효과음, do: "sfx" }], text: ["스위치가 초록색이면 효과음이 켜진 것, 회색이면 꺼진 것입니다. 영상 소리는 그대로 납니다. 눌러 보세요."] }]],
   // 33-23 마: 「학생에게 알려 줄 규칙」은 학생 튜토리얼과 같아 뺌
-  ["도전 탭", [{ img: "main", hot: [{ r: TUT_TABS, tip: "도전 탭: 그 도전의 첫 쪽으로 바로 갑니다." }], text: ["활동 3에서는 맨 위 바의 도전 탭을 눌러 그 도전의 첫 쪽으로 바로 갑니다. 「도전 2」를 눌러 보세요."] }]], // 33-23 나
+  ["도전 탭", [{ img: "main", hot: [{ r: TUT_TABS, stage: "ch2" }], text: ["활동 3에서는 맨 위 바의 도전 탭을 눌러 그 도전의 첫 쪽으로 바로 갑니다. 「도전 2」를 눌러 보세요.", "도전 2의 첫 쪽으로 왔습니다."] }]], // 33-23 나 · 34-8: 누르면 그림이 도전 2 첫 쪽(ch2)으로
   ["수업 타이머", [{ img: "mon", hot: [{ r: [14, 83, 297, 340], see: "수업 타이머", lab: "in" }], text: ["메인 화면이 4쪽에 오면 보조 화면의 수업 타이머가 저절로 시작합니다."] }]],
 ];
 
@@ -97,7 +98,7 @@ const TUT = {
   teacher: {
     title: "사건 브리핑 · 교사용",
     steps: [
-      { part: "브리핑", card: tutCard("사건 브리핑", `<ol class="tut-parts"><li>1단계 준비물</li><li>2단계 수업 안내</li><li>3단계 보조 화면</li></ol>${TUT_KEYS}`), go: "브리핑 시작", text: ["사건 브리핑을 시작합니다. 수업 준비와 진행 방법을 세 단계로 안내합니다.", "▶나 오른쪽 화살표 키로 넘기고, ◀나 왼쪽 화살표 키로 돌아갑니다. Esc 키는 나가기입니다.", "맨 위 막대의 칸을 누르면 그 걸음으로 바로 갑니다."] }, // 33-17 · 33-18
+      { part: "브리핑", card: tutCard("사건 브리핑", `<ol class="tut-parts"><li>1단계 준비물</li><li>2단계 수업 안내</li><li>3단계 보조 화면</li></ol>${TUT_KEYS}`), go: "브리핑 시작", text: ["사건 브리핑을 시작합니다. 수업 준비와 진행 방법을 세 단계로 안내합니다.", "▶나 오른쪽 화살표 키로 넘기고, ◀나 왼쪽 화살표 키로 돌아갑니다. Esc 키는 나가기입니다.", "맨 위 막대의 칸을 누르면 그 장면으로 바로 갑니다."] }, // 33-17 · 33-18 · 2026-12-09: 화면 글 「걸음」은 번역체라 「장면」으로
       {
         part: "1단계 준비물",
         img: "main2",
@@ -107,16 +108,17 @@ const TUT = {
       },
       { part: "1단계 준비물", img: "monitors", hot: [{ r: [836, 176, 1524, 575], see: "보조 화면 (교사만 봄)" }], text: ["학생이 보는 TV에는 메인 화면을, 교사 모니터에는 보조 화면을 띄웁니다."] },
       { part: "1단계 준비물", img: "main2", hot: [{ r: TUT_BAR["보조 링크"], do: "monwin", tip: "보조 링크: 보조 화면을 새 창으로 엽니다." }], text: ["「보조 링크」를 누르면 보조 화면이 새 창으로 열립니다. 그 창을 교사 모니터로 옮깁니다. 눌러 보세요."] }, // 33-21: 더 알아보기에서 옮김
-      { part: "1단계 학생 입장", img: "pad", on: { 1: "img:p1" }, hot: [{ img: "p1", r: [976, 495, 1665, 702], see: "", seg: 1 }], text: ["학생에게 패드를 나눠 줍니다.", "학생과 함께 준비하려면 1쪽의 「학생 튜토리얼」을 TV에 띄웁니다."] },
+      // 34-5: 패드 나눠 주기 · 학생 링크 · QR = 「1단계 준비물」 끝 (「1단계 학생 입장」 이름 없앰)
+      { part: "1단계 준비물", img: "pad", on: { 1: "img:p1" }, hot: [{ img: "p1", r: [976, 495, 1665, 702], see: "", seg: 1 }], text: ["학생에게 패드를 나눠 줍니다.", "학생과 함께 준비하려면 1쪽의 「학생 튜토리얼」을 TV에 띄웁니다."] },
       {
-        part: "1단계 학생 입장",
+        part: "1단계 준비물",
         img: "main2", // 29-17 · 29-19
         hot: [{ r: TUT_BAR["학생 링크 · QR"], do: "qr" }, { sel: ".tut-qrlink", do: "qrlink" }, { sel: ".tut-qrcopy", do: "qrcopy" }],
         text: ["「학생 링크 · QR」을 눌러 보세요.", "학생은 이 QR을 찍어 들어옵니다. QR 아래 주소를 누르면 바로 접속됩니다. 주소를 눌러 보세요.", "「복사」로 주소를 복사해 학급 소통방에 올려도 됩니다. 「복사」를 눌러 보세요."],
       },
-      { part: "1단계 학생 입장", img: "join", hot: [{ r: TUT_JOIN_NO, stage: "joinpick" }, { r: TUT_JOIN_GO, stage: "lobby" }], text: ["학생은 미리 정해 준 번호(1~40번)를 누르고 「입장」을 누릅니다. 번호를 눌러 보세요.", "「입장」을 눌러 보세요.", "「수사실에 입장하셨습니다.」가 뜨면 잘 들어온 것입니다. 수업이 시작되면 메인 화면의 진행에 맞춰 학생 화면도 자동으로 바뀝니다."] }, // 29-20 · 30-6
+      // 요청사항34 34-5: 학생 입장 화면 장면(번호 → 「입장」)은 학생 튜토리얼에만
       // 33-19: 「패드를 보세요 · 기다려 주세요」 걸음은 학생 튜토리얼에만
-      { part: "2단계 수업 안내", img: "s1", hot: [{ r: [1500, 400, 1580, 500], arrow: true, stage: "s2" }, { r: [1500, 400, 1580, 500], arrow: true, stage: "s3" }], text: ["쪽은 ▶, 오른쪽 화살표 키, 스페이스 바, 엔터 키로 넘기고, ◀나 왼쪽 화살표 키로 돌아갑니다. 그림 쪽과 웹앱 쪽 모두 같습니다. ▶를 눌러 보세요.", "영상 쪽도 영상이 멈춘 뒤 이렇게 넘깁니다. 한 번 더 눌러 보세요."] }, // 30-10 · 33-22 · 33-23 가
+      { part: "2단계 수업 안내", img: "s1", hot: [{ r: [1500, 400, 1580, 500], arrow: true, stage: "s2" }, { r: [1500, 400, 1580, 500], arrow: true, stage: "s3" }], text: ["수업 쪽도 튜토리얼과 같은 키로 넘깁니다. 그림 쪽과 웹앱 쪽 모두 같습니다. ▶를 눌러 보세요.", "영상 쪽도 영상이 멈춘 뒤 이렇게 넘깁니다. 한 번 더 눌러 보세요."] }, // 30-10 · 33-22 · 33-23 가 · 34-6: 키 이름은 첫 카드에만
       { part: "2단계 수업 안내", img: "main", hot: [{ r: TUT_BAR.목차, do: "toc", tip: "목차: 쪽 그림 목록에서 골라 바로 갑니다." }], text: ["목차에서는 쪽 그림 목록에서 골라 바로 갑니다. 「목차」를 눌러 보세요."] }, // 33-20: 더 알아보기에서 옮김
       // 30-10: 패드를 쓰는 쪽 = 두 조각 (둘째 조각에서 그림이 「아직 0명」 · ▶ 빛남으로 바뀜)
       { part: "2단계 수업 안내", img: "main", on: { 1: "img:conf", 2: "img:main0" }, hot: [{ r: TUT_LEFT, see: "아직 내지 않은 학생 수", seg: 0 }, { img: "conf", r: TUT_CONF, see: "확인 창", seg: 1 }, { r: TUT_LEFT, see: "아직 0명", seg: 2 }, { r: TUT_NEXT, next: true, due: 2 }], text: ["학생이 패드를 쓰는 쪽입니다. 「수사 안내」에 아직 내지 않은 학생 수가 나옵니다.", "아직 내지 않은 학생이 있을 때 ▶를 누르면 확인 창이 뜹니다. 창의 오른쪽 버튼(여기서는 「열기」)을 누르면 그대로 넘어갑니다.", "모두 내면 ▶가 빛납니다. ▶를 눌러 보세요."] }, // 33-23 라: 확인 창
@@ -303,9 +305,9 @@ function tutRender() {
   const extra = s.more || s.menu; // 30-12: 더 알아보기 = STEP · 진행 막대에서 셈하지 않음
   box.innerHTML = `<div class="tut-box" aria-label="${title}">
   <div class="tut-head"><span class="tut-ms">${extra ? "MORE" : m ? `MISSION ${m} / 3` : "BRIEFING"}</span><span class="tut-part">${s.more ? `더 알아보기 · ${escapeHtml(s.more)}` : m ? s.part.replace(/^\d단계 /, "") : s.part}</span><span class="tut-no-step">${extra ? "" : `STEP ${String(tut.i + 1).padStart(2, "0")} / ${core.length}`}</span></div>
-  <div class="tut-pg">${core.map((x, k) => `<button type="button" class="tut-sq ${extra || k < tut.i ? "d" : k === tut.i ? "c" : ""}${k + 1 < core.length && tutMis(core[k + 1].part) !== tutMis(x.part) ? " g" : ""}" data-j="${k}" title="${k + 1}. ${escapeHtml(x.part)}" aria-label="${k + 1}번째 걸음으로"></button>`).join("")}</div>
+  <div class="tut-pg">${core.map((x, k) => `<button type="button" class="tut-sq ${extra || k < tut.i ? "d" : k === tut.i ? "c" : ""}${k + 1 < core.length && tutMis(core[k + 1].part) !== tutMis(x.part) ? " g" : ""}" data-j="${k}" title="${k + 1}. ${escapeHtml(x.part)}" aria-label="${k + 1}번째 장면으로"></button>`).join("")}</div>
   <div class="tut-stage">${stage}</div>
-  <div class="tut-dlg"><span class="tut-who">브리핑</span><div class="tut-btns">${tut.kind === "teacher" ? "" : `<button class="deck-btn alt tut-exit" data-b="voice">${tutVoiceBtn()}</button>`}<button class="deck-btn alt tut-fast${tutFast() ? " on" : ""}" data-b="fast" aria-pressed="${tutFast()}">대사 바로 보기</button><button class="deck-btn alt tut-exit" data-b="close">${TUT_DOOR}나가기</button></div><p class="tut-text"></p><div class="tut-nav"><button class="tut-pv" data-b="prev" aria-label="앞 걸음"${tut.i === 0 ? " disabled" : ""}>◀</button><button class="tut-nx" data-b="next" aria-label="다음">▶</button></div></div>
+  <div class="tut-dlg"><span class="tut-who">브리핑</span><div class="tut-btns">${tut.kind === "teacher" ? "" : `<button class="deck-btn alt tut-exit" data-b="voice">${tutVoiceBtn()}</button>`}<button class="deck-btn alt tut-fast${tutFast() ? " on" : ""}" data-b="fast" aria-pressed="${tutFast()}">대사 바로 보기</button><button class="deck-btn alt tut-exit" data-b="close">${TUT_DOOR}나가기</button></div><p class="tut-text"></p><div class="tut-nav"><button class="tut-pv" data-b="prev" aria-label="앞 장면"${tut.i === 0 ? " disabled" : ""}>◀</button><button class="tut-nx" data-b="next" aria-label="다음">▶</button></div></div>
 </div>`;
   // 28-3: 단계가 바뀌면 가운데에 「MISSION n」 이 크게 떴다가 올라감 · 걸음이 바뀌면 화면이 짧게 지직거림
   if (m && m !== tut.lastM) box.querySelector(".tut-box").insertAdjacentHTML("beforeend", `<div class="tut-ban"><b>MISSION ${m}</b><span>${escapeHtml(s.part.replace(/^\d단계 /, ""))}</span></div>`);
@@ -458,7 +460,7 @@ function tutQrHtml(real) {
 const TUT_PRINT = `<div class="tut-pd"><div class="pd-prev"><img src="${TUT_FRONT}" alt=""></div><div class="pd-side"><h3>인쇄</h3>
 <p><span>대상</span><b>교실 프린터</b></p><p><span>페이지</span><b>모두</b></p><p><span>매수</span><b>학생 수만큼</b></p><p><span>레이아웃</span><b>가로</b></p>
 <p class="pd-on"><span>양면</span><b><i></i>양면 인쇄</b></p><div class="pd-btns"><span>취소</span><span class="ok">인쇄</span></div></div></div><small>연습 화면이라 실제로 인쇄되지 않습니다.</small>`;
-// 30-5: 펼친 2쪽 · 3쪽 → 반으로 접음(겉 4쪽) → 뒤집음(1쪽)을 되풀이 · 30-4: 겹쳐 접은 묶음에서 바깥쪽 카드부터 한 장씩 빠짐
+// 30-5: 펼친 2쪽 · 3쪽 → 반으로 접음(겉 4쪽) → 뒤집음(1쪽)을 되풀이 · 30-4 → 34-4: 한꺼번에 접은 묶음에서 겉 종이부터 왼쪽으로 빠짐
 // 단서카드 파일: 앞면 = 4쪽 | 1쪽, 뒷면 = 2쪽 | 3쪽
 function tutClueFx(kind) {
   const half = (side, src = TUT_FRONT) => `background-image:url('${src}');background-position:${side} center`;
@@ -477,7 +479,8 @@ function tutClueFx(kind) {
     }, 2400);
     return;
   }
-  if (kind === "stack") return tutBig(`<div class="tut-stack"><div class="sk-pile">${[6, 5, 4, 3, 2, 1].map((n) => `<i class="sk n${n}" style="${half("left")}"></i>`).join("")}</div><span class="sk-to">학생에게</span></div>`, "wide");
+  // 요청사항34 34-4 (2026-12-09): 여러 장을 한꺼번에 반으로 접은 묶음 = 왼쪽은 겉 종이 한 장이 감싼 접힌 등, 오른쪽은 안쪽 종이 끝이 삐죽삐죽. 겉 종이(1쪽이 앞)부터 왼쪽 「학생에게」로 빠짐
+  if (kind === "stack") return tutBig(`<div class="tut-stack2"><span class="s2-to">학생에게</span><div class="s2-pile">${[0.9, 0.35, 1.2, 0.6, 1.5, 0.2].map((w, k) => `<i class="s2-in" style="right:-${w}cqw;top:${(k % 3) * 0.12}cqw"></i>`).join("")}<i class="s2-top" style="${half("right")}"></i><i class="s2-out" style="${half("right")}"></i></div></div>`, "wide");
 
 }
 // 29-36: 요약 장 오른쪽 = 지금 방의 실제 QR · 주소 · 「현재 N명 입장했습니다.」

@@ -7149,7 +7149,7 @@ body.deck-on:not(.deck-slide) .deck-pos { margin-left:0; }
 @keyframes skOut3 { 0%, 58% { transform:translate(.6cqw, .6cqw); opacity:1; } 74% { transform:translate(34cqw, 2cqw) rotate(6deg); opacity:1; } 78%, 94% { transform:translate(34cqw, 2cqw) rotate(6deg); opacity:0; } 100% { transform:translate(.6cqw, .6cqw); opacity:0; } }
 /* 30-12: 브리핑 끝 · 더 알아보기 카드 (버튼 여러 개) · 30-7: 누를 곳 안의 넣을 숫자 */
 .tut-gos { display:flex; gap:1.2cqw; justify-content:center; flex-wrap:wrap; }
-.tut-more { display:grid; grid-template-columns:repeat(3, 1fr); gap:1cqw; width:70%; }
+.tut-more { display:grid; grid-template-columns:repeat(2, 1fr); gap:1cqw; width:50%; } /* 34-7: 2 × 2 (전: 한 줄에 셋, 폭 70%) */
 .tut-mi { padding:1.1cqw .8cqw; border:.15cqw solid #36c8ff; border-radius:.8cqw; background:#0b2236; color:#fff; font:inherit; font-size:1.6cqw; font-weight:800; cursor:pointer; }
 .tut-mi:hover { background:#11405e; }
 .tut-mi.seen { border-color:#4b6a85; color:#9fb6cc; }
@@ -7176,3 +7176,30 @@ body.demo-auto .demo-cursor.tap { transform:scale(.7); background:rgba(255,225,7
 @keyframes tutNxR { 50% { transform:translateX(.35cqw); } }
 .tut-jump { margin:.8cqw 0 0; text-align:center; font-size:1.05cqw; color:#c9d6e6; }
 .tut-dlg .tut-text { width:calc(100% - 10cqw); } /* 33-17: 버튼 둘 자리 */
+/* 요청사항34 34-3: 48쪽 「진짜 미션」 CLEAR 도장 (1.3초에 크게 떠서 0.3초 만에 내려앉음 · 닿는 1.6초에 왼쪽 칸이 회색 · 화면이 살짝 흔들림) */
+.stamp-page .stamp-card, .stamp-page .stamp-mark { position:absolute; pointer-events:none; }
+.stamp-page:not(.still) .stamp-card { opacity:0; animation:stampCard .01s linear 1.6s forwards; }
+.stamp-page:not(.still) .stamp-mark { opacity:0; animation:stampDrop .3s cubic-bezier(.55,0,.9,.45) 1.3s forwards; }
+.deck-stage .fx-page.enter-fly.stamp-page { animation:deck-enter-fly .6s cubic-bezier(.2,.7,.25,1) both, stampShake .28s linear 1.6s; }
+@keyframes stampDrop { from { opacity:0; transform:scale(2.4) rotate(-10deg); } 35% { opacity:1; } to { opacity:1; transform:scale(1) rotate(0); } }
+@keyframes stampCard { to { opacity:1; } }
+@keyframes stampShake { 0%, 100% { transform:translate(0, 0); } 20% { transform:translate(-.35%, .45%); } 45% { transform:translate(.3%, -.3%); } 70% { transform:translate(-.15%, .2%); } }
+/* 요청사항34 34-1: 38쪽 시범 손가락 표시 = 진한 빨강 + 흰 테두리 (노란 「확정」 위에서도 보이게) · 패드 위 「영상 선택하는 방법」 1.5배 */
+body.demo-auto .demo-cursor { z-index:300; /* 34-1: 창(.kv-modal 200)보다 위 — 전에는 창 밑에 가려 「확정」을 누르는 모습이 안 보였음 */ background:rgba(229,23,59,.55); border:3px solid #fff; box-shadow:0 0 0 3px #e5173b, 0 0 16px rgba(229,23,59,.9); }
+body.demo-auto .demo-cursor.tap { background:rgba(229,23,59,.9); }
+.tv5 .tv-slide.shot .shot-cap.demo-cap { font-size:calc(var(--tvsw) * .01725); }
+/* 요청사항34 34-4: 단서카드 나눠 주기 = 한꺼번에 접은 묶음 (왼쪽 접힌 등 · 오른쪽 삐죽삐죽한 안쪽 종이 끝), 겉 종이가 왼쪽 「학생에게」로 (한 바퀴 4초) */
+.tut-stack2 { position:relative; height:28cqw; }
+.s2-pile { position:absolute; left:50%; top:1.5cqw; width:17cqw; aspect-ratio:550 / 778; }
+.s2-pile i { position:absolute; display:block; }
+.s2-in { left:0; bottom:0; background:#f4f1ea; border:.08cqw solid #9aa6b8; border-left:0; box-shadow:0 .15cqw .3cqw rgba(0,0,0,.25); }
+.s2-top, .s2-out { inset:0; background-size:200% 100%; background-repeat:no-repeat; background-color:#fff; outline:.08cqw solid #9aa6b8; border-left:.35cqw solid #d8d2c4; border-radius:.5cqw 0 0 .5cqw; box-shadow:0 .25cqw .6cqw rgba(0,0,0,.35); }
+.s2-out { outline:.25cqw solid #ffd84a; animation:s2Out 4s ease-in-out infinite; }
+@keyframes s2Out {
+  0%, 18% { transform:none; opacity:1; }
+  55% { transform:translate(-150%, -.6cqw); opacity:1; }
+  70% { transform:translate(-150%, -.6cqw); opacity:0; }
+  71% { transform:none; opacity:0; }
+  88%, 100% { transform:none; opacity:1; }
+}
+.s2-to { position:absolute; left:8%; top:45%; padding:.5cqw 1.2cqw; border:.15cqw dashed #ffd84a; border-radius:.6cqw; font-size:1.6cqw; font-weight:900; color:#ffd84a; }

@@ -271,13 +271,15 @@ function demoPickAuto() {
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const pointAt = (el) => {
     const r = el.getBoundingClientRect();
-    cur.style.left = r.left + r.width / 2 + "px";
-    cur.style.top = r.top + r.height / 2 + "px";
+    const b = document.body.getBoundingClientRect(), k = b.width / document.body.offsetWidth || 1; // 34-1: 메인 화면 태블릿 안에서는 body 가 줄어 있음(transform) → 화면 자리를 body 안 자리로 바꿔야 손가락 표시가 그 칸 위에 옴
+    cur.style.left = (r.left + r.width / 2 - b.left) / k + "px";
+    cur.style.top = (r.top + r.height / 2 - b.top) / k + "px";
     cur.classList.add("on");
   };
   const tap = async (el) => {
     pointAt(el);
     await wait(700);
+    pointAt(el); // 34-1: 창 그림이 늦게 그려져 버튼 자리가 바뀌어도 그 위에서 누름
     cur.classList.add("tap");
     await wait(250);
     cur.classList.remove("tap");
@@ -300,15 +302,17 @@ function demoPickAuto() {
       cur.classList.remove("on");
       await wait(2000);
       const card = app.querySelectorAll(".kongi-grid .kongi-card")[6];
+      const pick = FEED_ORDER[6]; // 요청사항34 34-1: 목록은 섞인 차례 → 7번째 칸에 놓인 영상 번호로 창을 띄움
       if (!card) { await wait(1000); continue; }
       await scrollTo(Math.max(0, card.offsetTop - app.clientHeight * 0.35), 3000);
       await tap(card);
-      pickVideo(6);
+      pickVideo(pick);
       await wait(600);
+      await Promise.all([...app.querySelectorAll(".kv-modal img")].map((im) => im.decode().catch(() => {}))); // 34-1: 창 그림이 다 그려진 뒤 「확정」 자리를 잼
       const ok = app.querySelector(".pick-ok");
       if (ok) await tap(ok);
       app.querySelector(".kv-modal")?.remove();
-      app.insertAdjacentHTML("beforeend", pickModalHtml(6, true));
+      app.insertAdjacentHTML("beforeend", pickModalHtml(pick, true));
       cur.classList.remove("on");
       await wait(2000);
     }

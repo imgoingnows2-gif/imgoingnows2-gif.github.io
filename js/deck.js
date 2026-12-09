@@ -73,10 +73,12 @@ const DECK_ORDER = [
   "t57a", // 요청사항17 17-24 새 쪽 · 33-10: 그림 = Data/이미지_91 「확증편향 인지하기」 · 33-12: t57b(탐정 소녀)를 지워 ▶ 옆 「스킬 획득하기」는 이 쪽으로
   40, // 「멈추다」 (32번)
   "40c", // Data/이미지_25 「멈·추·다 전략」 (33번)
+  "t65a", "t65b", // 요청사항34 34-2 (2026-12-09): Data/이미지_95 「처음으로 볼 영상을 선택했던 순간…」, 이미지_96 「그 이후에는 어떤 영상들이 추천되었나요?」
   // 요청사항13 13-16: 「알고리즘과 여론도…」(38a)를 알고리즘 끄기 영상(40b) 뒤 · ② 알고리즘 설정 앞으로 옮김
   "40d", // Data/이미지_26 「알고리즘에 갇혀서 추가 정보가 안 나왔어요!」 + 「영상으로 알아보기」 (34번)
   "40b", // 유튜브 영상 칸 3:58~6:13: 알고리즘 끄는 법을 큰 화면으로 (34번 · 19번)
   "app2a", // ② 알고리즘 설정 (가운데 이미지_27 스틸컷, 학생: 활동 1 마지막 화면 + 설정 → 기록 사용 중지 → 기다림 안내)
+  "t68a", // 요청사항34 34-2: Data/이미지_97 「이제 다양한 정보를 살펴볼 수 있게 되었습니다. 하지만 어떤 정보를 살펴볼지는 여전히 여러분의 선택입니다.」 (학생 화면은 41 처럼 기다림 그대로)
   41, // MISSION 02 「콩이 사건 다시 조사하기」 (35번 답변: 알고리즘 설정 뒤 · 재수사 앞. 학생 화면은 기다림 안내 그대로)
   // 요청사항20 20-6 (2026-11-15): 「② 재수사 시작 전」(app2:start) 쪽을 지움. 66쪽 MISSION 02 의 ▶(옆 설명 「재수사 시작하기」)로 바로 재수사
   "app2:watch", "app2:input", // ② 재수사 (16-1: 재수사 · 재수사 결과 입력 두 쪽)
@@ -84,6 +86,7 @@ const DECK_ORDER = [
   ...Object.entries(APP3_STEPS).flatMap(([n, steps]) => steps.map((p) => `app3:${n}:${p}`)), // ③ 활동 3 (16-1: 도전별 단계 쪽)
   "app3:clear", // ③ 모든 도전 완료
   "cctv", // 영상 칸: CCTV 풀버전 (SLIDE_VIDEO.cctv)
+  "t98a", "t98b", // 요청사항34 34-2: Data/이미지_98 「여러분이 수사하면서 본 정보가 모두 거짓이었나요?」, 이미지_100 「…일상에서 접하는 정보의 진실을 이렇게 쉽게 확인할 수 있을까요?」
   "app4", // 활동 3 뒤 멈.추.다 복사본 (CCTV 뒤)
   35, // Data/이미지_20 「MISSION RESULT · 경고가 해제되었습니다!」로 교체 (10번). 2026-11-07 요청사항3 49-1번: 옛 44쪽 → ④ 뒤 · 콩이 사진(66쪽) 앞으로 옮김 (65쪽)
   49, // 50쪽("느낀점..쓰는 시간?!" 메모)은 2026-10-11 의뢰인 요청으로 뷰어에서 제외 (파일은 유지)
@@ -529,6 +532,11 @@ const SLIDE_EXTRA = {
   t52a: { file: "slide-t52a.webp", label: "새 쪽" }, // 53쪽 Data/이미지_56 「확증편향에 갇혔는지 알아차리기 어려운데 어떻게 하나요?」 (19-32)
   t17a: { file: "slide-t17a.webp?v=2", label: "새 쪽" }, // 30-14: Data/이미지_79 (「같은 결론」) // 요청사항20 20-10: 17쪽 Data/이미지_57 「탈출 조건 안내」
   t39a: { file: "slide-app1.webp", label: "새 쪽" }, // 요청사항27 27-1: 39쪽 「02 영상 수사 시작」 (Data/이미지_16, 예전 1차 수사 쪽 가운데 그림)
+  t65a: { file: "slide-t65a.webp", label: "새 쪽" }, // 34-2: Data/이미지_95
+  t65b: { file: "slide-t65b.webp", label: "새 쪽" }, // 34-2: Data/이미지_96
+  t68a: { file: "slide-t68a.webp", label: "새 쪽" }, // 34-2: Data/이미지_97
+  t98a: { file: "slide-t98a.webp", label: "새 쪽" }, // 34-2: Data/이미지_98
+  t98b: { file: "slide-t98b.webp", label: "새 쪽" }, // 34-2: Data/이미지_100
   t62a: { file: "slide-t62a.webp", label: "새 쪽" } // 33-9: Data/이미지_90 · 33-12: t57b 지움 (그림은 Project_Rev.20에서 뺀 파일/) // 59쪽 Data/이미지_51 (54쪽 t54a 와 같은 그림, 19-3 답변 칸 비어 있어 「가」 = 두 쪽 모두에) · ▶ 옆 「스킬 획득하기」 그대로
 };
 const isAppEntry = (e) => typeof e === "string" && e in APP_SLOTS;
@@ -538,7 +546,7 @@ const SLIDE_VER = { 17: 2, 29: 2, 43: 2, 37: 3, 16: 4, 18: 5, 19: 3, 22: 2, 23: 
 // 이전 메모: // 16쪽 CASE FILE 단서카드 지급 수정본 (2026-11-01) · 18쪽 단서 카드 안내, 30쪽 탈출 실패 (Data/이미지_03·01), 19쪽 단서카드 지급 (Data/이미지_09) (2026-11-04)
 // 요청사항24 24-10 (2026-11-19): 웹앱 쪽 · 41쪽(원 그래프) = 메인 화면 캡처본 (media/slides/cap-<쪽 이름>.webp, 1920×1080 을 960×540 으로). 영상 단계 쪽은 빼고 영상의 작은 그림 그대로
 // 보조 화면 「현재 화면」 · 「▶ 다음 화면」 · 목차의 작은 그림이 씀. 메인 화면 배치나 글이 바뀌면 다시 찍고 CAP_VER 를 올림
-const CAP_VER = 9; // 요청사항33 (2026-12-08): 전체 103쪽 · 38쪽 시범 패드 · 71쪽 패드 가운데 · 발표자 뽑기 설명으로 30장 다시 찍음 // 요청사항32 (2026-12-06): 새 쪽 둘로 쪽 번호(N / 104쪽)가 바뀌어 30장 다시 찍음 // 요청사항30 (2026-12-06): 수첩 글씨체 · 맨 위 바 쪽 번호 자리로 30장 다시 찍음 // 요청사항29 (2026-12-03): 맨 위 바 · 38쪽 연습 화면 · 수첩 한 줄 · 도전 소개 틀로 30장 다시 찍음 // 요청사항28 28-10 (2026-12-02): 맨 위 바 효과음 스위치로 30장 다시 찍음 // 요청사항27 (2026-11-30): 30장 모두 다시 찍음 (27-1 로 쪽 수 102 · 27-16 효과음 버튼 · 27-22 수첩 · 27-23 학생 화면 · 27-26 결과 돌아보기) // 26-4 (2026-11-22): 학생이 패드를 쓰는 쪽 19장을 새 배치(왼쪽 학생 화면 · 오른쪽 안내말과 학생 수)로 다시 찍음
+const CAP_VER = 10; // 요청사항34 (2026-12-09): 새 쪽 다섯으로 전체 108쪽 · 38쪽 시범 글씨로 30장 다시 찍음 // 요청사항33 (2026-12-08): 전체 103쪽 · 38쪽 시범 패드 · 71쪽 패드 가운데 · 발표자 뽑기 설명으로 30장 다시 찍음 // 요청사항32 (2026-12-06): 새 쪽 둘로 쪽 번호(N / 104쪽)가 바뀌어 30장 다시 찍음 // 요청사항30 (2026-12-06): 수첩 글씨체 · 맨 위 바 쪽 번호 자리로 30장 다시 찍음 // 요청사항29 (2026-12-03): 맨 위 바 · 38쪽 연습 화면 · 수첩 한 줄 · 도전 소개 틀로 30장 다시 찍음 // 요청사항28 28-10 (2026-12-02): 맨 위 바 효과음 스위치로 30장 다시 찍음 // 요청사항27 (2026-11-30): 30장 모두 다시 찍음 (27-1 로 쪽 수 102 · 27-16 효과음 버튼 · 27-22 수첩 · 27-23 학생 화면 · 27-26 결과 돌아보기) // 26-4 (2026-11-22): 학생이 패드를 쓰는 쪽 19장을 새 배치(왼쪽 학생 화면 · 오른쪽 안내말과 학생 수)로 다시 찍음
 const deckHasCap = (e) => (typeof APP_SLOTS !== "undefined" && APP_SLOTS[e] && APP_SLOTS[e]?.stage?.step !== "video") || (typeof R39_ENTRY !== "undefined" && String(e) === String(R39_ENTRY));
 const deckCapSrc = (e) => `./media/slides/cap-${String(e).replace(/:/g, "-")}.webp?v=${CAP_VER}`;
 const deckSlideSrc = (n) => (SLIDE_EXTRA[n] ? `./media/slides/${SLIDE_EXTRA[n].file}` : `./media/slides/slide-${pad2(n)}.webp${SLIDE_VER[n] ? `?v=${SLIDE_VER[n]}` : ""}`);
@@ -1568,10 +1576,19 @@ function zoomMarkup(entry) {
   return `<div class="fx-page zoom-page" data-exit="zoom" data-exit-to="${z.to}" data-exit-ms="${z.ms}" style="--zz:${z.z};--zx:${z.x}%;--zy:${z.y}%;--zms:${z.ms / 1000}s"><img class="fx-bg" src="${deckSlideSrc(entry)}" alt="슬라이드 ${entryLabel(entry)}">${neonMarkup(entry)}</div>`;
 }
 
+// 요청사항34 34-3 (2026-12-09): 48쪽 「진짜 미션」 = 날아와 네온이 켜진 뒤 왼쪽 칸에 CLEAR 도장 (Data/이미지_94 에서 오려 낸 회색 칸 · 도장, 1600×900 기준 자리 [x1, y1, x2, y2]). 소리 없음
+// 앞 쪽에서 넘어올 때(fly)만 찍히는 움직임, ◀ · 목차로 오면 찍힌 모습 그대로(still)
+const SLIDE_STAMP = { "35a": { card: ["p35a-card.webp", 246, 293, 795, 661], mark: ["p35a-stamp.webp", 416, 394, 674, 626] } };
+const stampMarkup = (entry) => {
+  const s = SLIDE_STAMP[entry];
+  if (!s) return "";
+  const img = ([f, x1, y1, x2, y2], cls) => `<img class="${cls}" src="./media/slides/fx/${f}?v=2" style="left:${x1 / 16}%;top:${y1 / 9}%;width:${(x2 - x1) / 16}%;height:${(y2 - y1) / 9}%" alt="">`;
+  return img(s.card, "stamp-card") + img(s.mark, "stamp-mark");
+};
 // 네온 테두리만 있는 쪽 (확대 전환 없음, 2026-11-07 요청사항4 52번: 59쪽 STEP 2 「추」)
 function neonPageMarkup(entry, fly = false) {
   if (!SLIDE_NEON[entry] || SLIDE_ZOOM_OUT[entry]) return null;
-  return `<div class="fx-page neon-page${fly ? " enter-fly" : ""}"${fly && NEON_DELAY[entry] ? ` style="--nd:${NEON_DELAY[entry]}s"` : ""}><img class="fx-bg" src="${deckSlideSrc(entry)}" alt="슬라이드 ${entryLabel(entry)}">${neonMarkup(entry)}</div>`;
+  return `<div class="fx-page neon-page${fly ? " enter-fly" : ""}${SLIDE_STAMP[entry] ? ` stamp-page${fly ? "" : " still"}` : ""}"${fly && NEON_DELAY[entry] ? ` style="--nd:${NEON_DELAY[entry]}s"` : ""}><img class="fx-bg" src="${deckSlideSrc(entry)}" alt="슬라이드 ${entryLabel(entry)}">${neonMarkup(entry)}${stampMarkup(entry)}</div>`;
 }
 
 // 13-15: 앞 그림이 화면 가득 → 작아지며 칸 자리로 (CSS .shrink-in). 옮길 양 = 칸 가운데 - 화면 가운데 (그림 크기 기준 %)
