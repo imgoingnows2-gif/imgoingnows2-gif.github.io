@@ -58,7 +58,7 @@ const DECK_ORDER = [
   38, // 「확증편향」 뜻: 지직거림 + 경고음 + 「영상으로 알아보기」 버튼 (30번)
   // 요청사항33 33-6 (2026-12-08): t54a(32-2)는 두 번째 영상(40a) 앞으로 옮김
   "36a", // 유튜브 영상 칸 0:25~2:13 (30번 · 요청사항7 7-6) — SLIDE_YT
-  "t54b", // 요청사항32 32-1 (2026-12-06): 영상 뒤 새 쪽 = Data/이미지_85 「첫 번째 정답 획득! 함정의 정체: 확증편향」
+  "t55a", // 요청사항34 34-9 (2026-12-09): t54b(이미지_85 「첫 번째 정답 획득!」)를 지우고 그 자리에 「진짜 미션」 + CLEAR 도장 · 35-1: 끝 모습 Data/이미지_101 (SLIDE_LAYERS) // 전: 요청사항32 32-1 t54b
   // 2026-11-10 요청사항7 7-7: 49 → 50 영상 → 51 영상(예전 52쪽) → 52 질문(예전 51쪽) → 53 멈추다
   // 요청사항21 21-19 · 21-20 (2026-11-17): 55쪽(t54a)을 지우고 차례를 36a(영상) → 38c → t52a → 40a(영상)로 → 전체 100쪽
   // 요청사항25 25-7 (2026-11-22): 54쪽 · 55쪽 맞바꿈 → 53쪽 영상, 54쪽 38a, 55쪽 38c, 56쪽 영상(40a)
@@ -504,7 +504,7 @@ const SLIDE_EXTRA = {
   "16a": { file: "slide-16a.webp", label: "16-1쪽" }, // Data/이미지_06 "단서카드의 단서 보고 사건 추리하기" (2026-11-04)
   "18a": { file: "slide-18a.webp", label: "18-1쪽" }, // Data/이미지_04 "수사 주의사항을 지키겠다는 여러분의 약속을 음성 기록으로" (2026-11-04)
   "18b": { file: "slide-18b.webp?v=2", label: "18-2쪽" }, // 요청사항21 21-1: Data/이미지_64 「잠시 후 음성 인식을 진행합니다.」 · // Data/이미지_05 "모든 수사 주의사항을 지킬 수 있습니까?" (2026-11-04)
-  "18c": { file: "slide-18c.webp?v=2", label: "18-3쪽" }, // 요청사항21 21-1: 목차 그림 = 새 21쪽 그림 + 파란 상자 · // Data/이미지_07 = 18-2쪽과 같은 그림에 대사 상자만 파랗게 찬 것 (2026-11-04). 뷰어에서는 SLIDE_REC 로 그림
+  "18c": { file: "slide-18c.webp?v=4", label: "18-3쪽" }, // 요청사항35 35-3: 「음성 인식을 진행합니다.」 가운데 · 「음성 인식 중」 // 요청사항21 21-1: 목차 그림 = 새 21쪽 그림 + 파란 상자 · // Data/이미지_07 = 18-2쪽과 같은 그림에 대사 상자만 파랗게 찬 것 (2026-11-04). 뷰어에서는 SLIDE_REC 로 그림
   "19a": { file: "slide-19a.webp?v=2", label: "19-1쪽" }, // 24쪽. Data/이미지_11 "카운트다운이 끝나면 단서카드 2쪽을 펼치고 1분동안 추리를 하시오" (2026-11-04 교체, 처음 그림은 이미지_08)
   "19b": { file: "slide-19b.webp", label: "19-2쪽" }, // Data/이미지_10 "시작!" (2026-11-04)
   "25a": { file: "slide-25a.webp", label: "25-1쪽" }, // 1분 초시계. 빈 시계 그림(목차용). 뷰어에서는 SLIDE_TIMER 로 그림
@@ -523,7 +523,7 @@ const SLIDE_EXTRA = {
   // t54a (55쪽, 이미지_51) = 요청사항21 21-19 로 쪽을 지움 · 그림은 Data/반영 완료/Project_Rev.11에서 뺀 파일/ 로 (2026-11-17)
   // t54a: { file: "slide-t54a.webp", label: "새 쪽" }, // 55쪽 Data/이미지_51 「우리는 확증편향에 빠졌다는 사실조차…」 (17-26)
   t54a: { file: "slide-t54a.webp", label: "새 쪽" }, // 32-2: Data/이미지_86
-  t54b: { file: "slide-t54b.webp", label: "새 쪽" }, // 32-1: Data/이미지_85
+  t55a: { file: "slide-t55a.webp", label: "새 쪽" }, // 35-1: 바탕 = 끝 모습 Data/이미지_101, 처음 모습 겹은 SLIDE_LAYERS // 34-9: t54b 를 지우고 넣은 쪽
   t57c: { file: "slide-t57c.webp", label: "새 쪽" }, // 24-3: 58쪽 Data/이미지_73 「뒤집어서 생각하고, 다양한 가능성을 살펴봐야 합니다.」
   t57d: { file: "slide-t57d.webp", label: "새 쪽" }, // 24-3: 59쪽 Data/이미지_74 「하지만 확증편향에 빠져 있을 땐 다른 가능성이 눈에 들어오지 않습니다.」
   t57a: { file: "slide-t57a.webp?v=3", label: "새 쪽" }, // 33-10: Data/이미지_91 「확증편향 인지하기」 // 요청사항22 22-2: Data/이미지_71 · 59쪽 Data/이미지_52 「수사 포인트 · 인지하기!」 (17-24 새 쪽 1)
@@ -532,13 +532,19 @@ const SLIDE_EXTRA = {
   t52a: { file: "slide-t52a.webp", label: "새 쪽" }, // 53쪽 Data/이미지_56 「확증편향에 갇혔는지 알아차리기 어려운데 어떻게 하나요?」 (19-32)
   t17a: { file: "slide-t17a.webp?v=2", label: "새 쪽" }, // 30-14: Data/이미지_79 (「같은 결론」) // 요청사항20 20-10: 17쪽 Data/이미지_57 「탈출 조건 안내」
   t39a: { file: "slide-app1.webp", label: "새 쪽" }, // 요청사항27 27-1: 39쪽 「02 영상 수사 시작」 (Data/이미지_16, 예전 1차 수사 쪽 가운데 그림)
-  t65a: { file: "slide-t65a.webp", label: "새 쪽" }, // 34-2: Data/이미지_95
+  t65a: { file: "slide-t65a.webp?v=2", label: "새 쪽" }, // 35-2: 끝 모습 = Data/이미지_102 (아래 띠), 띠 없는 겹은 SLIDE_LAYERS // 34-2: Data/이미지_95
   t65b: { file: "slide-t65b.webp", label: "새 쪽" }, // 34-2: Data/이미지_96
   t68a: { file: "slide-t68a.webp", label: "새 쪽" }, // 34-2: Data/이미지_97
   t98a: { file: "slide-t98a.webp", label: "새 쪽" }, // 34-2: Data/이미지_98
   t98b: { file: "slide-t98b.webp", label: "새 쪽" }, // 34-2: Data/이미지_100
   t62a: { file: "slide-t62a.webp", label: "새 쪽" } // 33-9: Data/이미지_90 · 33-12: t57b 지움 (그림은 Project_Rev.20에서 뺀 파일/) // 59쪽 Data/이미지_51 (54쪽 t54a 와 같은 그림, 19-3 답변 칸 비어 있어 「가」 = 두 쪽 모두에) · ▶ 옆 「스킬 획득하기」 그대로
 };
+// 요청사항35 35-4 (2026-12-09): 38쪽 태블릿 시범(feed.js demoPickAuto)이 첫 바퀴를 마치면 그때 큰 알림 「패드를 보세요」(2초, 한 번)
+window.addEventListener("message", (e) => {
+  if (e.data?.demoLoop !== 1 || deckEntry() !== "app1a") return;
+  const sides = document.querySelector(".deck-sides");
+  if (sides && !sides.querySelector(".pad-alert")) sides.insertAdjacentHTML("beforeend", `<div class="pad-alert" aria-hidden="true">패드를 보세요</div>`);
+});
 const isAppEntry = (e) => typeof e === "string" && e in APP_SLOTS;
 const isImageEntry = (e) => typeof e === "number" || e in SLIDE_EXTRA;
 // 같은 파일 이름으로 바꾼 슬라이드는 여기 번호를 올려 브라우저가 새 그림을 받게 함
@@ -1008,6 +1014,7 @@ function deckRender() {
   const at = deckIndex;
   const fly = ENTER_FLY.has(entry) && deckFlyLast !== null && deckFlyLast < deckIndex;
   const shrink = SLIDE_SHRINK_IN[entry] && deckFlyLast === deckIndex - 1 ? SLIDE_SHRINK_IN[entry] : null; // 13-15: 바로 앞 쪽에서 넘어올 때만
+  const stampGo = Boolean(SLIDE_LAYERS[entry]) && deckFlyLast === deckIndex - 1; // 34-9 · 35-1 · 35-2: 바로 앞 쪽에서 넘어올 때만 겹 움직임
   deckFlyLast = deckIndex;
   const deckStartFx = (fresh) => {
     if (deckIndex !== at || (fresh && !fresh.isConnected)) return;
@@ -1058,7 +1065,7 @@ function deckRender() {
 <button class="deck-side right${next === null ? "" : SLIDE_PENDING[entry]?.glow || SLIDE_GLOW.has(entry) || (SLIDE_STEPS[entry] && deckBack) ? " glow" : deckGlowLater(entry) ? "" : " soft"}" onclick="deckStep(1)" ${next === null ? "disabled" : ""} aria-label="${slideNextTip(entry) || "다음"}">▶</button>`;
   host.querySelector(".deck-sides").insertAdjacentHTML("beforeend", `<div class="deck-tip" hidden></div>${SLIDE_TODO[entry] && !isApp ? deckTodoHtml(entry) : ""}`);
   // 요청사항25 25-3 (2026-11-22): 학생이 패드로 고르거나 입력하는 쪽 = 도착할 때 가운데 큰 알림 「패드를 보세요」(2초) + 위쪽 가운데 딱지 「패드로 활동 중」(그 쪽에 있는 동안)
-  if (isPadEntry(entry)) host.querySelector(".deck-sides").insertAdjacentHTML("beforeend", `<div class="pad-alert" aria-hidden="true">패드를 보세요</div><div class="pad-chip">패드로 활동 중</div>`); // 14-12 · 웹앱 쪽은 teacher.js tvLayout 이 가운데 그림 위에
+  if (isPadEntry(entry)) host.querySelector(".deck-sides").insertAdjacentHTML("beforeend", `${entry === "app1a" ? "" : `<div class="pad-alert" aria-hidden="true">패드를 보세요</div>`}<div class="pad-chip">패드로 활동 중</div>`); // 요청사항35 35-4: 38쪽 큰 알림은 시범 한 바퀴 뒤 (아래 demoLoop) // 14-12 · 웹앱 쪽은 teacher.js tvLayout 이 가운데 그림 위에
   if (!isApp) deckTipSet(SLIDE_NOTICE[entry] && !deckBack ? "영상 보기" : deckNextTip(entry, next), "", false); // 15-10 (A-13) · 요청사항18 18-19: 알림 카드가 떠 있는 동안 = 「영상 보기」(▶ = 영상 재생)
   if (isApp) deckSidesSync(); // 웹앱 쪽: 교사 화면이 알려 준 수업 흐름대로 (이미 그려져 있으면)
   fsGateSync(); // 25-9
@@ -1069,7 +1076,7 @@ function deckRender() {
     stage.innerHTML = "";
     deckStartFx(null);
   } else {
-    const markup0 = ytMarkup(entry) || guideMarkup(entry) || stepsMarkup(entry) || fxMarkup(entry) || videoMarkup(entry) || glitchMarkup(entry) || newsMarkup(entry) || zoomMarkup(entry) || neonPageMarkup(entry, fly) || shrinkMarkup(entry, shrink) || recMarkup(entry) || timerMarkup(entry) || countMarkup(entry) || r39Markup(entry) || pendingMarkup(entry) || `<img class="${fly ? "enter-fly" : ENTER_UP.has(entry) ? "enter-up" : SLIDE_FADE_IN.has(entry) ? "enter-fade" : ""}" src="${deckSlideSrc(entry)}" alt="슬라이드 ${entryLabel(entry)}">`;
+    const markup0 = ytMarkup(entry) || guideMarkup(entry) || stepsMarkup(entry) || fxMarkup(entry) || videoMarkup(entry) || glitchMarkup(entry) || newsMarkup(entry) || zoomMarkup(entry) || layerPageMarkup(entry, stampGo) || neonPageMarkup(entry, fly) || shrinkMarkup(entry, shrink) || recMarkup(entry) || timerMarkup(entry) || countMarkup(entry) || r39Markup(entry) || pendingMarkup(entry) || `<img class="${fly ? "enter-fly" : ENTER_UP.has(entry) ? "enter-up" : SLIDE_FADE_IN.has(entry) ? "enter-fade" : ""}" src="${deckSlideSrc(entry)}" alt="슬라이드 ${entryLabel(entry)}">`;
     const markup = vidBtnWrap(entry, markup0);
     const old = [...stage.children];
     stage.insertAdjacentHTML("beforeend", markup);
@@ -1104,6 +1111,7 @@ function deckRender() {
     if (SLIDE_VIDEO[next]) videoPreload(SLIDE_VIDEO[next].src);
     if (SLIDE_NEWS[next]) newsImages(next).forEach((src) => { const im = new Image(); im.src = src; });
     if (SLIDE_REC[next]) recImages(next).forEach((src) => { const im = new Image(); im.src = src; });
+    if (SLIDE_LAYERS[next]) SLIDE_LAYERS[next].forEach(([f]) => { const im = new Image(); im.src = `./media/slides/fx/${f}?v=2`; }); // 35-1 · 35-2: 겹 그림도 미리 받아 둠
     if (SLIDE_TIMER[next]) timerImages(next).forEach((src) => { const im = new Image(); im.src = src; });
     if (SLIDE_COUNT[next]) ["p21-frame.webp", SLIDE_COUNT[next]].forEach((f) => { const im = new Image(); im.src = "./media/slides/fx/" + f; });
   }
@@ -1374,7 +1382,7 @@ function fxMarkup(entry) {
 // 위치는 1600×900 기준 px. 녹음바는 막대를 지운 배경(p18c-bg) 위에 막대만 있는 그림(p18c-wave-*)을 cuts 경계로 잘라 한 칸씩 움직임
 const SLIDE_REC = {
   "18c": {
-    bg: "p18c-bg2.webp", // 요청사항21 21-1 (2026-11-17): 바탕 = 21쪽 새 그림 (Data/이미지_64). 녹음바는 새 그림의 점선 자리(y 336)로
+    bg: "p18c-bg2.webp?v=3", // 요청사항35 35-3 (2026-12-09): 「잠시 후」 지우고 가운데, 마이크 아래 「음성 인식 중」 (그림 안 글자를 옮겨 붙임) // 요청사항21 21-1 (2026-11-17): 바탕 = 21쪽 새 그림 (Data/이미지_64). 녹음바는 새 그림의 점선 자리(y 336)로
     fill: { img: "p18c-fill.webp", x: 96, y: 570, w: 1408, h: 316 },
     waves: [
       {img: "p18c-wave-l.webp", x: 376, y: 336, w: 280, h: 112, cuts: [0, 20, 33, 37, 41, 50, 57, 67, 73, 83, 89, 99, 104, 118, 130, 136, 145, 152, 160, 166, 175, 181, 190, 198, 206, 216, 225, 231, 241, 246, 260, 280]},
@@ -1576,19 +1584,25 @@ function zoomMarkup(entry) {
   return `<div class="fx-page zoom-page" data-exit="zoom" data-exit-to="${z.to}" data-exit-ms="${z.ms}" style="--zz:${z.z};--zx:${z.x}%;--zy:${z.y}%;--zms:${z.ms / 1000}s"><img class="fx-bg" src="${deckSlideSrc(entry)}" alt="슬라이드 ${entryLabel(entry)}">${neonMarkup(entry)}</div>`;
 }
 
-// 요청사항34 34-3 (2026-12-09): 48쪽 「진짜 미션」 = 날아와 네온이 켜진 뒤 왼쪽 칸에 CLEAR 도장 (Data/이미지_94 에서 오려 낸 회색 칸 · 도장, 1600×900 기준 자리 [x1, y1, x2, y2]). 소리 없음
-// 앞 쪽에서 넘어올 때(fly)만 찍히는 움직임, ◀ · 목차로 오면 찍힌 모습 그대로(still)
-const SLIDE_STAMP = { "35a": { card: ["p35a-card.webp", 246, 293, 795, 661], mark: ["p35a-stamp.webp", 416, 394, 674, 626] } };
-const stampMarkup = (entry) => {
-  const s = SLIDE_STAMP[entry];
-  if (!s) return "";
-  const img = ([f, x1, y1, x2, y2], cls) => `<img class="${cls}" src="./media/slides/fx/${f}?v=2" style="left:${x1 / 16}%;top:${y1 / 9}%;width:${(x2 - x1) / 16}%;height:${(y2 - y1) / 9}%" alt="">`;
-  return img(s.card, "stamp-card") + img(s.mark, "stamp-mark");
+// 요청사항35 35-1 · 35-2 (2026-12-09): 바탕 = 끝 모습 그림 한 장, 그 위에 처음 모습 조각(겹)을 얹어 두었다가 차례로 걷어 냄 → 끝 모습과 어긋나는 곳 없음
+// 겹 = [파일(media/slides/fx), x1, y1, x2, y2(1600×900 기준), 효과 이름(style.css .ly-…)]. 바로 앞 쪽에서 넘어올 때만 움직임, ◀ · 목차로 오면 끝 모습(still)
+// 55쪽(t55a, Data/이미지_101): 「함정의 정체: 확증편향」 띠가 왼쪽부터(0.3~1.1초) → 왼쪽 칸 파란색 → 회색(1.3~1.9초) → CLEAR 도장(2.1~2.4초, 흔들림). 노란 테두리 · 소리 없음
+// 66쪽(t65a, Data/이미지_102 · 띠 없는 모습 이미지_103): 1초 뒤 아래 띠가 왼쪽에서 미끄러져 들어옴(0.6초)
+const SLIDE_LAYERS = {
+  t55a: [["p55b-cover.webp", 73, 605, 1547, 884, "ly-wipe"], ["p55b-gray.webp", 242, 265, 803, 622, "ly-gray"], ["p55b-blue.webp", 242, 265, 803, 622, "ly-blue"], ["p55b-stamp.webp", 417, 372, 671, 585, "ly-mark"]],
+  t65a: [["p66-under.webp", 11, 683, 1586, 874, "ly-under"], ["p66-band.webp", 11, 683, 1586, 874, "ly-band"]],
 };
+function layerPageMarkup(entry, go) {
+  const ls = SLIDE_LAYERS[entry];
+  if (!ls) return null;
+  const img = ([f, x1, y1, x2, y2, cls]) => `<img class="ly ${cls}" src="./media/slides/fx/${f}?v=2" style="left:${x1 / 16}%;top:${y1 / 9}%;width:${(x2 - x1) / 16}%;height:${(y2 - y1) / 9}%" alt="">`;
+  return `<div class="fx-page ly-page${go ? "" : " still"}" data-e="${entry}"><img class="fx-bg" src="${deckSlideSrc(entry)}" alt="슬라이드 ${entryLabel(entry)}">${ls.map(img).join("")}</div>`;
+}
+
 // 네온 테두리만 있는 쪽 (확대 전환 없음, 2026-11-07 요청사항4 52번: 59쪽 STEP 2 「추」)
 function neonPageMarkup(entry, fly = false) {
   if (!SLIDE_NEON[entry] || SLIDE_ZOOM_OUT[entry]) return null;
-  return `<div class="fx-page neon-page${fly ? " enter-fly" : ""}${SLIDE_STAMP[entry] ? ` stamp-page${fly ? "" : " still"}` : ""}"${fly && NEON_DELAY[entry] ? ` style="--nd:${NEON_DELAY[entry]}s"` : ""}><img class="fx-bg" src="${deckSlideSrc(entry)}" alt="슬라이드 ${entryLabel(entry)}">${neonMarkup(entry)}${stampMarkup(entry)}</div>`;
+  return `<div class="fx-page neon-page${fly ? " enter-fly" : ""}"${fly && NEON_DELAY[entry] ? ` style="--nd:${NEON_DELAY[entry]}s"` : ""}><img class="fx-bg" src="${deckSlideSrc(entry)}" alt="슬라이드 ${entryLabel(entry)}">${neonMarkup(entry)}</div>`;
 }
 
 // 13-15: 앞 그림이 화면 가득 → 작아지며 칸 자리로 (CSS .shrink-in). 옮길 양 = 칸 가운데 - 화면 가운데 (그림 크기 기준 %)

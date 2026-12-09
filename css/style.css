@@ -7176,13 +7176,23 @@ body.demo-auto .demo-cursor.tap { transform:scale(.7); background:rgba(255,225,7
 @keyframes tutNxR { 50% { transform:translateX(.35cqw); } }
 .tut-jump { margin:.8cqw 0 0; text-align:center; font-size:1.05cqw; color:#c9d6e6; }
 .tut-dlg .tut-text { width:calc(100% - 10cqw); } /* 33-17: 버튼 둘 자리 */
-/* 요청사항34 34-3: 48쪽 「진짜 미션」 CLEAR 도장 (1.3초에 크게 떠서 0.3초 만에 내려앉음 · 닿는 1.6초에 왼쪽 칸이 회색 · 화면이 살짝 흔들림) */
-.stamp-page .stamp-card, .stamp-page .stamp-mark { position:absolute; pointer-events:none; }
-.stamp-page:not(.still) .stamp-card { opacity:0; animation:stampCard .01s linear 1.6s forwards; }
-.stamp-page:not(.still) .stamp-mark { opacity:0; animation:stampDrop .3s cubic-bezier(.55,0,.9,.45) 1.3s forwards; }
-.deck-stage .fx-page.enter-fly.stamp-page { animation:deck-enter-fly .6s cubic-bezier(.2,.7,.25,1) both, stampShake .28s linear 1.6s; }
+/* 요청사항35 35-1 · 35-2: 겹(.ly)을 걷어 내며 끝 모습(바탕 그림)이 드러남 (deck.js SLIDE_LAYERS). still = ◀ · 목차로 왔을 때 = 겹 없이 끝 모습 */
+.ly-page { overflow:hidden; }
+.ly-page .ly { position:absolute; pointer-events:none; }
+.ly-page.still .ly { display:none; }
+/* 55쪽: 띠 덮개가 왼쪽부터 걷힘(0.3~1.1초) → 파란 칸이 사라지며 회색(1.3~1.9초) → 도장(2.1초부터 0.3초) → 닿는 2.4초에 회색 칸 겹을 걷어 끝 모습 + 흔들림 */
+.ly-page .ly-wipe { animation:lyWipe .8s ease-in-out .3s both; }
+.ly-page .ly-blue { animation:lyOut .6s ease 1.3s both; }
+.ly-page .ly-gray { animation:lyOut .01s linear 2.4s both; }
+.ly-page .ly-mark { opacity:0; animation:stampDrop .3s cubic-bezier(.55,0,.9,.45) 2.1s forwards; }
+.deck-stage .fx-page.ly-page[data-e="t55a"]:not(.still) { animation:stampShake .28s linear 2.4s; }
+/* 66쪽: 띠 없는 겹 위로 띠가 왼쪽에서 미끄러져 들어옴(1초부터 0.6초), 다 들어오면 띠 없는 겹을 걷음 */
+.ly-page .ly-band { animation:lySlide .6s cubic-bezier(.2,.7,.25,1) 1s both; }
+.ly-page .ly-under { animation:lyOut .01s linear 1.6s both; }
+@keyframes lyWipe { from { clip-path:inset(0 0 0 0); } to { clip-path:inset(0 0 0 100%); } }
+@keyframes lyOut { to { opacity:0; } }
+@keyframes lySlide { from { transform:translateX(-102%); } to { transform:none; } }
 @keyframes stampDrop { from { opacity:0; transform:scale(2.4) rotate(-10deg); } 35% { opacity:1; } to { opacity:1; transform:scale(1) rotate(0); } }
-@keyframes stampCard { to { opacity:1; } }
 @keyframes stampShake { 0%, 100% { transform:translate(0, 0); } 20% { transform:translate(-.35%, .45%); } 45% { transform:translate(.3%, -.3%); } 70% { transform:translate(-.15%, .2%); } }
 /* 요청사항34 34-1: 38쪽 시범 손가락 표시 = 진한 빨강 + 흰 테두리 (노란 「확정」 위에서도 보이게) · 패드 위 「영상 선택하는 방법」 1.5배 */
 body.demo-auto .demo-cursor { z-index:300; /* 34-1: 창(.kv-modal 200)보다 위 — 전에는 창 밑에 가려 「확정」을 누르는 모습이 안 보였음 */ background:rgba(229,23,59,.55); border:3px solid #fff; box-shadow:0 0 0 3px #e5173b, 0 0 16px rgba(229,23,59,.9); }
@@ -7203,3 +7213,17 @@ body.demo-auto .demo-cursor.tap { background:rgba(229,23,59,.9); }
   88%, 100% { transform:none; opacity:1; }
 }
 .s2-to { position:absolute; left:8%; top:45%; padding:.5cqw 1.2cqw; border:.15cqw dashed #ffd84a; border-radius:.6cqw; font-size:1.6cqw; font-weight:900; color:#ffd84a; }
+/* 35-1 · 35-2: 겹 그림이 다 준비되기 전에는 끝 모습(바탕)이 먼저 보이지 않게 */
+.fx-hold.ly-page:not(.still) { opacity:0; }
+/* 요청사항35 35-5 (2026-12-09): 도전 3 「실제 상황」 웹툰을 스크롤 없이 패드 화면에 꽉 차게 (--rt = 웹툰 높이, 100cqh = 학생 화면 높이 720)
+   · 빼는 높이 308 = 창 바깥 여백 · 창 안 여백 · 노란 글 · 「두 웹툰 합쳐 보기」 (+ 웹툰 아래 글 세 줄 64), 하네스에서 스크롤 0 으로 잼
+   · 합친 뒤(side): 합친 웹툰이 왼쪽으로 옮겨 가고 「이처럼 우리는…」 글이 오른쪽에 (아래로 내려가지 않음) */
+body.role-student .sns-modal.c3-modal:has(#c3Real) { max-width:none; width:min(1000px, 100cqw - 60px); }
+body.role-student .c3-real { --rt:calc(100cqh - 308px); --rw:calc(var(--rt) * 2 / 3); width:auto; margin:0; grid-template-columns:repeat(2, var(--rw)); justify-content:center; }
+body.role-student .c3-real:has(.c3-real-cap) { --rt:calc(100cqh - 372px); }
+body.role-student .c3-real .c3-toon img { width:var(--rw); height:var(--rt); object-fit:contain; }
+body.role-student .c3-real-fix { left:calc(50% - var(--rw) / 2); width:var(--rw); transition:opacity .9s ease, left .7s ease; }
+body.role-student .c3-real.side .c3-real-fix { left:0; }
+body.role-student .c3-real .c3-real-end { position:absolute; left:calc(var(--rw) + 32px); right:0; top:calc(1.6em + 10px); bottom:0; margin:auto 0; height:fit-content; opacity:0; transition:opacity .6s ease .5s; }
+body.role-student .c3-real.side .c3-real-end { opacity:1; }
+body.role-student .c3-real .c3-real-end[hidden] { display:none; }

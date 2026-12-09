@@ -293,6 +293,7 @@ function demoPickAuto() {
     };
     requestAnimationFrame(step);
   });
+  let looped = false;
   (async () => {
     for (;;) {
       demoPick = null;
@@ -315,6 +316,8 @@ function demoPickAuto() {
       app.insertAdjacentHTML("beforeend", pickModalHtml(pick, true));
       cur.classList.remove("on");
       await wait(2000);
+      if (!looped && window.parent !== window) window.parent.postMessage({ demoLoop: 1 }, "*"); // 요청사항35 35-4: 첫 바퀴가 끝나면 메인 화면에 「패드를 보세요」
+      looped = true;
     }
   })();
 }

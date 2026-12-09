@@ -1250,9 +1250,9 @@ function c3RealModal(end) {
   const cap = (k) => (capOn ? `<p class="c3-real-cap${k === v ? " mine" : ""}">${escapeHtml(k === v ? a.real.cap.mine[v] : a.real.cap.other)}</p>` : "");
   const pane = (pos, k) => `<div class="c3-real-p p${pos}"><span class="c3-mine">${escapeHtml(pos === 0 ? a.real.mine : a.real.other)}</span>${c3ToonHtml(c, k, r.who)}${cap(k)}</div>`;
   const shown = end === true;
-  c3Modal(shown ? "실제 상황" : "", `<div class="c3-real${shown ? " merged fixed" : ""}" id="c3Real">${pane(0, v)}${pane(1, 1 - v)}<div class="c3-real-fix"><span class="c3-mine blank"></span>${c3ToonHtml(c, 2, r.who)}</div></div>
-${shown ? "" : `<button class="btn green" id="c3RealMerge" onclick="c3RealMerge(this)">${escapeHtml(a.real.cap.merge)}</button>`}
-<p class="c3-real-end"${shown ? "" : " hidden"}>${escapeHtml(a.real.end)}</p>`, true);
+  // 요청사항35 35-5: 안내 글은 웹툰 칸(#c3Real) 안 오른쪽에 (합친 웹툰은 왼쪽으로 옮겨 감 · side)
+  c3Modal(shown ? "실제 상황" : "", `<div class="c3-real${shown ? " merged fixed side" : ""}" id="c3Real">${pane(0, v)}${pane(1, 1 - v)}<div class="c3-real-fix"><span class="c3-mine blank"></span>${c3ToonHtml(c, 2, r.who)}</div><p class="c3-real-end"${shown ? "" : " hidden"}>${escapeHtml(a.real.end)}</p></div>
+${shown ? "" : `<button class="btn green" id="c3RealMerge" onclick="c3RealMerge(this)">${escapeHtml(a.real.cap.merge)}</button>`}`, true);
   if (shown) c3RealDone();
 }
 function c3RealPlay(btn) {
@@ -1280,7 +1280,7 @@ function c3RealMerge(btn) {
     const end = document.querySelector(".c3-real-end");
     if (!end) return;
     end.hidden = false;
-    c3Scroll(end);
+    requestAnimationFrame(() => requestAnimationFrame(() => stage()?.classList.add("side"))); // 35-5: 합친 웹툰은 왼쪽으로, 글은 오른쪽에 나타남
     c3RealDone();
   }, C3_REAL_MERGE_MS + C3_REAL_FIX_MS));
 }
