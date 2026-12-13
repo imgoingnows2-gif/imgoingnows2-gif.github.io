@@ -1,0 +1,128 @@
+/* 콩이 실종 사건 웹앱 · 디자인 시스템 (Sci-fi UI Kit 바탕) · Foundation 값
+   목차와 규칙 = Sci-fi UI Kit (Free), Duaa Mahya, CC BY 4.0 · 값 = Project_Rev.23 (2026-12-12 조사)
+   크기 단위 --u: 패드 화면(웹앱)에서는 1px, 큰 화면 틀(.ds-stage, 16:9)에서는 틀 가로의 1/1600
+   색을 바꿀 때는 이 파일의 색 값만 바꿈 */
+@font-face { font-family:"DS Display"; src:url("fonts/BlackHanSans.woff2") format("woff2"); font-display:swap; }
+@font-face { font-family:"DS Label"; src:url("fonts/Orbitron.woff2") format("woff2"); font-weight:400 900; font-display:swap; }
+@font-face { font-family:"DS Pixel"; src:url("fonts/Galmuri11.woff2") format("woff2"); font-weight:400; font-display:swap; }
+@font-face { font-family:"DS Pixel"; src:url("fonts/Galmuri11-Bold.woff2") format("woff2"); font-weight:700; font-display:swap; }
+@font-face { font-family:"DS Body"; src:url("fonts/PretendardVariable.woff2") format("woff2-variations"), url("fonts/PretendardVariable.woff2") format("woff2"); font-weight:45 920; font-display:swap; }  /* Pretendard, SIL OFL 1.1 (fonts/Pretendard-LICENSE.txt) */
+@font-face { font-family:"DS Note"; src:url("fonts/HakgyoansimBadasseugi-B.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
+
+/* ===== 1. Colors =====
+   kit 의 색 역할 이름(Primary, Neutral, Info, Warning, Error, Success, Neon Violet)에 시안 색을 넣음 */
+:root {
+  /* 바탕 (Neutral 어두운 쪽) */
+  --c-bg: #050b18;            /* 화면 바탕 */
+  --c-bg-deep: #02050c;       /* 가장자리 어두움 */
+  --c-bg-raise: #0d1c33;      /* 가운데 밝힘 */
+  --c-panel: #071426;         /* 상자 · 맨 위 바 안쪽 */
+  --c-panel-2: #0b2238;       /* 버튼 · 눌리는 것 안쪽 */
+  --c-grid: rgba(25,198,255,.055);
+  /* 선과 글 (Primary = 하늘) */
+  --c-core: #e8fbff;          /* 네온 선의 흰 심 */
+  --c-line: #19c6ff;          /* 기본 선 · 강조 글 */
+  --c-line-deep: #0a8cff;     /* 빛 번짐 · 그라데이션 아래쪽 */
+  --c-line-soft: #7fe6ff;     /* 라벨 글 */
+  --c-line-dim: #1d547e;      /* 조용한 테두리 · 꺼진 상태 */
+  --c-text: #f2fbff;
+  --c-text-sub: #9db5c8;
+  --c-text-off: #5d7388;      /* 쓸 수 없는 상태의 글 */
+  --c-ink: #061226;           /* 밝은 바탕 위 글 · 제목 외곽선 */
+  /* 뜻 */
+  --c-accent: #ffd84a;  --c-accent-deep: #c79a00;     /* Warning: 한 화면에서 가장 중요한 낱말 */
+  --c-danger: #ff3b5c;  --c-danger-deep: #b3122e;     /* Error: 경고 · 금지 · 틀림 */
+  --c-green: #3df5a6;   --c-green-deep: #0f9e63;      /* Success: 「다」 · 해제 · 맞음 */
+  --c-magenta: #ff3fd0; --c-magenta-deep: #b312a0;    /* Neon Violet: 「멈」 · 함정 */
+  /* kit 역할 이름 (부품은 이 이름을 씀) */
+  --c-primary: var(--c-line);
+  --c-info: var(--c-line-soft);
+  --c-warning: var(--c-accent);
+  --c-error: var(--c-danger);
+  --c-success: var(--c-green);
+  --c-violet: var(--c-magenta);
+  /* 밝은 화면 (학생이 패드를 쓰는 쪽의 메인 화면) */
+  --c-stage-light: #dfe9f3;
+  --c-paper: #fbf6e6; --c-paper-edge: #cdbf9c; --c-cover: #3a2c1c; --c-cover-text: #ffe9b8; --c-bezel: #0a0a0c;
+
+  /* 부품의 색 자리 (tone-* 로 바꿈) */
+  --tone: var(--c-line); --tone-deep: var(--c-line-deep); --tone-core: var(--c-core);
+}
+.tone-accent  { --tone: var(--c-accent);  --tone-deep: var(--c-accent-deep);  --tone-core: #fff7d6; }
+.tone-danger  { --tone: var(--c-danger);  --tone-deep: var(--c-danger-deep);  --tone-core: #ffe3e8; }
+.tone-magenta { --tone: var(--c-magenta); --tone-deep: var(--c-magenta-deep); --tone-core: #ffe6fa; }
+.tone-green   { --tone: var(--c-green);   --tone-deep: var(--c-green-deep);   --tone-core: #e6fff4; }
+.tone-quiet   { --tone: var(--c-line-dim); --tone-deep: transparent; --tone-core: var(--c-line-dim); }
+
+/* ===== 2. Typography =====
+   kit 의 13 단계 이름을 그대로 씀. 크기는 시안에서 가장 많이 쓴 값
+   글씨체: 제목 = DS Display(검은고딕), 본문 = Pretendard, 영문 라벨 = Orbitron, 숫자 연출 = Galmuri, 수첩 = 학교안심 받아쓰기 */
+:root, .ds-pad {
+  --f-display: "DS Display", "Black Han Sans", "Noto Sans KR", sans-serif;
+  --f-label: "DS Label", "Orbitron", "Noto Sans KR", sans-serif;
+  --f-body: "DS Body", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", Arial, sans-serif;
+  --f-pixel: "DS Pixel", "DungGeunMo", monospace;
+  --f-note: "DS Note", "Noto Sans KR", sans-serif;
+  --skew: -9deg;
+  /* 패드 화면 (px) */
+  --u: 1px;
+  --t-h1: calc(var(--u) * 48);  --t-h2: calc(var(--u) * 40);  --t-h3: calc(var(--u) * 34);
+  --t-h4: calc(var(--u) * 28);  --t-h5: calc(var(--u) * 22);  --t-h6: calc(var(--u) * 20);
+  --t-sub1: calc(var(--u) * 18); --t-sub2: calc(var(--u) * 16);
+  --t-body1: calc(var(--u) * 16); --t-body2: calc(var(--u) * 14);
+  --t-btn1: calc(var(--u) * 16);  --t-btn2: calc(var(--u) * 14);
+  --t-caption: calc(var(--u) * 12);
+}
+/* 큰 화면 틀: 같은 이름에 큰 화면 값. H4~H6 은 큰 화면에서 쓰지 않음 */
+.ds-stage {
+  --u: .0625cqw;
+  --t-h1: calc(var(--u) * 112); --t-h2: calc(var(--u) * 64); --t-h3: calc(var(--u) * 46);
+  --t-sub1: calc(var(--u) * 38); --t-sub2: calc(var(--u) * 30);
+  --t-body1: calc(var(--u) * 30); --t-body2: calc(var(--u) * 26);
+  --t-btn1: calc(var(--u) * 30);  --t-btn2: calc(var(--u) * 22);
+  --t-caption: calc(var(--u) * 17);
+}
+/* 줄 간격 · 자간 (kit 규칙) */
+:root { --lh-tight: 1.1; --lh-head: 1.25; --lh-body: 1.5; --ls-caps: .04em; --ls-btn: .0125em; }
+
+/* ===== 3. Spacing =====
+   kit 의 4 · 8 단계 13개. 이름도 kit 그대로 (none 은 0 이라 뺌) */
+:root, .ds-stage, .ds-pad {
+  --sp-xxs: calc(var(--u) * 2);  --sp-xs: calc(var(--u) * 4);   --sp-sm: calc(var(--u) * 8);
+  --sp-md: calc(var(--u) * 12);  --sp-lg: calc(var(--u) * 16);  --sp-xl: calc(var(--u) * 24);
+  --sp-2xl: calc(var(--u) * 32); --sp-3xl: calc(var(--u) * 40); --sp-4xl: calc(var(--u) * 48);
+  --sp-5xl: calc(var(--u) * 64); --sp-6xl: calc(var(--u) * 80); --sp-7xl: calc(var(--u) * 96); --sp-8xl: calc(var(--u) * 160);
+  /* 쓰임 이름 (kit Layout Gaps · Container Padding) */
+  --gap-sm: var(--sp-sm); --gap-md: var(--sp-lg); --gap-lg: var(--sp-2xl);
+  --pad-sm: var(--sp-lg); --pad-md: var(--sp-xl); --pad-lg: var(--sp-2xl);
+
+  /* ===== 4. 모양 (kit 의 깎은 모서리) =====
+     둥근 모서리 대신 45도로 깎음. 알약 모양은 태그에만, 원은 쓰지 않음 */
+  --cut-xs: calc(var(--u) * 6);   /* 태그 · 작은 표시 */
+  --cut-s: calc(var(--u) * 12);   /* 버튼 · 입력칸 · 선택지 · 카드 */
+  --cut-m: calc(var(--u) * 30);   /* 큰 상자 */
+  --cut-l: calc(var(--u) * 40);   /* 화면 테두리 틀 */
+  --bw-1: max(1px, calc(var(--u) * 1.5));
+  --bw-2: max(1px, calc(var(--u) * 3));
+  --bw-3: max(2px, calc(var(--u) * 4));
+  /* 부품 높이 (kit 의 두 크기) */
+  --h-sm: calc(var(--u) * 42);
+  --h-lg: calc(var(--u) * 58);
+  /* 빛 번짐 */
+  --glow-near: calc(var(--u) * 3); --glow-far: calc(var(--u) * 16); --glow-wide: calc(var(--u) * 28);
+
+  /* 큰 화면 쪽 자리 (1600×900 기준, 쪽 부품 pages.css 가 씀) */
+  --ly-side: calc(var(--u) * 56); --ly-head-top: calc(var(--u) * 84); --ly-body-top: calc(var(--u) * 312);
+  --ly-body-top-full: calc(var(--u) * 140); --ly-bottom: calc(var(--u) * 56); --ly-foot: calc(var(--u) * 150);
+
+  /* 예전 이름 (pages.css 가 씀). 간격은 가까운 kit 단계로 통일함: 6→8, 20→24, 52→48 */
+  --fs-display: var(--t-h1); --fs-h1: var(--t-h2); --fs-h2: var(--t-h3); --fs-lead: var(--t-sub1);
+  --fs-body: var(--t-body1); --fs-label: var(--t-body2); --fs-small: var(--t-caption);
+  --fs-pixel: calc(var(--u) * 300); --fs-hero: calc(var(--u) * 170);
+  --sp-1: var(--sp-sm); --sp-2: var(--sp-md); --sp-3: var(--sp-xl); --sp-4: var(--sp-2xl); --sp-5: var(--sp-4xl);
+}
+/* 패드 화면을 큰 화면 안에 비춰 보일 때 (메인 화면의 태블릿 안): 패드 가로 1024px 를 기준으로 줄임
+   .ds-pad 자신에는 여백을 주지 않고 안쪽 요소에 줌 (자기 크기 단위는 바깥 틀 기준으로 계산되므로) */
+.ds-pad { container-type: inline-size; --u: calc(100cqw / 1024); }
+/* 움직임 */
+:root { --t-fast: .15s; --t-base: .3s; --t-enter: .6s; }

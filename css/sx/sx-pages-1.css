@@ -1,0 +1,87 @@
+/* sx-pages-1.css · 도입 1~13쪽 쪽 자리 (쪽 내용 = js/sx-pages-1.js) */
+@keyframes sx1-fade { from { opacity:0; } }
+@keyframes sx1-out { to { opacity:0; } }
+@keyframes sx1-fill { from { width:0; } }
+
+/* 1쪽 (0a) 교사용 안내: 위 오른쪽 딱지 · 제목 · 튜토리얼 둘 · 인원 · 버튼 셋 */
+.sx-page[data-e="0a"] .corner{position:absolute;top:calc(var(--u) * 48);right:calc(var(--u) * 64);display:flex;align-items:center;gap:var(--sp-lg)}
+.sx-page[data-e="0a"] .ds-tag{padding:var(--sp-xs) var(--sp-lg);font:700 var(--t-btn2)/1.4 var(--f-body);color:var(--c-text-sub)}
+.sx-page[data-e="0a"] .ds-head{top:calc(var(--u) * 170);gap:var(--sp-xl)}
+.sx-page[data-e="0a"] .ds-sub{color:var(--c-line-soft)}
+.sx-page[data-e="0a"] .tuts{position:absolute;left:calc(var(--u) * 220);right:calc(var(--u) * 220);top:calc(var(--u) * 430);display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2xl)}
+.sx-page[data-e="0a"] .tuts .ds-card{display:grid;gap:var(--sp-md);justify-items:center;padding:var(--sp-3xl) var(--sp-xl);border:0;background:none;cursor:pointer;color:var(--c-text);font-family:var(--f-body);transition:filter var(--t-fast)}
+.sx-page[data-e="0a"] .tuts .ds-card:hover{filter:brightness(1.2)}
+.sx-page[data-e="0a"] .tuts .ds-card:focus-visible{outline:var(--bw-2) solid var(--c-accent);outline-offset:var(--sp-xs)}
+.sx-page[data-e="0a"] .tuts b{font:700 var(--fs-h2)/1.1 var(--f-body);color:var(--tone)}
+.sx-page[data-e="0a"] .tuts span{font:600 var(--fs-body)/1.3 var(--f-body);color:var(--c-text-sub)}
+.sx-page[data-e="0a"] .join-count{position:absolute;left:0;right:0;top:calc(var(--u) * 660);margin:0;text-align:center;font:700 var(--fs-body)/1.4 var(--f-body);color:var(--c-line-soft)}
+.sx-page[data-e="0a"] .join-count.bad{color:var(--c-danger)}
+.sx-page[data-e="0a"] .btns{position:absolute;left:0;right:0;top:calc(var(--u) * 730);display:flex;align-items:center;justify-content:center;gap:var(--sp-xl)}
+
+/* 2쪽 (1) 표지: 왼쪽 제목 두 줄 + 사건 이름 띠, 오른쪽 문 그림 */
+.sx-page[data-e="1"] .ttl{position:absolute;left:calc(var(--u) * 110);top:calc(var(--u) * 130);display:grid;justify-items:start;transform:rotate(-3deg);transform-origin:left bottom}
+/* 제목 = 원본 글씨(아주 굵은 기울임 고딕)와 가장 닮은 검은고딕(DS Display). 「확증편향」 흰빛~얼음색, 「인지하기」 하늘→파랑→분홍(가로), 짙은 외곽선 · 아래 두께 · 분홍/하늘 색번짐 · 파란 빛 (37-4) */
+.sx-page[data-e="1"] .ttl .ds-title{font-size:calc(var(--u) * 196);line-height:1;letter-spacing:-.03em;display:flex;align-items:center;gap:var(--sp-lg);-webkit-text-stroke:0;text-shadow:none;color:transparent;background:linear-gradient(#fff 35%, #c9ecff 70%, #8cc9ee);-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(calc(var(--u) * 4) 0 0 var(--c-ink)) drop-shadow(calc(var(--u) * -4) 0 0 var(--c-ink)) drop-shadow(0 calc(var(--u) * 4) 0 var(--c-ink)) drop-shadow(0 calc(var(--u) * -4) 0 var(--c-ink)) drop-shadow(0 calc(var(--u) * 7) 0 #0b3f8f)
+    drop-shadow(calc(var(--u) * -9) 0 0 color-mix(in srgb, var(--c-magenta) 75%, transparent)) drop-shadow(calc(var(--u) * 9) 0 0 color-mix(in srgb, var(--c-line) 75%, transparent)) drop-shadow(0 0 calc(var(--u) * 6) color-mix(in srgb, var(--c-core) 60%, transparent)) drop-shadow(0 0 calc(var(--u) * 16) var(--c-line-deep)) drop-shadow(0 0 calc(var(--u) * 36) color-mix(in srgb, var(--c-line-deep) 60%, transparent))}
+.sx-page[data-e="1"] .ttl .ds-title + .ds-title{font-size:calc(var(--u) * 214)}
+.sx-page[data-e="1"] .ttl .ds-title em{background:linear-gradient(90deg, var(--c-line) 5%, #3d7bff 50%, #b04dff 75%, var(--c-magenta));-webkit-background-clip:text;background-clip:text;filter:none}
+.sx-page[data-e="1"] .ttl .ic{margin-left:var(--sp-xl);font-size:.5em;color:var(--c-line)}
+.sx-page[data-e="1"] .name{position:absolute;left:calc(var(--u) * 130);top:calc(var(--u) * 650);display:flex;align-items:center;gap:var(--sp-xl);font-size:var(--fs-h2)}
+.sx-page[data-e="1"] .name .ic{font-size:1.1em}
+.sx-page[data-e="1"] .name .ffw{width:1.5em;color:var(--c-line)}
+.sx-page[data-e="1"] .door{position:absolute;right:calc(var(--u) * 200);top:calc(var(--u) * 110);width:calc(var(--u) * 370);padding:calc(var(--u) * 10)}
+.sx-page[data-e="1"] .door img{--c:calc(var(--cut-m) - var(--u) * 6);width:100%;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
+
+/* 3쪽 (2) 약속 세 줄: 번호 · 아이콘 · 글. Rev.23 처럼 0.15초 간격으로 0.4초 동안 나타남 (화면도 0.4초 페이드 인) */
+.sx-page[data-e="2"] .ds-head{top:calc(var(--u) * 70)}
+.sx-page[data-e="2"] .ds-head > .ds-rule{width:calc(var(--u) * 1200)}
+.sx-page[data-e="2"] .rules{left:calc(var(--u) * 150);right:calc(var(--u) * 150);top:calc(var(--u) * 215);bottom:calc(var(--u) * 125);display:grid;grid-auto-rows:1fr;gap:var(--sp-xl)}
+.sx-page[data-e="2"] .ds-box.is-row{display:grid;grid-template-columns:auto calc(var(--u) * 80) 1fr;align-items:center;gap:var(--sp-2xl);padding:var(--sp-md) var(--sp-3xl);font-size:var(--fs-h2);line-height:1.3}
+.sx-page[data-e="2"] .ds-box .ic{font-size:calc(var(--u) * 72);color:var(--c-line-soft)}
+.sx-page[data-e="2"] .ds-box small{display:block;margin-top:var(--sp-xs);font-size:var(--fs-lead);color:var(--c-accent)}
+.sx-page[data-e="2"] .foot{position:absolute;right:calc(var(--u) * 90);bottom:calc(var(--u) * 68);margin:0;font:600 var(--fs-label)/1 var(--f-body);color:var(--c-text-sub)}
+.deck-stage .sx-page[data-e="2"] .ds-stage:not(.is-back){animation:sx1-fade .4s ease-out both}
+.deck-stage .sx-page[data-e="2"] .ds-stage:not(.is-back) .is-enter{animation:sx1-fade .4s ease-out calc(var(--i) * .15s) both}
+
+/* 4~13쪽 대사: 한 조각씩(span.on). 자리 = Rev.23 줄 그림의 세로 가운데. 글씨 = 도트(갈무리11, 한 칸 = 1em/12) + 한 칸 가까이 오른쪽 겹침(조금 겹쳐 이음매 없음) = 원본 줄 그림처럼 세로획 두 칸 · 가로획 한 칸, 글자 사이 한 칸 + 바탕 그림 위에서 읽히게 어두운 테 (37-4) */
+.deck-stage .sx-page .sx1-say{position:absolute;left:0;right:0;margin:0;z-index:1}
+.sx-page .sx1-say{font:400 calc(var(--u) * 80)/calc(var(--u) * 112) var(--f-pixel);letter-spacing:calc(1em / 12);text-shadow:calc(1em / 13) 0 0 currentColor,0 0 calc(var(--u) * 3) var(--c-bg-deep),0 0 calc(var(--u) * 10) var(--c-bg-deep),0 0 calc(var(--u) * 24) color-mix(in srgb, currentColor 40%, transparent)}
+.deck-stage .sx-page .sx1-say > span{visibility:hidden}
+.deck-stage .sx-page .sx1-say > span.on, .deck-stage .sx-page .is-back .sx1-say > span{visibility:visible}
+.sx-page .sx1-low{top:calc(var(--u) * 640)}
+.sx-page .sx1-mid{top:calc(var(--u) * 408)}
+.sx-page .sx1-l1{top:calc(var(--u) * 339)}
+.sx-page .sx1-l2{top:calc(var(--u) * 477)}
+/* 떠날 때: fade = 글만 0.4초에 흐려짐, typeout = 글자가 앞에서부터 지워짐 (deck.js fxExit 가 붙이는 class, 키프레임은 style.css) */
+.sx-page[data-e="4"].fx-exit-typeout .sx1-say{animation:fx-typeout .4s steps(12,end) forwards}
+
+/* 7쪽 (6) 선택지: 현행 버튼 모양(양 끝이 뾰족한 육각, 하늘 선) (37-5). 0.5초 뒤 0.3초 동안 나타남, 누르면 다음 쪽 */
+.sx-page[data-e="6"] .go{--cut:calc(var(--u) * 18);position:absolute;left:50%;top:calc(var(--u) * 790);transform:translateX(-50%);padding:0 calc(var(--u) * 40);font-weight:800}
+.sx-page[data-e="6"] .go::before{clip-path:polygon(evenodd, var(--cut) 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 50%, var(--cut) 0, calc(var(--cut) + var(--bw) * .4) var(--bw), calc(100% - var(--cut) - var(--bw) * .4) var(--bw), calc(100% - var(--bw) * 1.4) 50%, calc(100% - var(--cut) - var(--bw) * .4) calc(100% - var(--bw)), calc(var(--cut) + var(--bw) * .4) calc(100% - var(--bw)), calc(var(--bw) * 1.4) 50%, calc(var(--cut) + var(--bw) * .4) var(--bw))}
+.sx-page[data-e="6"] .go::after{clip-path:polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% 50%, calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 50%)}
+.deck-stage .sx-page[data-e="6"] .ds-stage:not(.is-back) .go{animation:sx1-fade .3s ease-out .5s both}
+
+/* 8~13쪽 바탕: 원본 바탕 그림 화면 가득 (37-5), 화면 격자는 끔 */
+.deck-stage .sx-page .sx1-bg, .sx-page .sx1-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.sx-page .ds-stage:has(> .sx1-bg)::before{display:none}
+/* 화면이 어둠에서 밝아짐 (Rev.23 bg_fade): 덮개는 글(z 1) 아래 */
+.sx-page .sx1-dawn::after{content:"";position:absolute;inset:0;background:var(--c-bg-deep);pointer-events:none}
+.deck-stage .sx-page .sx1-dawn:not(.is-back)::after{animation:sx1-out var(--dawn) ease-out both}
+.sx-page .sx1-dawn.is-back::after{opacity:0}
+
+/* 8쪽 (7) 「시스템 연결 중 ···」: 0.5초에 나타남 + 3초 지직거림(빨강 · 청록 복사본), 아래 막대가 0.5~3초에 참 */
+.sx-page[data-e="7"] .sys{position:absolute;left:0;right:0;top:calc(var(--u) * 150);z-index:1;font:400 calc(var(--u) * 80)/calc(var(--u) * 112) var(--f-pixel);letter-spacing:calc(1em / 12);text-shadow:calc(1em / 13) 0 0 currentColor,0 0 calc(var(--u) * 3) var(--c-bg-deep),0 0 calc(var(--u) * 10) var(--c-bg-deep)}
+.sx-page[data-e="7"] .sys::before, .sx-page[data-e="7"] .sys::after{content:attr(data-t);position:absolute;inset:0;opacity:0;mix-blend-mode:screen;pointer-events:none}
+.sx-page[data-e="7"] .sys::before{color:var(--c-danger)}
+.sx-page[data-e="7"] .sys::after{color:var(--c-line)}
+.sx-page[data-e="7"] .boot{--cut:var(--cut-xs);--bw:var(--bw-1);--fill:var(--c-panel);position:absolute;left:calc(var(--u) * 500);top:calc(var(--u) * 272);width:calc(var(--u) * 600);height:calc(var(--u) * 24);z-index:1}
+.sx-page[data-e="7"] .boot i{position:absolute;left:calc(var(--u) * 5);top:calc(var(--u) * 5);bottom:calc(var(--u) * 5);width:calc(100% - var(--u) * 10);background:linear-gradient(90deg, var(--c-line-deep), var(--c-line-soft));clip-path:polygon(0 0,100% 0,calc(100% - var(--cut-xs)) 100%,0 100%)}
+.deck-stage .sx-page[data-e="7"] .ds-stage:not(.is-back) .sys{animation:sx1-fade .3s ease-out .5s both, bootShake 3s steps(1,end) both}
+.deck-stage .sx-page[data-e="7"] .ds-stage:not(.is-back) .sys::before{animation:bootSliceA 3s steps(1,end) both}
+.deck-stage .sx-page[data-e="7"] .ds-stage:not(.is-back) .sys::after{animation:bootSliceB 3s steps(1,end) both}
+.deck-stage .sx-page[data-e="7"] .ds-stage:not(.is-back) .boot{animation:sx1-fade .3s ease-out .5s both}
+.deck-stage .sx-page[data-e="7"] .ds-stage:not(.is-back) .boot i{animation:sx1-fill 2.5s linear .5s both}
+
+/* 떠날 때 글만 흐려짐 (8~11쪽): 위 7쪽 등장 움직임보다 뒤에 두어 이 규칙이 이김 */
+.deck-stage .sx-page:is([data-e="7"],[data-e="8"],[data-e="9"],[data-e="10"]).fx-exit-fade .ds-stage :is(.sx1-say,.sys){animation:fx-fadeout .4s ease-in forwards}

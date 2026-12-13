@@ -1,0 +1,22 @@
+/* =====================================================================
+   sx-pages.css · Rev.23 SciFi: 슬라이드를 HTML 쪽으로 다시 짠 쪽의 자리
+   - 부품 모양과 값 = css/sx/tokens.css · pages.css · components.css (원본: Data/디자인시스템_SciFi)
+   - 여기에는 쪽마다 자리(위치 · 크기)만 둠. 쪽 내용 = js/sx-pages.js
+   ===================================================================== */
+.deck-stage .sx-page { background:#000; }
+.deck-stage .sx-page > .ds-stage { width:100%; height:100%; }
+.deck-stage .sx-page img { width:auto; height:auto; object-fit:initial; display:block; }   /* style.css 의 .deck-stage img(꽉 채움)를 풂 */
+/* 30쪽: 도착할 때 짧게 흔들림 (Rev.23 의 지직거림 대신) */
+@keyframes sx-glitch { 0%,100% { transform:none; filter:none; } 20% { transform:translate(-.4%, .2%); filter:hue-rotate(-20deg); } 40% { transform:translate(.5%, -.3%); } 60% { transform:translate(-.2%, .3%) skewX(-2deg); } 80% { transform:translate(.3%, 0); } }
+.deck-stage .sx-page[data-e="30"]:not(.fx-hold) .ds-head { animation:sx-glitch .45s steps(2) 2; }
+/* 아이콘 (선 그림, 색은 글자색을 따름) */
+.sx-page .ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* 차례로 나오는 부품: .is-enter (sx.js 가 --i 차례를 매김, 한 개마다 0.25초씩 늦음). ◀로 돌아오면(.is-back) 다 보인 채로 */
+@keyframes sx-enter { from { opacity:0; transform:translateY(calc(var(--u) * 24)); } to { opacity:1; transform:none; } }
+.deck-stage .sx-page .is-enter { animation:sx-enter .45s cubic-bezier(.2,.7,.25,1) calc(var(--i, 0) * .25s + .15s) both; }
+.deck-stage .sx-page.fx-hold .is-enter { animation-play-state:paused; }
+.deck-stage .sx-page .is-back .is-enter { animation:none; }
+/* 한 글자씩 나오는 줄(data-type): 시작 전에는 자리만 차지 */
+.deck-stage .sx-page [data-type] { visibility:hidden; }
+.deck-stage .sx-page .is-back [data-type] { visibility:visible; }
+.sx-page .ic, .ds-stage .ic { width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; }

@@ -35,7 +35,7 @@ async function monitorOpen(code) {
   monCode = code;
   monTabName = sessionStorage.getItem("mon_tab:" + code) || "now";
   document.body.classList.add("monitor-on");
-  // 요청사항24 24-5 · 24-7 (2026-11-19): 머리 줄 / 왼쪽 세로 「수업 흐름」 칸 / 오른쪽 = 탭 줄 + 상자 넷(왼쪽 「현재 화면」 · 「지금 할 일」, 오른쪽 「▶ 다음 화면」 · 「교사 진행 대본」)
+  // 요청사항24 24-5 · 24-7 (2026-11-19): 머리 줄 / 왼쪽 세로 「수업 흐름」 칸 / 오른쪽 = 탭 줄 + 상자 넷(왼쪽 「현재 화면」 · 「교사 체크리스트」, 오른쪽 「▶ 다음 화면」 · 「교사 진행 대본」)
   // 탭을 누르면 「현재 화면」 상자 자리만 바뀜. 예전 가로 타임라인(monLine) · 맨 아래 쪽 넘겨 보기 줄(monFoot)은 없앰
   app.innerHTML = `<div class="mon mon2">
   <header class="mon-head">
@@ -52,7 +52,7 @@ async function monitorOpen(code) {
       <div class="mon-ltabs">
         <button type="button" class="mon-ltab" data-tab="now" onclick="monitorTab('now')">지금 화면</button>
         <button type="button" class="mon-ltab" data-tab="prog" onclick="monitorTab('prog')">학생 현황</button> <!-- 24-6: 「학생 진행」 → 「학생 현황」 -->
-        <button type="button" class="mon-ltab" data-tab="away" onclick="monitorTab('away')">딴짓 0명 · 제외 0명</button> <!-- 23-9 -->
+        <button type="button" class="mon-ltab" data-tab="away" onclick="monitorTab('away')"><span class="mon36-tabt">딴짓 0명 · 제외 0명</span><b class="mon36-badge" hidden></b></button> <!-- 23-9 -->
       </div>
       <div class="mon-grid4">
         <div class="mon-col">
@@ -264,7 +264,16 @@ function monitorProgPane(d) {
   const stage = String(t.head || "").replace(/^[①②③④] [^·]+· /, "");
   monProgHead = `학생 현황 <small>${escapeHtml(stage)}</small><span class="r sum"><span class="ok">${escapeHtml(okW)} ${cnt("ok")}</span><span class="ing">진행 중 ${cnt("ing")}</span><span class="no">${escapeHtml(noW)} ${cnt("no")}</span></span>`;
   const col = String(t.listTitle || "").replace(/^학생별\s*/, "") || "진행";
-  const tr = ([r, k]) => `<div class="tr${k === "ing" ? " wait" : ""}"><b>${escapeHtml(r[0])}</b><span title="${escapeHtml(r[1])}">${k === "no" && /^아직/.test(String(r[1])) ? "–" : escapeHtml(r[1])}</span><span class="bd ${k}">${escapeHtml(word[k])}</span></div>`;
+  const hg = monHistGroup(entry); // 36-19: 묶음이 바뀌면 펼친 줄을 모두 접음
+  if (hg !== monHistGrp) {
+    monHistGrp = hg;
+    monHistOpen.clear();
+  }
+  const tr = ([r, k]) => {
+    const open = Boolean(hg) && monHistOpen.has(r[0]);
+    const exp = hg ? `<button type="button" class="mon36-exp${open ? " on" : ""}" onclick="monHistToggle('${escapeJs(r[0])}')" aria-expanded="${open}" title="이 활동에서 낸 답 보기">${open ? "▾" : "▸"}</button>` : "";
+    return `<div class="tr${k === "ing" ? " wait" : ""}"><b>${exp}${escapeHtml(r[0])}</b><span title="${escapeHtml(r[1])}">${k === "no" && /^아직/.test(String(r[1])) ? "–" : escapeHtml(r[1])}</span><span class="bd ${k}">${escapeHtml(word[k])}</span></div>${open ? monHistHtml(hg, r[0]) : ""}`;
+  };
   // 번호를 반으로 나눠 왼쪽 · 오른쪽 표, 표 안에서는 아직 끝나지 않은 학생이 위 (진행 중 → 시작 안 함 → 끝남)
   const byNo = [...rows].sort((a, b) => parseInt(a[0][0]) - parseInt(b[0][0]));
   const half = Math.ceil(byNo.length / 2);
@@ -285,6 +294,27 @@ function monitorProgPane(d) {
   const tables = `<div class="tbls">${tbl(part(byNo.slice(0, half)))}${tbl(part(byNo.slice(half)))}</div>`;
   el.innerHTML = rows.length ? sw + (mode === "ans" && !free ? byAns : tables) : `<p class="mon-awaynone">아직 입장한 학생이 없습니다.</p>`;
 }
+// 요청사항36 36-19: 학생 줄 ▸ = 같은 묶음(첫 수사와 재수사 / 도전 1 / 도전 2 / 도전 3) 안에서 낸 답을 차례로. 다음 묶음 쪽으로 가면 앞 묶음은 안 보임
+// 묶음 = 메인 화면 지금 쪽으로 정함 (위치 전송 ④ 등 묶음 밖 쪽은 ▸ 없음). 답 = 이미 받는 responses 기록 (한 명 뽑기 카드 cuePickResult 와 같은 글)
+const monHistOpen = new Set();
+let monHistGrp = "";
+function monHistGroup(entry) {
+  const s = slotOf(entry);
+  if (["app1a", "app1", "app2a", "app2"].includes(s)) return "act2";
+  return s === "app3" ? `c${APP_SLOTS[entry].stage.caseNo}` : "";
+}
+function monHistHtml(grp, n) {
+  const d = monData;
+  const items =
+    grp === "act2"
+      ? [["1차 수사", "kongi_judgment"], ["재수사", "kongi_judgment2"]].filter(([, ph]) => d.get(ph, n)).map(([w, ph]) => `${w}: ${verdictLine(d.get(ph, n))}`)
+      : cuePickResult(grp, n).card.filter((x) => x.replace(/^[^:]*:/, "").replace(/—|→|버전|처음|AI와 대화한 뒤|\s/g, "")); // 아직 내지 않은 칸(— 만 남는 줄)은 뺌
+  return `<div class="mon36-hist">${items.length ? items.map((x) => `<div>${x}</div>`).join("") : `<div class="none">아직 낸 답이 없습니다.</div>`}</div>`;
+}
+function monHistToggle(n) {
+  if (!monHistOpen.delete(n)) monHistOpen.add(n);
+  if (monData) monitorProgPane(monData);
+}
 function monProgMode(m) {
   sessionStorage.setItem("mon_pmode", m);
   if (monData) monitorProgPane(monData);
@@ -293,12 +323,23 @@ function monProgMode(m) {
 // ----- 왼쪽 · 딴짓 N명 · 제외 N명 (요청사항23 23-9, 2026-11-19) -----
 // 요청사항20 20-3 · 20-4 의 「딴짓 N명」 탭과 21-27 의 「제외 N명」 탭을 하나로. 들어온 번호를 모두 한 판에:
 // 지금 다른 화면 = 붉은 테두리 + 「다른 화면」 딱지, 제외 = 흐리게 + 「제외」 딱지. 누르면 제외, 다시 누르면 제외 취소
+let monAwayPrev = null; // 36-18: 지난번 딴짓 번호 (새로 생겼는지 견줌)
 function monitorAway(d) {
   const awayNow = d.nicks.filter((n) => monIsAway(n));
   const tab = document.querySelector('.mon-ltab[data-tab="away"]');
   if (tab) {
-    tab.textContent = `딴짓 ${awayNow.length}명 · 제외 ${d.dropped.length}명`;
+    tab.querySelector(".mon36-tabt").textContent = `딴짓 ${awayNow.length}명 · 제외 ${d.dropped.length}명`;
     tab.classList.toggle("hot", awayNow.length > 0);
+    // 요청사항36 36-18: 오른쪽 위 빨간 동그라미 = 딴짓 학생 수. 새로 딴짓 학생이 생기면 3초 깜빡임 (소리 없음 · 보조 화면을 처음 열 때는 깜빡이지 않음)
+    const bd = tab.querySelector(".mon36-badge");
+    bd.textContent = awayNow.length;
+    bd.hidden = !awayNow.length;
+    if (monAwayPrev && awayNow.some((n) => !monAwayPrev.includes(n))) {
+      bd.classList.remove("mon36-blink");
+      void bd.offsetWidth; // 깜빡임을 처음부터 다시
+      bd.classList.add("mon36-blink");
+    }
+    monAwayPrev = awayNow;
   }
   const el = document.getElementById("monAwayPane");
   if (!el) return;
@@ -307,7 +348,8 @@ function monitorAway(d) {
     const away = !off && awayNow.includes(n);
     return `<button type="button" class="mon-dropnum${off ? " off" : ""}${away ? " away" : ""}" onclick="monDrop('${escapeJs(n)}',${off ? "false" : "true"})" title="${off ? "누르면 제외 취소" : "누르면 제외"}">${escapeHtml(n)}${off ? "<small>제외</small>" : away ? "<small>다른 화면</small>" : ""}</button>`;
   };
-  el.innerHTML = `<div class="mon-sec mon-awaybox">
+  el.innerHTML = `<p class="mon36-dropwhy"><b>제외</b>: 들어와 있지만 수업에 참여할 수 없는 학생을 기다리지 않게 합니다. 예: 지각한 학생의 패드를 조원이 미리 켜 두었는데 학생이 오지 않을 때</p><!-- 36-17 -->
+<div class="mon-sec mon-awaybox">
   <p>붉은 번호: 패드에 수업 화면이 보이지 않습니다. 패드를 덮거나 화면을 꺼도 잡히니 먼저 확인해 보세요.</p>
   <p>번호를 누르면 인원과 제출 수에서 빠집니다. 다시 누르면 돌아옵니다.</p>
 </div>
@@ -379,21 +421,26 @@ function monitorCue() {
     lines = Array.isArray(CUES[v.entry]) ? CUES[v.entry] : [];
   }
 
-  // 요청사항21 21-36 (2026-11-17): 대본 칸 = 소리 내어 읽을 말만. 「교사 · 」 「학생 · 」 줄 · 기록 안내 · 그림식 설명 · 한 명 뽑기 = 「지금 할 일」 상자
+  // 요청사항21 21-36 (2026-11-17): 대본 칸 = 소리 내어 읽을 말만. 「교사 · 」 「학생 · 」 줄 · 기록 안내 · 그림식 설명 · 한 명 뽑기 = 「교사 체크리스트」 상자
   const all = [...(v.idx === 0 ? CUE_PREP : []), ...lines].flatMap((l) => (l && typeof l === "object" && l.live ? cueLive(l.live) : [l]));
   const isSay = (l) => typeof l === "string" && l.startsWith("「");
   const says = all.filter(isSay);
   monitorTodo(all.filter((l) => !isSay(l)));
   const body = cueAlertHtml(v, s) + says.map((l) => cueLineHtml(l)).join(""); // 21-5 · 24-5: 대본이 없으면 비워 둠
   const nx = monNextHtml(v, steps, s, btn, next, now);
-  box.innerHTML = `<section class="mbox mv-next"><h3>▶ 다음 화면${nx.no ? ` <small>${nx.no}쪽</small>` : ""}</h3>${nx.html}</section>
-<section class="mbox mv-script"><h3>교사 진행 대본<span class="r mv-fs"><button type="button" class="mini" onclick="monFont(-1)">가−</button><button type="button" class="mini" onclick="monFont(1)">가+</button></span></h3><div class="cue-script" style="--cue-scale:${monFontScale()}">${body}</div></section>`;
+  box.innerHTML = `<section class="mbox mv-next"><h3>다음 화면${nx.no ? ` <small>${nx.no}쪽</small>` : ""}</h3>${nx.html}</section>
+<section class="mbox mv-script"><h3>교사 진행 대본<span class="r mv-fs"><button type="button" class="mini" onclick="monFont(-1)">가−</button><button type="button" class="mini" onclick="monFont(1)">가+</button></span></h3>${monModeHtml(v.entry)}<div class="cue-script" style="--cue-scale:${monFontScale()}">${body}</div></section>`;
 }
-// 21-36: 「지금 할 일」 (교사 · 학생 딱지, 한 줄에 한 문장). 24-5: 할 일이 없으면 상자는 비워 두고 자리는 그대로
+// 요청사항36 36-20: 대본 칸 맨 위 = 학생이 패드를 쓰는 쪽(deck.js isPadEntry: PAD_ENTRIES · 활동 3 PAD_STEPS)이면 「지켜보는 쪽」, 그 밖(슬라이드 · 영상 · 활동 3 소개 · 결과 돌아보기 · 핵심)은 「설명하는 쪽」
+function monModeHtml(e) {
+  const [k, w, s] = e === "25a" || e === "49a" ? ["s", "지켜보는 쪽", "학생이 단서카드에 씁니다. 돌아다니며 확인합니다."] : isPadEntry(e) ? ["s", "지켜보는 쪽", "학생이 패드로 활동합니다. 돌아다니며 확인합니다."] : ["t", "설명하는 쪽", "교사가 앞에 나서서 설명합니다."];
+  return `<div class="mon36-mode ${k}"><b>${w}</b><span>${s}</span></div>`;
+}
+// 21-36: 「교사 체크리스트」 (교사 · 학생 딱지, 한 줄에 한 문장). 24-5: 할 일이 없으면 상자는 비워 두고 자리는 그대로
 function monitorTodo(items) {
   const el = document.getElementById("monTodo");
   if (!el) return;
-  el.innerHTML = `<h3>지금 할 일</h3><div class="todo-in">${items.map((l) => cueTodoHtml(l)).join("")}</div>`;
+  el.innerHTML = `<h3>교사 체크리스트</h3><div class="todo-in">${items.map((l) => cueTodoHtml(l)).join("")}</div>`;
 }
 function cueTodoHtml(l) {
   if (l && typeof l === "object") {
@@ -433,7 +480,8 @@ function monNextHtml(v, steps, s, btn, next, now) {
   const card = (e, meta) => (e === null || e === undefined ? { no: 0, html: `<p class="mv-note">마지막 쪽입니다.</p>` } : { no: entryNo(e), html: `<div class="mv-nxpic">${monEntryPic(e)}</div><div class="mv-nxmeta"><b>${escapeHtml(entryLabel(e))}</b>${meta}</div>` });
   if (!APP_SLOTS[v.entry]) {
     if (AUTO_ADVANCE[v.entry]) return card(next, `<span class="mv-note">자동으로 넘어갑니다.</span>`);
-    const tip = next !== null && typeof slideNextTip !== "undefined" && slideNextTip(v.entry) ? `<span class="mv-note mv-vidnext">메인 화면 다음 화면 예고 <span class="cue-tip">${escapeHtml(slideNextTip(v.entry))}</span></span>` : ""; // 17-24
+    const tw = typeof deckNextTip !== "undefined" ? deckNextTip(v.entry, next) : ""; // 36-4: 메인 화면 넘김 표시와 같은 글 (영상 앞 「영상으로 알아보기」, 다음이 웹앱 쪽이면 「학생 패드가 열립니다」 등)
+    const tip = tw ? `<span class="mv-note mv-vidnext">메인 화면 넘김 표시 <span class="mon36-nav">${escapeHtml(tw)} <i aria-hidden="true">→</i></span></span>` : ""; // 17-24 · 36-4: ▶ 옆 설명 → 넘김 표시 글
     return card(next, tip);
   }
   const isNow = (k) => Boolean(now && now.caseNo === v.caseNo && now.step === k);
@@ -441,9 +489,9 @@ function monNextHtml(v, steps, s, btn, next, now) {
   let nxE = null;
   if (slotOf(v.entry) === "app3") {
     if (i >= 0 && i < steps.length - 1) nxE = stageEntry("app3", v.caseNo, steps[i + 1].key);
-    else if (v.caseNo < cases.length) nxE = stageEntry("app3", v.caseNo + 1, "intro");
+    else if (v.caseNo < cases.length) nxE = next; // 36-25: 도전 마지막 단계 다음 = 덱의 다음 쪽 (다음 도전 소개 앞 새 쪽 ch2pre · ch3pre 포함)
   }
-  const when = s?.when ? `<span class="mv-when"><b>▶를 누르는 때</b> · ${escapeHtml(s.when)}</span>` : "";
+  const when = s?.when ? `<span class="mv-when"><b>넘기는 때</b> · ${escapeHtml(s.when)}</span>` : "";
   if (slotOf(v.entry) !== "app3") return card(next, `<span class="cue-next">${cueNextHtml(v, btn, next)}</span>${when}`); // 활동 1 · 2 · ④
   if (nxE) return card(nxE, `${when}${isNow(s?.key) ? monPending(v.caseNo, s.key) : ""}`);
   // 활동 3 마지막 단계 → 다음 쪽
@@ -490,7 +538,7 @@ function monEntryPic(e) {
   if (slotOf(e) === "app3" && APP_SLOTS[e]?.stage?.step === "video") return monStepPic(APP_SLOTS[e].stage.caseNo, "video"); // 24-10: 영상 쪽은 영상의 작은 그림 그대로
   const yt = typeof SLIDE_YT !== "undefined" ? SLIDE_YT[e] : null;
   if (yt) return `<img src="https://i.ytimg.com/vi/${yt.id}/mqdefault.jpg" alt=""><span class="mv-pic-cap">영상 · ${escapeHtml(yt.title || "")} ${monSec(yt.start)} ~ ${monSec(yt.end)}</span>`;
-  return `<div class="mv-mini"><span>${isAppEntry(e) ? "메인 화면" : "영상 쪽"}</span><b>${escapeHtml(entryName(e) || entryLabel(e))}</b></div>`;
+  return `<div class="mv-mini"><span>${typeof e === "string" && SLIDE_VIDEO[e] ? "영상 쪽" : "메인 화면"}</span><b>${escapeHtml(entryName(e) || entryLabel(e))}</b></div>`; // 36-28: classdiff = 「메인 화면 · 우리 반의 변화」 (deck.js entryName)
 }
 const monSec = (t) => `${Math.floor(Number(t) / 60)}:${String(Math.floor(Number(t) % 60)).padStart(2, "0")}`;
 
@@ -498,7 +546,7 @@ const monSec = (t) => `${Math.floor(Number(t) / 60)}:${String(Math.floor(Number(
 const MON_TV_MINI = {
   1: { reflect: ["선생님과 생각해 보기", "왜 검색 결과가 한쪽으로 치우쳤을까요?"], core: ["핵심 발견", "검색의 편향"] },
   2: { reflect: ["선생님과 생각해 보기", "추가 정보를 확인했는데도 처음과 생각이 같은 학생이 있나요?"], core: ["핵심 발견", "생각을 꼭 바꾸어야 하는 것은 아닙니다."] },
-  3: { intro: ["썸네일", "AI와 대화"], real: ["실제 상황 · 안내 글", "실제 상황은 어땠을까요?"], reflect: ["도전 3 · 우리 반 결과", "처음 생각 · AI와 대화한 후의 생각 · 평균 확신"] /* 21-14 */, core: ["도전 3 · 핵심", "AI에게 어떻게 질문할까요?"], wrap: ["적용 · 카톡 + 질문 3개", "이번에는 AI한테 어떻게 물어볼까?"], clear: ["ALL MISSIONS CLEAR", "멈.추.다. 기술을 모두 사용했습니다!"] } // 요청사항11 11-4 · 요청사항12
+  3: { intro: ["썸네일", "AI와 대화"], real: ["실제 상황 · 안내 글", "실제 상황은 어땠을까요?"], reflect: ["도전 3 · 우리 반 결과", "처음 생각 · AI와 대화한 후의 생각 · 평균 확신"] /* 21-14 */, core: ["도전 3 · 핵심", "AI에게 어떻게 질문할까요?"], wrap: ["적용 · 카톡 + 질문 3개", "이번에는 AI한테 어떻게 물어볼까?"], clear: ["ALL MISSIONS CLEAR", "멈·추·다 전략을 모두 사용했습니다!"] } // 요청사항11 11-4 · 요청사항12
 };
 function monStepPic(caseNo, key) {
   const c = cases[caseNo - 1] || {};
@@ -552,21 +600,22 @@ const TIME_PLAN = [
   // 요청사항26 26-1 (2026-11-22): 14칸. 이름 = 의뢰인의 글 그대로 ((1) (2) 는 ① ②). 「③ 수사 결과 정리」는 답변대로 지움(그 2분은 ② 영상 수사로 → 활동 1 20분 그대로)
   // 26-1 답변 「목차를 타임테이블에 맞게」: CCTV(96쪽) · 다시 판단하기(97쪽) = 정리 묶음 (deck.js TOC_PARTS 도 96쪽부터). 활동 3 21분 · 정리 9분
   // group = 큰 묶음 (보조 화면 머리 줄의 구간 이름). 묶음 경계 = 목차 묶음과 같음
-  { group: "도입", name: "도입", from: "0a", to: 12, work: "수업 전 안내, 사건 소개", min: 5 },
-  { group: "활동 1", name: "활동1. ① 추리 (단서 카드 2쪽)", from: 13, to: "25b", work: "01. 확증편향 경험하기, 영상, 뉴스 기사, 주의사항과 약속, 단서카드, 1분 추리", min: 5 },
-  { group: "활동 1", name: "활동1. ② 영상 수사", from: 17, to: "app1", work: "패드 사용 주의점, 첫 영상 고르기, 영상 4개, 수사 결과 제출, 단서카드 3쪽 쓰기", min: 10 },
-  { group: "활동 1", name: "활동1 돌아보기", from: 27, to: "35a", work: "추리 결과와 발표, 왜 결론이 다를까, 진짜 미션", min: 5 },
-  { group: "활동 2", name: "활동2. 확증편향의 정의와 문제점", from: 36, to: "t54a", work: "02. 확증편향 알아보기, 영상" /* 33-8: 38c 가 두 번째 영상 뒤로 가서 끝 = t54a */, min: 5 },
-  { group: "활동 2", name: "활동2. 멈추다 전략", from: "40a", to: "t65b" /* 34-2: 새 쪽 둘 */, work: "영상 「확증편향 벗어나기」, 멈·추·다 정리", min: 4 },
-  { group: "활동 2", name: "활동2. 알고리즘 끄기", from: "40d", to: 41, work: "알고리즘에 갇힘, 시청 기록 끄기, MISSION 02", min: 5 },
-  { group: "활동 2", name: "활동2. 영상 재수사", from: "app2:watch", to: "app2:input", work: "영상 16개, 결과 입력, 발표자 뽑기", min: 11 },
-  { group: "활동 3", name: "활동3. 도전1", from: 43, to: "app3:1:video", work: "03. 확증편향 멈추기, 도전 1 (검색)", min: 7 },
-  { group: "활동 3", name: "활동3. 도전2", from: "app3:2:intro", to: "app3:2:core", work: "도전 2 (SNS)", min: 6 },
-  { group: "활동 3", name: "활동3. 도전3", from: "app3:3:intro", to: "app3:clear", work: "도전 3 (AI 채팅), 모든 도전 완료", min: 8 },
-  { group: "정리", name: "정리. CCTV 풀버전 확인", from: "cctv", to: "t98b" /* 34-2: 새 쪽 둘 */, work: "CCTV 영상(52초)", min: 2 },
-  { group: "정리", name: "정리. 다시 판단하기", from: "app4", to: "app4", work: "위치 보내기", min: 2 },
-  { group: "정리", name: "정리. 단서 카드 4쪽", from: 35, to: "49b", work: "MISSION RESULT, 단서카드 4쪽, 마무리", min: 5 }
-].map((s) => ({ ...s, fromKey: s.from, toKey: s.to, get from() { return entryNo(this.fromKey); }, get to() { return entryNo(this.toKey); } }));
+  { group: "도입", name: "도입", to: 12, work: "수업 전 안내, 사건 소개", min: 5 },
+  { group: "활동 1", name: "활동1. ① 추리 (단서 카드 2쪽)", to: "25b", work: "01. 확증편향 경험하기, 영상, 뉴스 기사, 주의사항과 약속, 단서카드, 1분 추리", min: 5 },
+  { group: "활동 1", name: "활동1. ② 영상 수사", to: "app1", work: "패드 사용 주의점, 첫 영상 고르기, 영상 4개, 수사 결과 제출, 단서카드 3쪽 쓰기", min: 10 },
+  { group: "활동 1", name: "활동1 돌아보기", to: "35a", work: "추리 결과와 발표, 왜 결론이 다를까, 진짜 미션", min: 5 },
+  { group: "활동 2", name: "활동2. 확증편향의 정의와 문제점", to: "t54a", work: "02. 확증편향 알아보기, 영상" /* 33-8: 38c 가 두 번째 영상 뒤로 가서 끝 = t54a */, min: 5 },
+  { group: "활동 2", name: "활동2. 멈추다 전략", to: "t65b" /* 34-2: 새 쪽 둘 */, work: "영상 「확증편향 벗어나기」, 멈·추·다 정리", min: 4 },
+  { group: "활동 2", name: "활동2. 알고리즘 끄기", to: 41, work: "알고리즘에 갇힘, 시청 기록 끄기, MISSION 02", min: 5 },
+  { group: "활동 2", name: "활동2. 영상 재수사", to: "app2:input", work: "영상 16개, 결과 입력, 발표자 뽑기", min: 11 },
+  { group: "활동 3", name: "활동3. 도전1", to: "app3:1:video", work: "03. 확증편향 멈추기, 도전 1 (검색)", min: 7 },
+  { group: "활동 3", name: "활동3. 도전2", to: "app3:2:core", work: "도전 2 (SNS)", min: 6 },
+  { group: "활동 3", name: "활동3. 도전3", to: "app3:clear", work: "도전 3 (AI 채팅), 모든 도전 완료", min: 8 },
+  { group: "정리", name: "정리. CCTV 풀버전 확인", to: "t98b" /* 34-2: 새 쪽 둘 */, work: "CCTV 영상(52초)", min: 2 },
+  { group: "정리", name: "정리. 다시 판단하기", to: "app4", work: "위치 보내기", min: 2 },
+  { group: "정리", name: "정리. 단서 카드 4쪽", to: "49b", work: "우리 반의 변화, MISSION RESULT, 단서카드 4쪽, 마무리" /* 36-28: classdiff */, min: 5 }
+].map((s, i) => ({ ...s, toKey: s.to, get from() { return i ? TIME_PLAN[i - 1].to + 1 : 1; }, get to() { return entryNo(this.toKey); } }));
+// 요청사항36 36-25 · 36-28: 구간 시작 = 앞 구간 끝 다음 쪽 (예전 from 키는 늘 이 값과 같았음). 구간 사이에 새 쪽(a3pre · ch1~3pre · classdiff)이 들어가도 빈틈 없이 다음 구간에 들어감
 // 지금 구간 { i, group, name, start, end } (분). 쪽 정보가 없으면 null
 function monPlanNow() {
   const d = monData;
@@ -651,8 +700,9 @@ function monPace() {
   const cur = st.at || st.acc ? monPlanNow() : null;
   if (!cur) return null;
   const m = monElapsedMin();
-  if (m > cur.end) return { cur, cls: "late", txt: `${Math.ceil(m - cur.end)}분 늦음` };
-  if (m < cur.start) return { cur, cls: "early", txt: `${Math.floor(cur.start - m) || 1}분 빠름` };
+  // 36-15: 계획대로 = 지난 시간이 지금 구간의 계획 시작~끝 안. 늦음 · 빠름 = 그 경계에서 벗어난 분을 올림 (0.2분 = 1분)
+  if (m > cur.end) return { cur, cls: "late", txt: `계획보다 ${Math.ceil(m - cur.end)}분 늦음` };
+  if (m < cur.start) return { cur, cls: "early", txt: `계획보다 ${Math.ceil(cur.start - m)}분 빠름` };
   return { cur, cls: "ok", txt: "계획대로", left: Math.max(1, Math.ceil(cur.end - m)) };
 }
 // ----- 요청사항24 24-7 (2026-11-19): 왼쪽 세로 「수업 흐름」 칸 (예전 가로 타임라인 17-23 · 19-11 대신) -----
@@ -699,11 +749,12 @@ function monFlowDraw() {
     }).join("");
     el.innerHTML = `<div class="mflow-top"><h2>수업 흐름 <small>총 80분</small></h2>
 <div class="left2"><div><span>이 활동 남은 시간</span><b data-c="left1"></b></div><div><span>전체 남은 시간</span><b data-c="left0"></b></div></div>
-<div class="timer"><span>지난 시간</span><b data-c="run"></b><span data-c="pace" class="late"></span></div>
+<div class="timer"><span>지난 시간</span><b data-c="run"></b></div>
 <div class="timer"><button type="button" class="tbtn" data-c="go" onclick="monClockToggle()"></button><button type="button" class="tbtn" onclick="monClockReset()">리셋</button><button type="button" class="tbtn" onclick="monPlanToggle()">시간 배분 표</button></div>
 <p class="mon-autohint" data-c="hint">${MON_AUTO_TEXT}</p></div>
-<div class="legend legend27"><p><i class="lg-n" aria-hidden="true"></i><span><b class="n">하늘색 칸</b>: 지금 수업하고 있는 곳</span></p><p><i class="lg-p" aria-hidden="true"></i><span><b class="p">노란 선</b>: 계획대로라면 지금 있어야 할 곳</span></p><p class="lg-late">노란 선이 하늘색 칸보다 아래에 있으면 수업이 늦은 것입니다.</p></div>
-<div class="segs"><div class="segs-in"><span class="elapsed" data-c="line"></span>${segs}</div></div>`; // 27-9: 읽는 법 = 타이머 자리 바로 아래 · 크게 · 실제 모양 견본
+<div class="legend legend27"><p><i class="lg-n" aria-hidden="true"></i><span><b class="n">하늘색 칸 「지금」</b>: 지금 수업하고 있는 곳</span></p><p><i class="lg-p" aria-hidden="true"></i><span><b class="p">노란 선 「계획」</b>: 계획대로라면 지금 있어야 할 곳</span></p></div>
+<p class="mon36-pace" data-c="pace" hidden></p>
+<div class="segs"><div class="segs-in"><span class="elapsed" data-c="line"><b class="mon36-plan">계획</b></span>${segs}</div></div>`; // 27-9: 읽는 법 = 타이머 자리 바로 아래 · 크게 · 실제 모양 견본
     const box = el.querySelector(".segs");
     box.scrollTop = keepTop;
     box.addEventListener("scroll", () => monSegHand(box));
@@ -726,7 +777,7 @@ function monFlowDraw() {
   const p = monPace();
   const pace = el.querySelector('[data-c="pace"]');
   pace.textContent = p ? p.txt : "";
-  pace.className = `pace ${p ? p.cls : ""}`;
+  pace.className = `mon36-pace ${p ? p.cls : ""}`; // 36-15: 칸 위 한 줄 (예전 지난 시간 옆 딱지)
   pace.hidden = !p;
   // 노란 선 = 지난 시간(분)이 들어가는 구간 칸 안에서 지난 만큼 내려간 곳 (26-5: 칸 높이가 같아도 칸 안에서 지난 만큼)
   const line = el.querySelector('[data-c="line"]');
@@ -775,36 +826,22 @@ function cueNow3Html(entry, step) {
   return `<div class="cue-now3"><b>지금 학생은</b><span>${escapeHtml(t[0])}</span><b>선생님은</b><span>${escapeHtml(t[1])}</span><b>넘기는 때</b><span>${escapeHtml(t[2])}</span></div>`;
 }
 
-// 대본 맨 아래: 다음에 메인 화면에서 누를 버튼 (같은 모양의 그림 · 누를 수 없음)
+// 「▶ 다음 화면」 상자 (웹앱 쪽 · 활동 1 · 2 · ④): 메인 화면에서 넘기는 법 + 넘김 표시 글
+// 요청사항36 36-3 · 36-4: 메인 화면 ◀ ▶ 버튼이 없어짐 → 화면을 누르거나 → 키로 넘김. 넘겨도 될 때 메인 화면 오른쪽 아래에 넘김 표시(글 + 화살표)
+// (예전 10-15 의 ▶ 모양 그림 · 빛남 / 흐림은 없앰. 슬라이드 쪽은 monNextHtml 이 넘김 표시 글만 보여 줌)
 function cueNextHtml(v, btn, next) {
   const d = monData;
-  // 요청사항10 10-15: 메인 화면은 오른쪽 바 버튼 대신 ▶ + 옆 설명 → 같은 모양 (green = 빛남, 그 밖 · off = 흐림)
-  const copy = (label, cls, off = false) => {
-    const st = cls === "green" && !off ? "go" : "dull";
-    return `<span class="deck-side-copy ${st}" aria-hidden="true">▶</span><span class="cue-tip${st === "dull" ? " dull" : ""}">${escapeHtml(label)}</span>`;
-  };
-  if (!APP_SLOTS[v.entry]) {
-    if (AUTO_ADVANCE[v.entry]) return `<span class="cue-next-lbl">자동으로 넘어갑니다</span>`;
-    if (next === null) return `<span class="cue-next-lbl">마지막 쪽입니다</span>`;
-    // 요청사항7 7-8 (메인2): 49 · 56쪽은 메인 화면 ▶ 자리가 노란 「영상으로 알아보기 ▶」 버튼 → 같은 모양
-    if (typeof slideNextTip !== "undefined" && slideNextTip(v.entry)) return `<span class="cue-next-lbl">다음 쪽</span><span class="deck-side-copy" aria-hidden="true">▶</span><span class="cue-tip">${escapeHtml(slideNextTip(v.entry))}</span><span class="cue-next-to">${escapeHtml(entryLabel(next))}</span>`;
-    return `<span class="cue-next-lbl">다음 쪽</span><span class="deck-side-copy" aria-hidden="true">▶</span><span class="cue-next-to">${escapeHtml(entryLabel(next))}</span>`;
-  }
+  const nav = (label, ready = true, wait = "모두 내면 메인 화면에 넘김 표시가 나타납니다. 그 전에 넘기면 확인 창이 뜹니다.") =>
+    `<span class="cue-next-lbl">화면을 누르거나 → 키로 넘깁니다</span><span class="mon36-nav${ready ? "" : " wait"}">${escapeHtml(label)} <i aria-hidden="true">→</i></span>${ready ? "" : `<span class="mv-note">${wait}</span>`}`;
   if (!btn) return "";
-  const lbl = `<span class="cue-next-lbl">메인 화면 오른쪽 ▶</span>`; // 웹앱 쪽 ◀ ▶ = 수업 흐름 (메인2 56번) · 9-5: 「▶ 누르면」 칸 안
   if (btn === "@gate") {
     if (next === null) return "";
-    const nextLabel = entryLabel(next);
     const { submitted, total } = cueGateCount(v);
-    const done = total > 0 && submitted >= total;
-    return lbl + copy(`다음 쪽 · ${nextLabel}`, done ? "green" : "alt");
+    return nav(`다음 쪽 · ${entryLabel(next)}`, total > 0 && submitted >= total);
   }
-  if (btn.gate === "pick") {
-    const off = !(d.N > 0 && d.nicks.every((n) => d.has("kongi_pick", n)));
-    return lbl + copy(btn.label, btn.cls, off);
-  }
-  if (btn.gate === "act2") return lbl + copy(btn.label, d.allDone2 ? "green" : "alt");
-  return lbl + copy(btn.label, btn.cls || "");
+  if (btn.gate === "pick") return nav(btn.label, d.N > 0 && d.nicks.every((n) => d.has("kongi_pick", n)), "모든 학생이 영상을 확정해야 넘어갑니다.");
+  if (btn.gate === "act2") return nav(btn.label, d.allDone2);
+  return nav(btn.label);
 }
 
 // 활동 끝 「다음 쪽 ▶」 버튼 색을 정하는 제출 수 (메인 화면 activityGate 와 같은 기준)

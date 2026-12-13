@@ -54,7 +54,6 @@ body {
   border-radius:22px;
   padding:24px;
   margin-top:24px;
-  box-shadow:0 0 35px rgba(0,174,255,.08);
 }
 
 .row {
@@ -64,8 +63,8 @@ body {
 }
 
 .btn {
-  border:1px solid #36c8ff;
-  background:#09283b;
+  border:1px solid #1f7fc8;
+  background:#1f7fc8;
   color:#fff;
   padding:14px 18px;
   border-radius:14px;
@@ -74,22 +73,24 @@ body {
 }
 
 .btn.alt {
-  border-color:#60748b;
-  background:#101a29;
+  border-color:#2a4766;
+  background:#2a4766;
+  color:#e3eef9;
 }
 
 .btn.pink {
-  border-color:#ff77b7;
-  background:#35152a;
+  border-color:#c23a8b;
+  background:#c23a8b;
 }
 
 .btn.green {
-  border-color:#66efbd;
-  background:#12372e;
+  border-color:#14915f;
+  background:#14915f;
 }
 
 .btn:disabled {
   opacity:.45;
+  filter:grayscale(1);
   cursor:not-allowed;
 }
 
@@ -100,15 +101,14 @@ body {
   margin:10px 0;
   padding:16px;
   border-radius:14px;
-  border:1px solid #29455d;
-  background:#0c1727;
+  border:1px solid #16304b;
+  background:#16304b;
   color:#fff;
   cursor:pointer;
 }
 
 .choice.selected {
   border-color:#5bd9ff;
-  box-shadow:0 0 0 2px rgba(91,217,255,.15);
 }
 
 input,textarea {
@@ -135,11 +135,11 @@ textarea {
 
 .tag {
   display:inline-block;
-  border:1px solid #2f7b9d;
-  border-radius:999px;
-  padding:6px 10px;
+  border:0;
+  padding:6px 0;
   color:#7ddfff;
   font-size:12px;
+  font-weight:800;
 }
 
 .caseTitle {
@@ -311,8 +311,8 @@ hr {
 .group-btn {
   padding:14px 8px;
   border-radius:13px;
-  border:1px solid #31546f;
-  background:#0c1727;
+  border:1px solid #1a3350;
+  background:#1a3350;
   color:#fff;
   font-weight:800;
   cursor:pointer;
@@ -352,9 +352,8 @@ hr {
 }
 
 .group-btn.selected {
-  border-color:#5bd9ff;
-  background:#0b2b40;
-  box-shadow:0 0 0 2px rgba(91,217,255,.18);
+  border-color:#1f7fc8;
+  background:#1f7fc8;
 }
 
 .teacher-prompt {
@@ -728,8 +727,7 @@ hr {
   margin-bottom:18px;
   border:1px solid #238fd1;
   border-radius:26px;
-  background:radial-gradient(circle at 70% 10%,#103e6d 0,#071a34 48%,#041225 100%);
-  box-shadow:0 0 40px #0099ff22;
+  background:#071a34;
 }
 
 .hero-v2 .eyebrow {
@@ -1474,8 +1472,8 @@ body.deck-slide .grid {
   font-weight:700;
 }
 .deck-btn {
-  border:1px solid #36c8ff;
-  background:#09283b;
+  border:1px solid #1f7fc8;
+  background:#1f7fc8;
   color:#fff;
   padding:7px 12px;
   border-radius:10px;
@@ -1483,8 +1481,9 @@ body.deck-slide .grid {
   cursor:pointer;
 }
 .deck-btn.alt {
-  border-color:#60748b;
-  background:#101a29;
+  border-color:#2a4766;
+  background:#2a4766;
+  color:#e3eef9;
 }
 .deck-stage {
   position:fixed;
@@ -2802,7 +2801,6 @@ body.deck-on:not(.monitor-on) .stat .sub {
 /* 입장 화면 · 이미 입장한 번호 표시, 계속하기 안내 */
 .group-btn.used {
   position:relative;
-  border-color:#3a6f8e;
   color:#bfe9ff;
 }
 .used-dot {
@@ -7227,3 +7225,259 @@ body.role-student .c3-real.side .c3-real-fix { left:0; }
 body.role-student .c3-real .c3-real-end { position:absolute; left:calc(var(--rw) + 32px); right:0; top:calc(1.6em + 10px); bottom:0; margin:auto 0; height:fit-content; opacity:0; transition:opacity .6s ease .5s; }
 body.role-student .c3-real.side .c3-real-end { opacity:1; }
 body.role-student .c3-real .c3-real-end[hidden] { display:none; }
+
+/* ===== 요청사항36 보조 화면 (작업 C · mon36-) ===== */
+/* 36-15 수업 흐름: 칸 위 한 줄 「계획보다 N분 늦음 / 빠름 · 계획대로」 + 노란 선 끝 「계획」 */
+.mon2 .mon36-pace { flex:none; margin:0; text-align:center; border:1px solid; border-radius:.5cqw; padding:.35cqw .6cqw; font-size:max(15px, 1.15cqw); font-weight:900; }
+.mon2 .mon36-pace[hidden] { display:none; }
+.mon2 .mon36-pace.late { background:#4a1420; color:#ff8a9c; border-color:#b23a4e; }
+.mon2 .mon36-pace.early { background:#0c2c4a; color:#7fd8ff; border-color:#2f6f95; }
+.mon2 .mon36-pace.ok { background:#0d2a22; color:#7ff0c4; border-color:#2d8a6a; }
+.mon2 .mon36-plan { position:absolute; top:100%; left:-.55cqw; margin-top:.55cqw; padding:0 2px; border-radius:3px; background:var(--y); color:#15161a; font-size:max(12px, .78cqw); font-weight:900; line-height:1.3; white-space:nowrap; }
+.mon2 .legend27 span { word-break:keep-all; }
+/* 36-18 딴짓 탭 오른쪽 위 빨간 동그라미 (새로 생기면 3초 깜빡임 = 0.5초 × 6) */
+.mon2 .mon-ltab[data-tab="away"] { position:relative; }
+.mon2 .mon36-badge { position:absolute; top:-.6cqw; right:-.6cqw; min-width:max(22px, 1.5cqw); height:max(22px, 1.5cqw); padding:0 .3cqw; box-sizing:border-box; border-radius:999px; background:#e5323e; color:#fff; font-size:max(13px, .95cqw); font-weight:900; line-height:max(22px, 1.5cqw); text-align:center; box-shadow:0 0 0 2px #050b18; }
+.mon2 .mon36-badge[hidden] { display:none; }
+.mon2 .mon36-badge.mon36-blink { animation:mon36-blink .5s ease-in-out 6; }
+@keyframes mon36-blink { 50% { opacity:.15; transform:scale(1.3); } }
+/* 36-17 제외를 쓰는 때 */
+.mon2 .mon36-dropwhy { margin:0 0 .6cqw; padding:.5cqw .8cqw; border:1px solid #2f4a66; border-radius:.5cqw; background:#0a1a33; color:#dce6f2; font-size:max(13px, 1cqw); line-height:1.5; word-break:keep-all; }
+.mon2 .mon36-dropwhy b { color:var(--y); }
+/* 36-19 학생 현황 ▸ 펼침 */
+.mon2 .mon36-exp { margin-right:.35cqw; padding:0 .3cqw; border:1px solid #2f5b80; border-radius:.3cqw; background:#0b1a30; color:#9fd8ff; font:inherit; font-size:max(13px, 1cqw); line-height:1.3; cursor:pointer; }
+.mon2 .mon36-exp.on { border-color:var(--c); color:var(--c); }
+.mon2 .mon36-hist { display:flex; flex-direction:column; gap:.15cqw; margin:0 .8cqw .3cqw 1.6cqw; padding:.35cqw .7cqw .45cqw; border-left:3px solid var(--c); background:#0a1f3d; color:#dce6f2; font-size:max(12px, .95cqw); line-height:1.45; word-break:keep-all; }
+.mon2 .mon36-hist .none { color:#8a9bb0; }
+/* 36-20 대본 칸 맨 위 「설명하는 쪽」 / 「지켜보는 쪽」 */
+.mon2 .mon36-mode { flex:none; display:flex; align-items:center; gap:.6cqw; margin:.7cqw .9cqw 0; padding:.4cqw .7cqw; border:1px solid; border-radius:.5cqw; color:#dce6f2; font-size:max(13px, 1cqw); }
+.mon2 .mon36-mode b { flex:none; padding:.1cqw .7cqw; border-radius:999px; color:#04121f; font-weight:900; }
+.mon2 .mon36-mode.t { border-color:#b58a1e; background:#2a2108; }
+.mon2 .mon36-mode.t b { background:#ffd84a; }
+.mon2 .mon36-mode.s { border-color:#2d8a6a; background:#0d2a22; }
+.mon2 .mon36-mode.s b { background:#7ff0c4; }
+/* 36-3 · 36-4 다음 화면 상자: 넘김 표시 글 (버튼 모양 아님) */
+.mon2 .mon36-nav { display:inline-flex; align-items:center; gap:.4cqw; color:#ffe14d; font-weight:900; font-size:max(14px, 1.05cqw); }
+.mon2 .mon36-nav i { font-style:normal; font-size:1.3em; line-height:1; }
+.mon2 .mon36-nav.wait { color:#7d8a95; }
+
+/* ===== 요청사항36 작업 A (2026-12-13): 넘기기 · 넘김 표시 · 자동 진행 · 새 쪽 (nav36-) ===== */
+/* 36-3: 양옆 ◀ ▶ 버튼은 그리지 않음 (deck.js). 36-4: 넘김 표시 = 글 + 화살표 (채운 바탕 없음 · 눌러도 됨). 슬라이드 쪽 = 그림 오른쪽 아래, 웹앱 쪽 = 제출 고리 왼쪽(.deck-tip.app 자리 그대로) */
+.deck-tip.nav36-go { display:flex; align-items:center; gap:.45em; max-width:none; padding:.2em .1em; border:0; border-radius:0; background:none; color:#fff; font:inherit; font-size:calc(var(--tvsw) * .017); font-weight:800; line-height:1.2; white-space:nowrap; text-shadow:0 1px 2px #000, 0 0 10px rgba(0,0,0,.85); pointer-events:auto; cursor:pointer; animation:nav36In .4s ease-out both; }
+.deck-tip.nav36-go:not(.app) { top:auto; right:calc((100cqw - var(--tvsw)) / 2 + var(--tvsw) * .022); bottom:calc((var(--tvsh) - var(--tvsw) * 9 / 16) / 2 + var(--tvsw) * .018); transform:none; }
+.deck-tip.nav36-go::after { display:none; }
+.deck-tip.nav36-go[hidden] { display:none; }
+.deck-tip.nav36-go.nav36-blink { color:#7fe3ff; animation:nav36Blink 1s steps(1,end) infinite; }
+.nav36-arrow { position:relative; display:inline-block; flex:none; width:1.5em; height:1em; filter:drop-shadow(0 1px 2px #000); animation:nav36Nudge 1.2s ease-in-out infinite; }
+.nav36-arrow::before { content:""; position:absolute; left:0; right:.12em; top:50%; height:.16em; margin-top:-.08em; border-radius:.1em; background:currentColor; }
+.nav36-arrow::after { content:""; position:absolute; right:.04em; top:50%; width:.55em; height:.55em; box-sizing:border-box; border-top:.16em solid currentColor; border-right:.16em solid currentColor; transform:translateY(-50%) rotate(45deg); }
+@keyframes nav36In { from { opacity:0; } to { opacity:1; } }
+@keyframes nav36Nudge { 50% { transform:translateX(.25em); } }
+@keyframes nav36Blink { 50% { color:#fff; } }
+@media (prefers-reduced-motion: reduce) { .nav36-arrow, .deck-tip.nav36-go { animation:none; } }
+/* 36-4: 학생이 패드를 쓰는 쪽 = 수첩 아래 넘김 표시 (모두 내면 「모두 제출하였습니다!」와 함께) */
+.nb27 .nav36-nb { display:flex; align-items:center; justify-content:flex-end; gap:.4em; width:100%; margin-top:calc(var(--tvsw) * .012); padding:.2em 0; border:0; background:none; color:#0b3a66; font:inherit; font-size:calc(var(--tvsw) * .015); font-weight:800; cursor:pointer; }
+.nb27 .nav36-nb .nav36-arrow { filter:none; }
+/* 36-5: 자동 진행 중 = 그림 왼쪽 위 작은 글 */
+.nav36-auto { position:fixed; z-index:66; left:calc((100cqw - var(--tvsw)) / 2 + var(--tvsw) * .015); top:calc(56px + (var(--tvsh) - var(--tvsw) * 9 / 16) / 2 + var(--tvsw) * .012); padding:.2em .7em; border-radius:999px; background:rgba(2,8,24,.6); color:#cfe6ff; font-size:calc(var(--tvsw) * .011); font-weight:700; pointer-events:none; }
+/* 36-6: 16쪽 뉴스 기사 아래 가운데 「콩이 찾으러 가기」 */
+.deck-stage .nav36-btn { position:absolute; left:50%; bottom:1.2%; z-index:3; transform:translateX(-50%); padding:.35em 1.2em; font-size:calc(var(--tvsw) * .0145); white-space:nowrap; box-shadow:0 4px 14px rgba(0,0,0,.45); }
+/* 36-28: 「우리 반은 이렇게 달라졌습니다」 (칸 넷 · 처음 = 회색, 나중 = 노랑) */
+.deck-stage .nav36-cd-page { background:#071426; color:#e8f2ff; }
+.nav36-cd { position:absolute; inset:0; display:flex; flex-direction:column; padding:3.5% 5% 3%; box-sizing:border-box; }
+.nav36-cd h2 { margin:0 0 2.2%; font-size:calc(var(--tvsw) * .028); text-align:center; color:#fff; word-break:keep-all; }
+.nav36-cd-grid { flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:1fr; gap:3%; }
+.nav36-cd-box { display:flex; flex-direction:column; justify-content:flex-start; gap:.55em; padding:1.1em 1.5em; border:2px solid #1e4a6e; border-radius:16px; background:#0b2038; font-size:calc(var(--tvsw) * .0135); word-break:keep-all; }
+.nav36-cd-box h3 { margin:0; font-size:1.35em; color:#52d9ff; }
+.nav36-cd-what { margin:0 0 .2em; color:#c9d6e2; font-weight:700; }
+.nav36-cd-bar { display:grid; grid-template-columns:var(--cdl, 11em) 1fr 3.6em; align-items:center; gap:.7em; }
+.nav36-cd-box:last-child { --cdl:14em; }
+.nav36-cd-bar span { color:#c9d6e2; }
+.nav36-cd-bar i { display:block; height:1.1em; border-radius:999px; background:#1b3c5e; box-shadow:inset 0 0 0 1px #2f5d86; overflow:hidden; }
+.nav36-cd-bar s { display:block; height:100%; border-radius:999px; background:#7d8fa3; }
+.nav36-cd-bar.b s { background:#ffd84a; }
+.nav36-cd-bar b { font-size:1.15em; text-align:right; }
+.nav36-cd-note { margin:.2em 0 0; }
+.nav36-cd-note b { color:#ffd84a; }
+.nav36-cd-foot { margin:2% 0 0; text-align:center; color:#b8c8d8; font-size:calc(var(--tvsw) * .013); }
+.nav36-cd-none { grid-column:1 / -1; align-self:center; text-align:center; }
+
+/* ===== 요청사항36 작업 B (2026-12-13) · 학생 패드 ===== */
+/* 36-8 눌러야 할 버튼 화살표 (feed.js 끝, 한 화면에 하나). 글자 대신 도형(막대 + 세모), 가리키는 쪽으로 통통 */
+.pad36-arrow { position:fixed; z-index:400; width:48px; height:48px; margin:-24px 0 0 -24px; pointer-events:none; filter:drop-shadow(0 0 2px #fff) drop-shadow(0 2px 4px rgba(0,0,0,.45)); }
+.pad36-arrow[data-dir="u"] { transform:rotate(90deg); }
+.pad36-arrow[data-dir="d"] { transform:rotate(-90deg); }
+.pad36-arrow[data-dir="r"] { transform:rotate(180deg); }
+.pad36-arrow i { position:absolute; inset:0; animation:pad36-bob .7s ease-in-out infinite alternate; }
+.pad36-arrow i::before { content:""; position:absolute; left:2px; top:17px; width:24px; height:14px; border-radius:3px; background:#ff4d1f; }
+.pad36-arrow i::after { content:""; position:absolute; left:22px; top:6px; border-left:24px solid #ff4d1f; border-top:18px solid transparent; border-bottom:18px solid transparent; }
+@keyframes pad36-bob { from { transform:translateX(-9px); } to { transform:translateX(2px); } }
+@media (prefers-reduced-motion: reduce) { .pad36-arrow i { animation:none; } }
+
+/* 36-9 첫 영상 시범: 터치 막음 · 짚는 곳 테두리 · 아래 설명 한 줄 */
+.pad36-block { position:fixed; inset:0; z-index:390; background:transparent; }
+.pad36-cap { position:fixed; left:50%; z-index:395; transform:translateX(-50%); margin:0; padding:14px 26px; border-radius:16px; background:rgba(10,18,32,.92); color:#fff; font-size:24px; font-weight:800; white-space:nowrap; box-shadow:0 6px 24px rgba(0,0,0,.35); pointer-events:none; }
+.pad36-cap:empty { display:none; }
+.kongi-app .pad36-spot { outline:5px solid #ff4d1f; outline-offset:4px; border-radius:10px; }
+.kv-head .pad36-ghost[hidden] { display:none; }
+.kv-head .pad36-ghost .btn:disabled { opacity:1; cursor:default; } /* 시범 = 4번째 영상 뒤 진짜 버튼과 같은 모습 · 같은 자리 */
+
+/* 36-26 첫 영상 고르기 맨 위 한 줄 */
+.kongi-app .pad36-sync { margin:0 0 12px; padding:10px 16px; border:2px solid #f2c200; border-radius:12px; background:#fff4c2; color:#111; font-size:17px; font-weight:800; word-break:keep-all; }
+
+/* 36-10 선택지: 왼쪽 빈 동그라미 → 고르면 채워지고 상자 색이 바뀜. 위에 「하나를 골라 누르세요」 */
+.pad36-pick, .pad36-slide { display:inline-block; margin:4px 0 2px; padding:3px 12px; border-radius:999px; background:#ffd84a; color:#111; font-size:15px; font-weight:800; line-height:1.4; }
+body.role-student .choice:not(.c3-who-btn) { position:relative; padding-left:54px; }
+body.role-student .choice:not(.c3-who-btn)::before { content:""; position:absolute; left:18px; top:50%; width:22px; height:22px; margin-top:-11px; box-sizing:border-box; border:3px solid currentColor; border-radius:50%; opacity:.7; }
+body.role-student .choice.selected:not(.c3-who-btn) { border-color:#49d1aa; background:#0f4a3e; color:#fff; box-shadow:0 0 0 2px rgba(73,209,170,.45); }
+body.role-student .choice.selected:not(.c3-who-btn) span, body.role-student .choice.selected:not(.c3-who-btn) b { color:#fff; }
+body.role-student .choice.selected:not(.c3-who-btn)::before { opacity:1; border-color:#49d1aa; background:#49d1aa; box-shadow:inset 0 0 0 4px #0f4a3e; }
+
+/* 36-10 퍼센트 막대: 큰 손잡이 · 손잡이 위에 지금 값(feed.js 가 자리를 맞춤) · 막대 위 안내 */
+body.role-student .verdict-slider { position:relative; padding:4px 4px 0; }
+body.role-student .verdict-slider .pad36-slide { margin:0 0 36px; }
+.pad36-val { position:absolute; z-index:1; transform:translateX(-50%); padding:1px 10px; border-radius:10px; background:#49d1aa; color:#06281f; font-size:18px; font-weight:900; line-height:1.4; white-space:nowrap; pointer-events:none; }
+.verdict-slider.held .pad36-val { background:#8a9aa8; }
+.pad36-val ~ .pct-row .pct-big { display:none; }
+body.role-student .verdict-slider input[type=range] { -webkit-appearance:none; appearance:none; height:44px; margin:0; background:transparent; touch-action:none; }
+body.role-student .verdict-slider input[type=range]::-webkit-slider-runnable-track { height:12px; border-radius:6px; background:#4a6a86; }
+body.role-student .verdict-slider input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:40px; height:40px; margin-top:-14px; border:4px solid #fff; border-radius:50%; background:#49d1aa; box-shadow:0 2px 6px rgba(0,0,0,.45); }
+body.role-student .verdict-slider input[type=range]::-moz-range-track { height:12px; border-radius:6px; background:#4a6a86; }
+body.role-student .verdict-slider input[type=range]::-moz-range-thumb { width:32px; height:32px; border:4px solid #fff; border-radius:50%; background:#49d1aa; }
+
+/* 36-11 제출 뒤: 맨 위 크게 「단서카드 3쪽을 작성하세요」, 그 아래 누르고 싶은 초록 버튼 */
+.activity-shell .pad36-card { margin:0 0 14px; padding:8px 0 4px; border:0; background:none; color:#ffd84a; font-size:42px; font-weight:900; line-height:1.3; text-align:center; word-break:keep-all; }
+.activity-shell .pad36-ref { display:block; width:100%; margin:0 0 24px; padding:18px; border-color:#7ff0c8; border-radius:16px; background:#1fae7c; color:#fff; font-size:22px; font-weight:900; box-shadow:0 6px 0 #0f6b4b; } /* 글만 있는 안내(위)와 달리 눌러지는 버튼 모양 (36-7) */
+
+/* 36-12 웹툰: 화면 폭 가득, 위 한 줄(누가 나인지), 그림 속 인물 위 이름표 */
+body.role-student #c3Modal .sns-modal.pad36-full { max-width:none; width:calc(100cqw - 24px); }
+.c3-modal p.pad36-who { margin:10px 0 0; padding:8px 14px; border-radius:12px; background:#ffd84a; color:#111; font-size:20px; font-weight:900; text-align:center; }
+.pad36-cut { position:relative; container-type:inline-size; }
+.pad36-tag { position:absolute; transform:translate(-50%, -50%); padding:.12em .6em; border:2px solid #111; border-radius:999px; background:#fff; color:#111; font-size:max(14px, 3.4cqw); font-weight:900; line-height:1.25; white-space:nowrap; pointer-events:none; box-shadow:0 2px 6px rgba(0,0,0,.35); }
+.pad36-tag.me { background:#ffd84a; }
+/* 94쪽 두 웹툰 위아래 → 합치면 아래 웹툰이 위 칸으로 올라와 겹침 → 수정본 → 안내 글이 웹툰 위에 */
+body.role-student .c3-real.pad36-stack { display:block; width:100%; margin:0; }
+body.role-student .c3-real.pad36-stack .c3-toon img { width:100%; height:auto; }
+body.role-student .c3-real.pad36-stack .p1 { margin-top:16px; }
+body.role-student .c3-real.pad36-stack.merged .p0 { transform:none; }
+body.role-student .c3-real.pad36-stack.merged .p1 { transform:translateY(calc(-100% - 16px)); }
+body.role-student .c3-real.pad36-stack .c3-real-fix { top:0; left:0; width:100%; }
+body.role-student .c3-real.pad36-stack.side { display:flex; flex-direction:column; }
+body.role-student .c3-real.pad36-stack.side .c3-real-p { display:none; }
+body.role-student .c3-real.pad36-stack.side .c3-real-fix { position:relative; }
+body.role-student .c3-real.pad36-stack .c3-real-end { position:static; order:-1; height:auto; margin:6px 0 12px; opacity:1; }
+/* 36-3: 메인 화면 스와이프가 브라우저 「뒤로 가기」(가로 밀기)로 새지 않게 = 가로 밀기는 앱이 받음 (세로 스크롤 · 확대는 그대로) */
+html:has(> body.deck-on:not(.monitor-on)) { overscroll-behavior-x:none; }
+body.deck-on:not(.monitor-on) { overscroll-behavior-x:none; touch-action:pan-y pinch-zoom; }
+/* 36-11 수사 결과 입력(활동 1 · 재수사): 선택지 · 막대 · 「제출」이 아이패드 가로(1180×820, 1024×768) 한 화면에. 선택지 두 줄 두 칸, 앞 답 두 칸 나란히 */
+body.role-student .activity-shell.pad36-judge { padding-top:12px; padding-bottom:8px; }
+body.role-student .activity-shell.pad36-judge .tag { margin:0 0 2px; }
+body.role-student .activity-shell.pad36-judge h1 { margin:2px 0 4px; font-size:24px; }
+body.role-student .activity-shell.pad36-judge .sub { margin:2px 0 4px; font-size:15px; word-break:keep-all; }
+body.role-student .activity-shell.pad36-judge .review-row { margin:4px 0; }
+body.role-student .activity-shell.pad36-judge .field-label { display:inline-block; margin:8px 10px 4px 0; }
+body.role-student .activity-shell.pad36-judge .pad36-pick { margin:0; }
+body.role-student .activity-shell.pad36-judge .pad36-choices { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; }
+body.role-student .activity-shell.pad36-judge .pad36-choices .choice { margin:0; padding-top:10px; padding-bottom:10px; }
+body.role-student .activity-shell.pad36-judge .pad36-choices .choice.hold { grid-column:1 / -1; }
+body.role-student .activity-shell.pad36-judge > .answer { display:inline-block; width:calc(50% - 5px); margin:2px 0; padding:8px 12px; vertical-align:top; font-size:15px; }
+body.role-student .activity-shell.pad36-judge > .answer + .answer { margin-left:6px; }
+body.role-student .activity-shell.pad36-judge .verdict-slider .pad36-slide { margin-bottom:30px; }
+body.role-student .activity-shell.pad36-judge #vSubmit { margin-top:8px; }
+
+/* ===== 요청사항36 36-7 (작업 F, 2026-12-13): 누르는 것만 버튼처럼 · 덜 화려하게 =====
+   누르는 것 = 채운 바탕 + 둥근 모서리 (주 버튼 #1f7fc8 · 보조 버튼 #2a4766, 초록 = 진행 · 노랑 = 지금 고른 것은 그대로).
+   누르지 않는 것(상태 · 단계 · 숫자 · 안내 딱지) = 테두리와 바탕 없이 글만. 빛 번짐 · 그라데이션 장식 · 반짝이는 장식은 뺌 */
+/* 메인 화면 맨 위 바 */
+.deck-newroom { border-color:#2a4766; background:#2a4766; color:#9fe6ff; }
+.deck-newroom:hover:not(:disabled) { background:#34567a; }
+.deck-bar .deck-head .case-tabs button.case-tab { padding:4px 12px; border:0; border-radius:6px; clip-path:none; background:#2a4766; color:#cfe6ff; }
+.deck-bar .deck-head .case-tabs button.case-tab:hover { color:#fff; background:#34567a; }
+.deck-bar .deck-head .case-tabs button.case-tab.on { color:#0b1630; background:#ffd400; }
+.pad-chip { padding:4px 0; border:0; border-radius:0; background:none; }
+.deck-btn.sfx-btn.off { border-style:solid; }
+/* 수첩 「아직 N명」 = 빨간 글 */
+.tv5 .nb27 .tv5-n li.left b { padding:0; border:0; }
+/* 쪽 위 HTML (결과 돌아보기 · 추리 결과 · 우리 반 변화) */
+.tv4 .tv-sub { border:0; }
+.tv-line-tag { padding:0; border-radius:0; background:none; color:#ffd84a; }
+.r39-pie { box-shadow:0 0 0 4px #0b2238; }
+.tv-think { background:#0b1d38; box-shadow:none; }
+.tv-think .tt-dv::before, .tv-think .tt-dv::after { background:#36c8ff; opacity:.6; }
+.tv-think .tt-tag { padding:0; border-radius:0; background:none; color:#ffd84a; }
+.nav36-cd-bar i { box-shadow:none; }
+.toc-box.app { background:#0d3a5a; }
+/* 창 */
+.ui-modal.news .ui-dialog { background:#0d2140; box-shadow:0 18px 60px rgba(0,0,0,.6); }
+.gd-tab { border-color:#2a4766; background:#2a4766; }
+.gd-tab.on { border-color:#ffd400; background:#ffd400; }
+.gd-close { border-color:#2a4766; background:#2a4766; }
+.gd-box mark { padding:0; border-radius:0; background:none; color:#ffd84a; }
+.gd-box .gd-no { width:auto; height:auto; border-radius:0; background:none; color:#ffd400; }
+.gd-q { border-color:#4a3f0c; background:#4a3f0c; color:#ffe58a; box-shadow:none; }
+.gd-q:hover { background:#5d4f10; color:#fff; }
+.guide2 .g2-badge { padding-left:0; padding-right:0; background:none; color:#9fb6cc; }
+.fs-btn, .fs-btn.fs-student { border-color:#2a4766; background:#2a4766; color:#e3eef9; }
+.fs-btn.on { border-color:#4a3f0c; background:#4a3f0c; color:#ffd400; }
+/* 학생 패드: 안내 딱지 · 지금 값 = 글 */
+.pad36-pick, .pad36-slide { padding:0; border-radius:0; background:none; color:#ffd84a; }
+.pad36-val { padding:0; border-radius:0; background:none; color:#49d1aa; }
+.verdict-slider.held .pad36-val { background:none; color:#8a9aa8; }
+body.role-student .choice.selected:not(.c3-who-btn) { box-shadow:none; }
+.activity-shell .pad36-ref { border-color:#1fae7c; box-shadow:none; }
+/* 보조 화면 */
+.mon2 .mon-badge { padding-left:0; padding-right:0; border:0; color:#9fb3c8; }
+.mon2 .mini { padding-left:0; padding-right:0; border:0; }
+.mon2 button.mini { padding:.1cqw .7cqw; background:#2a4766; }
+.mon2 .tbtn { border-color:#2a4766; background:#2a4766; }
+.mon2 .mon-ltab { border-color:#213a57; background:#213a57; }
+.mon2 .mon-ltab.on { border-color:#1f7fc8; background:#1f7fc8; color:#fff; }
+.mon2 .mon-ltab.hot { border-color:#5a1f2c; background:#5a1f2c; color:#ffb3bf; }
+.mon2 .mon-ltab.hot.on { border-color:#a8323f; background:#a8323f; color:#fff; }
+.mon-pmode button { border-color:#2a4766; background:#2a4766; color:#cfe6ff; }
+.mon-pmode button.on { border-color:#1f7fc8; background:#1f7fc8; color:#fff; }
+.mon2 .mon36-exp { border-color:#2a4766; background:#2a4766; }
+.mon2 .mon36-exp.on { border-color:#1f7fc8; background:#1f7fc8; color:#fff; }
+.mon2 .mon36-pace { border:0; }
+.mon2 .mon36-pace.late, .mon2 .mon36-pace.early, .mon2 .mon36-pace.ok { background:none; }
+.mon2 .mon36-mode { padding-left:0; padding-right:0; border:0; }
+.mon2 .mon36-mode.t, .mon2 .mon36-mode.s { background:none; }
+.mon2 .mon36-mode.t b, .mon2 .mon36-mode.s b { padding:0; border-radius:0; background:none; }
+.mon2 .mon36-mode.t b { color:#ffd84a; }
+.mon2 .mon36-mode.s b { color:#7ff0c4; }
+.mon2 .mon36-dropwhy { padding-left:0; padding-right:0; border:0; background:none; }
+.mon2 .seg .tag.n { padding:0; background:none; color:var(--c); }
+.mon2 .seg.now, .mon2 .elapsed, .mon2 .legend27 .lg-n, .mon2 .legend27 .lg-p::before { box-shadow:none; }
+.mon2 .seg:not(.now) { border-color:transparent; }
+.mon2 .seg.now, .mon2 .legend27 .lg-n { background:#154a72; }
+.mon2 .mon36-plan { padding:0; background:none; color:var(--y); }
+.mon2 .legend.legend27 { border:0; background:none; padding-left:0; padding-right:0; }
+.mon2 .left2 > div { border:0; background:none; padding-left:0; }
+.mon2 .sum span, .mon2 .bd { padding:0; border:0; border-radius:0; }
+.mon2 .sum span.ing, .mon2 .bd.ing { background:none; }
+.todo-row.t .todo-tag, .todo-row.s .todo-tag { padding:1px 0; background:none; }
+.todo-row.t .todo-tag { color:#7fb8ff; }
+.todo-row.s .todo-tag { color:#ffd84a; }
+.mv-ex { border-radius:4px; background:rgba(5,11,24,.85); color:#ffd84a; box-shadow:none; }
+/* 튜토리얼 창 */
+.tut { background:#060d1c; }
+.tut-head { border-bottom:2px solid #1d547e; border-image:none; }
+.tut-card { background:#0b1a30; }
+.tut-card .ts-h { text-shadow:none; animation:tsIn .5s .7s both; }
+.tut-stage.gl { animation:none; }
+.tut-box .tut-stage { box-shadow:none; }
+.tut-dlg { box-shadow:0 0 0 .35cqw rgba(5,13,28,.9); }
+.ts-bar i, .tut-sq.c, .tut-pg s.c, .tut-point.long u { box-shadow:none; }
+.tut-hot.tx span { text-shadow:none; }
+.tut-ms { padding-left:0; padding-right:.6cqw; background:none; color:#ffd84a; clip-path:none; }
+.tut-who { padding-left:.6cqw; padding-right:.6cqw; background:#050d1c; color:#7fe3ff; } /* 대화 틀 선 위 이름 = 글만 (선을 끊는 바탕만) */
+.tut-parts li { border:0; }
+.tut-no li { border:0; background:none; }
+.ts-tag { border:0; }
+.tut-go { border-color:#ffd84a; background:#ffd84a; color:#15161a; }
+.tut-dlg .tut-btns .deck-btn { border-color:#2a4766; background:#2a4766; }
+.tut-pv, .tut-nx, .tut-nav .tut-nx, .tut-nav .tut-pv { border-color:#2a4766; background:#2a4766; }
+.tut-nx.tut-on, .tut-nav .tut-nx.tut-on { border-color:#ffd84a; background:#ffd84a; color:#15161a; }
+.btn.review-btn { border-color:#1d5a46; background:#1d5a46; color:#d6fbe9; } /* 「다시 보기」 = 보조 버튼 (초록 계열, 연하게) */
+.r39-pk:not(.got):not(.none) { border-color:#5a3fc0; background:#5a3fc0; }
+.mon2 .mon-awaybox { padding-left:0; padding-right:0; border:0; background:none; } /* 딴짓 · 제외 안내 = 글 */

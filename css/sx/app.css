@@ -1,0 +1,314 @@
+/* app.css · Rev.23 SciFi: 웹앱 화면(메인 화면 윗쪽 바, 교사 화면, 학생 패드, 보조 화면) 모양. 배치는 style.css 그대로, 모양만 디자인 시스템 값으로 덮어씀
+   규칙: 크기 · 자리 · 여백 · 글자 크기는 건드리지 않음 (테두리 굵기도 그대로 → 색만 바꿈). 바꾸는 것 = 색, 바탕, 깎은 모서리, 글꼴 종류, 굵기(700 이하), 테두리 빛
+   슬라이드(.deck-stage 안 .fx-page · .sx-page)는 건드리지 않음. 단 1쪽 홈(.guide-page)은 웹앱 화면이라 바꿈
+   이야기 속 화면이라 예외(규칙서): .avatar, .s1-toast, .algo-tabs, .algo-switch */
+
+/* ===== 0. 글꼴: Pretendard 를 굵기 45~700 범위로 다시 선언 → 800 · 900 을 쓴 곳도 700 으로 그려짐 (style.css 의 굵기 수백 곳을 하나씩 고치지 않음) ===== */
+/* 줄 높이를 예전 글꼴과 같게: 한글 칸 = Noto Sans KR 의 위 · 아래 높이(116% · 28.8%), 그 밖 = Arial 의 높이(90.5% · 21.2% · 줄 사이 3.3%) → line-height:normal 인 칸의 높이와 글줄 위치가 그대로 */
+@font-face { font-family:"SX App"; src:url("fonts/PretendardVariable.woff2") format("woff2-variations"), url("fonts/PretendardVariable.woff2") format("woff2"); font-weight:45 700; font-display:swap;
+  ascent-override:90.5%; descent-override:21.2%; line-gap-override:3.3%; }
+@font-face { font-family:"SX App"; src:url("fonts/PretendardVariable.woff2") format("woff2-variations"), url("fonts/PretendardVariable.woff2") format("woff2"); font-weight:45 700; font-display:swap;
+  ascent-override:116%; descent-override:28.8%; line-gap-override:0%; unicode-range:U+1100-11FF, U+3000-303F, U+3130-318F, U+A960-A97F, U+AC00-D7AF, U+D7B0-D7FF, U+FF00-FFEF; }
+@font-face { font-family:"SX Label"; src:url("fonts/Orbitron.woff2") format("woff2"); font-weight:400 700; font-display:swap; ascent-override:90.5%; descent-override:21.2%; line-gap-override:3.3%; }
+@font-face { font-family:"SX Display"; src:url("fonts/BlackHanSans.woff2") format("woff2"); font-display:swap; ascent-override:116%; descent-override:28.8%; line-gap-override:0%; }
+:root { --sx-font:"SX App", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; --sx-label:"SX Label", "SX App", sans-serif; --sx-display:"SX Display", "SX App", sans-serif; }
+body { font-family:var(--sx-font); }
+:where(button, input, textarea, select):not(.deck-stage *) { font-family:inherit; }
+.deck-stage { font-family:Arial, "Noto Sans KR", sans-serif; }   /* 슬라이드는 예전 글꼴 그대로 */
+.deck-stage .guide-page { font-family:var(--sx-font); }
+.deck-stage .guide-page :where(button) { font-family:inherit; }
+/* 글자에 빛 금지 (빛은 테두리에만) */
+body *:not(.deck-stage, .deck-stage *) { text-shadow:none !important; }
+body { background:var(--c-bg); color:var(--c-text); }
+.grid { background-image:linear-gradient(var(--c-grid) 1px, transparent 1px), linear-gradient(90deg, var(--c-grid) 1px, transparent 1px); }
+
+/* ===== 1. 깎은 틀 (components.css 의 깎은 모서리를 크기를 바꾸지 않고 입힘)
+   선 = 원래 테두리(굵기 그대로, 색만 --sx-l) 또는 테두리 없는 것은 안쪽 그림자 고리(--sx-r). 깎인 빗변의 선은 바탕 그라데이션 두 장으로 그림
+   --sx-c 깎는 크기 · --sx-w 빗변 선 굵기(원래 테두리 굵기와 맞춤) · --sx-l 선 색 · --sx-f 안쪽 · --sx-g 안쪽 빛 ===== */
+.sxc, .btn, .deck-btn, .deck-newroom, .choice, .panel, .stat, .toc-item, .gd-q, .guide2 .g3-big, .deck-bar .deck-head .case-tabs button.case-tab,
+.pad-chip, .pad-alert, .deck-todo, .nav36-auto, .chip,
+.fs-btn, .group-btn, .activity-shell, .mtd-grid section, .resource-card, .sns-modal.c3-modal, .kv-dialog, .kv-mine, .kv-all, .kv-search,
+.tv-think, .tv-slide.html:not(.think), .core-box, .final-clear, .c3-res-box, .c3-res-avg, .c3-lesson-box, .yt-fail,
+.mon2 .mbox, .mon2 .mon-ltab, .mon2 .tbtn, .mon2 button.mini, .mon-dropnum, .tut-nx, .tut-pv, .tut-go,
+:is(input:not([type=checkbox], [type=radio], [type=range], [type=color]), textarea, select):not(.deck-stage *) {
+  --sx-c:var(--cut-s); --sx-w:1.5px; --sx-r:0px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); --sx-g:transparent;
+  border-radius:0 !important;
+  border-color:var(--sx-l) !important;
+  clip-path:polygon(var(--sx-c) 0, 100% 0, 100% calc(100% - var(--sx-c)), calc(100% - var(--sx-c)) 100%, 0 100%, 0 var(--sx-c));
+  background:linear-gradient(135deg, transparent calc(var(--sx-c) * .7071 - var(--sx-w)), var(--sx-l) 0 calc(var(--sx-c) * .7071), transparent 0) border-box,
+    linear-gradient(315deg, transparent calc(var(--sx-c) * .7071 - var(--sx-w)), var(--sx-l) 0 calc(var(--sx-c) * .7071), transparent 0) border-box,
+    var(--sx-f) !important;
+  box-shadow:inset 0 0 0 var(--sx-r) var(--sx-l), inset 0 0 var(--glow-far) var(--sx-g) !important;
+}
+/* 깎은 틀은 바깥 테두리선(outline)이 잘리므로 키보드 초점은 안쪽에 */
+:is(.btn, .deck-btn, .deck-newroom, .choice, .toc-item, .gd-q, .guide2 .g3-big, .case-tab):focus-visible { outline:2px solid var(--c-accent); outline-offset:-4px; }
+/* 깎은 틀(clip-path)은 안에 든 겹 창 · 화살표까지 자르므로, 그런 것이 들어 있는 동안은 깎지 않음 (모서리만 네모로) */
+:not(.deck-stage, .deck-stage *):has(.kv-modal, .sns-modal-bg, .ui-modal, .gd-modal, .pad36-arrow, .pad36-block, .pad36-cap, .flash, .s1-dim, .s1-toast, .msgr-noti, .yt-pre, .mon-plan-pop, #tvLive, .fs-cover, .pre-fly) { clip-path:none !important; }
+
+/* ===== 2. 버튼 (Atoms · Buttons) ===== */
+/* 기본 .btn = 채움(주 동작) · .alt = 선 · .green / .pink = 뜻 색 채움 */
+.btn { --sx-l:var(--c-line); --sx-f:var(--c-line); color:var(--c-ink) !important; letter-spacing:var(--ls-btn); transition:filter var(--t-fast); }
+.btn.alt { --sx-l:var(--c-line); --sx-f:var(--c-panel-2); --sx-g:color-mix(in srgb, var(--c-line) 35%, transparent); color:var(--c-text) !important; }
+.btn.green { --sx-l:var(--c-green); --sx-f:var(--c-green); color:var(--c-ink) !important; }
+.btn.pink { --sx-l:var(--c-magenta); --sx-f:var(--c-magenta); color:var(--c-ink) !important; }
+.btn:hover:not(:disabled), .deck-btn:hover:not(:disabled), .gd-q:hover, .guide2 .g3-big:hover, .toc-item:hover, .deck-newroom:hover:not(:disabled) { filter:brightness(1.2); }
+.btn:active:not(:disabled), .deck-btn:active:not(:disabled) { filter:brightness(.85); }
+.btn:disabled, .deck-btn:disabled { --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); --sx-g:transparent; color:var(--c-text-off) !important; opacity:1; filter:none; }
+
+/* ===== 3. 메인 화면 윗쪽 바 (Organisms · Navigation bar = .ds-bar) ===== */
+.deck-bar { background:var(--c-panel); border-bottom-color:var(--c-line-dim); color:var(--c-text); }
+.deck-bar::after { content:""; position:absolute; left:50%; bottom:-1px; width:30%; height:var(--bw-2); transform:translateX(-50%); background:var(--c-line); pointer-events:none;   /* kit 의 아래 가운데 띠 */
+  clip-path:polygon(0 0, 100% 0, calc(100% - var(--bw-2)) 100%, var(--bw-2) 100%); }
+.deck-code { color:var(--c-text); }
+.deck-code b { font-family:var(--sx-label); color:var(--c-line-soft); }
+.deck-pos { color:var(--c-text-sub); }
+.deck-bar .deck-head-t, .deck-head { color:var(--c-line-soft); }
+/* 바 버튼 = ds-btn is-sm (선) · 작은 깎음 */
+.deck-btn { --sx-c:var(--cut-xs); --sx-l:var(--c-line); --sx-f:var(--c-line); color:var(--c-ink) !important; transition:filter var(--t-fast); }
+.deck-btn.alt { --sx-l:var(--c-line); --sx-f:var(--c-panel-2); --sx-g:color-mix(in srgb, var(--c-line) 40%, transparent); color:var(--c-text) !important; }
+.tut-dlg .tut-btns .deck-btn.tut-fast.on { --sx-l:var(--c-accent); --sx-f:var(--c-accent); --sx-g:transparent; color:var(--c-ink) !important; }
+/* 새 방 단추 (둥근 단추 → 깎은 네모, 크기 그대로) */
+.deck-newroom { --sx-c:var(--cut-xs); --sx-l:var(--c-line); --sx-f:var(--c-panel-2); color:var(--c-line-soft); }
+/* 효과음 스위치 = Toggles (깎은 막대 + 육각 손잡이) */
+.sfx-sw { border-radius:0; background:color-mix(in srgb, var(--c-line) 70%, var(--c-bg)); box-shadow:inset 0 0 0 1px var(--c-line);
+  clip-path:polygon(var(--cut-xs) 0, 100% 0, 100% calc(100% - var(--cut-xs)), calc(100% - var(--cut-xs)) 100%, 0 100%, 0 var(--cut-xs)); }
+.sfx-sw::after { border-radius:0; background:var(--c-core); box-shadow:none; clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.off > .sfx-sw, .sfx-sw.tut-sw.off { background:var(--c-bg); box-shadow:inset 0 0 0 1px var(--c-line-dim); }
+.off > .sfx-sw::after, .sfx-sw.tut-sw.off::after { background:var(--c-line-dim); }
+.deck-btn.sfx-btn.off { color:var(--c-text-sub) !important; }
+/* 도전 탭 = Content switcher 칸 (고른 칸 = 채움) */
+.deck-bar .deck-head .case-tabs button.case-tab { --sx-c:var(--cut-xs); --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); --sx-r:1px; color:var(--c-text-sub); }
+.deck-bar .deck-head .case-tabs button.case-tab:hover { --sx-f:var(--c-panel-2); color:var(--c-text); }
+.deck-bar .deck-head .case-tabs button.case-tab.on { --sx-l:var(--c-line); --sx-f:var(--c-line); color:var(--c-ink); }
+/* 「패드로 활동 중」 딱지 = Tag tone-accent · 「패드를 보세요」 큰 알림 */
+.pad-chip { --sx-c:var(--cut-xs); --sx-w:2px; --sx-l:var(--c-accent); --sx-f:color-mix(in srgb, var(--c-accent) 16%, var(--c-bg)); color:var(--c-accent); }
+.pad-alert { --sx-c:var(--cut-m); --sx-w:3px; --sx-l:var(--c-accent); --sx-f:color-mix(in srgb, var(--c-bg) 90%, transparent); --sx-g:color-mix(in srgb, var(--c-accent) 45%, transparent); color:var(--c-accent); }
+.nav36-auto { --sx-c:var(--cut-xs); --sx-r:1px; --sx-l:var(--c-line-dim); --sx-f:color-mix(in srgb, var(--c-bg) 70%, transparent); color:var(--c-text-sub); }
+/* 할 일 띠 (주황 → 경고 노랑) */
+.deck-todo { --sx-w:2px; --sx-l:var(--c-accent); --sx-f:color-mix(in srgb, var(--c-accent) 14%, var(--c-panel)); color:var(--c-text); }
+.deck-todo b { border-radius:0; background:var(--c-accent); color:var(--c-ink); clip-path:polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px); }
+/* 넘김 설명 말풍선 (슬라이드 쪽 오른쪽 · 화살표 꼬리가 바깥에 있어 깎지 않고 색만) */
+.deck-tip:not(.nav36-go) { border-color:var(--c-line); border-radius:0; background:color-mix(in srgb, var(--c-panel) 95%, transparent); color:var(--c-text); }
+.deck-tip:not(.nav36-go)::after { border-left-color:var(--c-line); }
+.deck-tip.dull:not(.nav36-go) { border-color:var(--c-line-dim); background:var(--c-panel); color:var(--c-text-sub); }
+.deck-tip.dull:not(.nav36-go)::after { border-left-color:var(--c-line-dim); }
+/* 요청사항37 37-3: 넘김 예고(글 + 화살표) = 현행(hx-app.css 10절)처럼 노랑 + 노란 빛. 1쪽 「튜토리얼 스킵하기」, 「학생 패드가 열립니다」, 「다음 · …쪽」, 「영상으로 알아보기」 모두 이 하나 (deck.js .deck-tip.nav36-go) */
+.deck-tip.nav36-go { color:var(--c-accent); text-shadow:0 0 var(--glow-near) var(--c-accent-deep), 0 0 var(--glow-far) var(--c-accent-deep), 0 1px 2px var(--c-bg-deep) !important; }
+.deck-tip.nav36-go.nav36-blink { color:var(--c-line-soft); }
+.deck-tip.nav36-go:not(.app) { right:calc((100cqw - var(--tvsw)) / 2 + var(--tvsw) * .03); bottom:calc((var(--tvsh) - var(--tvsw) * 9 / 16) / 2 + var(--tvsw) * .024); }   /* 쪽 오른쪽 아래 = 화면 테두리 틀의 깎인 모서리 · 아래 끝에서 조금 띄움 (style.css .022 · .018) */
+.nav36-arrow::before { border-radius:0; }
+
+/* ===== 4. 목차 창 ===== */
+.deck-toc { background:color-mix(in srgb, var(--c-bg-deep) 94%, transparent); }
+.toc-head { background:color-mix(in srgb, var(--c-bg-deep) 97%, transparent); color:var(--c-text); }
+.toc-head .sub { color:var(--c-text-sub); }
+.toc-item { --sx-w:2px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); color:var(--c-text); }
+.toc-item:hover { --sx-l:var(--c-line-soft); }
+.toc-item.current { --sx-l:var(--c-line); --sx-g:color-mix(in srgb, var(--c-line) 50%, transparent); }
+.toc-item.todo { --sx-l:var(--c-accent); }
+.toc-todo { border-radius:0; background:var(--c-accent); color:var(--c-ink); }
+.toc-thumb { border-radius:0; clip-path:polygon(var(--cut-xs) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut-xs)); }
+.toc-box.app { background:linear-gradient(135deg, var(--c-panel-2), var(--c-panel)); color:var(--c-line-soft); }
+.toc-box.pend { background:var(--c-panel); color:var(--c-accent); border-color:var(--c-accent); }
+.toc-cap { color:var(--c-text-sub); }
+.toc-cap b { color:var(--c-text); }
+.toc-part { border-top-color:var(--c-line); color:var(--c-text); }
+.toc-part span { color:var(--c-text-sub); }
+
+/* ===== 5. 학생 링크 · QR 창 ===== */
+.qr-modal { background:color-mix(in srgb, var(--c-bg-deep) 95%, transparent); }
+.qr-dialog { color:var(--c-text); }
+.qr-dialog h1 { font-family:var(--sx-display); font-weight:400; }
+.qr-big, .join-qr-img { border-radius:0; clip-path:polygon(var(--cut-s) 0, 100% 0, 100% calc(100% - var(--cut-s)), calc(100% - var(--cut-s)) 100%, 0 100%, 0 var(--cut-s)); }
+.code { font-family:var(--sx-label); color:var(--c-line-soft); }
+
+/* ===== 6. 공통 바탕 부품 ===== */
+.panel { --sx-c:var(--cut-m); --sx-l:var(--c-line-dim); --sx-f:color-mix(in srgb, var(--c-panel) 92%, transparent); }
+.stat { --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); }
+/* 학생 화면 위 글줄: 영어 낱말만 라벨 글꼴 (Orbitron 의 3 이 한글 사이에서 ㅋ 처럼 보여 숫자는 본문 글꼴) */
+@font-face { font-family:"SX Label A"; src:url("fonts/Orbitron.woff2") format("woff2"); font-weight:400 700; font-display:swap; unicode-range:U+0041-005A, U+0061-007A; ascent-override:90.5%; descent-override:21.2%; line-gap-override:3.3%; }
+.brand { font-family:"SX Label A", var(--sx-font); color:var(--c-line-soft); }
+.sub { color:var(--c-text-sub); }
+.tag { color:var(--c-line-soft); }
+.notice { color:var(--c-accent); }
+.danger { color:var(--c-danger); }
+.success { color:var(--c-green); }
+hr { border-top-color:var(--c-line-dim); }
+/* 선택지 = Radio buttons (고름 = 하늘 선 + 안쪽 빛) */
+.choice { --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); color:var(--c-text); }
+.choice:hover { --sx-f:var(--c-panel-2); }
+.choice.selected { --sx-l:var(--c-line); --sx-f:var(--c-panel-2); --sx-g:color-mix(in srgb, var(--c-line) 45%, transparent); }
+/* 입력칸 = Text fields */
+:is(input:not([type=checkbox], [type=radio], [type=range], [type=color]), textarea, select):not(.deck-stage *) { --sx-l:var(--c-line-dim); --sx-f:var(--c-bg); color:var(--c-text); }
+:is(input:not([type=checkbox], [type=radio], [type=range], [type=color]), textarea, select):not(.deck-stage *):focus { --sx-l:var(--c-line); --sx-g:color-mix(in srgb, var(--c-line) 45%, transparent); outline:none; }
+:is(input, textarea):not(.deck-stage *)::placeholder { color:var(--c-text-sub); }
+input.wrong:not(.deck-stage *) { --sx-l:var(--c-danger); }
+/* 작은 딱지 = Tag */
+.chip { --sx-c:var(--cut-xs); --sx-r:1px; --sx-l:var(--c-line); --sx-f:color-mix(in srgb, var(--c-line) 16%, var(--c-bg)); color:var(--c-line-soft); }
+
+/* ===== 7. 홈 화면 (1쪽 .guide-page) ===== */
+.guide2 h1 { font-family:var(--sx-display); font-weight:400; color:var(--c-text); }
+.guide2 .g2-sub { color:var(--c-text-sub); }
+.guide2 .g2-badge { border-radius:0; background:color-mix(in srgb, var(--c-line-dim) 40%, var(--c-bg)); color:var(--c-text-sub); clip-path:polygon(var(--cut-xs) 0, 100% 0, 100% calc(100% - var(--cut-xs)), calc(100% - var(--cut-xs)) 100%, 0 100%, 0 var(--cut-xs)); }
+.gd-q { --sx-c:var(--cut-xs); --sx-w:2px; --sx-l:var(--c-accent); --sx-f:color-mix(in srgb, var(--c-accent) 16%, var(--c-bg)); --sx-g:color-mix(in srgb, var(--c-accent) 35%, transparent); color:var(--c-accent) !important; }
+.guide2 .g3-big { --sx-c:var(--cut-m); --sx-w:2px; --sx-l:var(--c-line); --sx-f:var(--c-panel-2); --sx-g:color-mix(in srgb, var(--c-line) 40%, transparent); color:var(--c-text); }
+.guide2 .g3-big.stu { --sx-l:var(--c-accent); --sx-f:color-mix(in srgb, var(--c-accent) 12%, var(--c-panel)); --sx-g:color-mix(in srgb, var(--c-accent) 35%, transparent); }
+.guide2 .g3-big b { font-family:var(--sx-display); font-weight:400; }
+.guide2 .g3-big span, .guide2 .g2-same { color:var(--c-text-sub); }
+.guide2 .g2-card { border-radius:0; border-color:var(--c-line-dim); background:var(--c-panel); }
+.guide2 .g2-card p, .guide2 .g2-card p.g2-kind { color:var(--c-text-sub); }
+.guide2 .g2-kind b, .guide2 .join-count { color:var(--c-accent); }
+.guide2 .g2-card p.join-count { color:var(--c-line-soft); }
+
+/* ===== 8. 둥근 모서리 없앰 (규칙서 「모양」: 둥근 모서리와 원은 쓰지 않음). 크기 · 자리는 그대로
+   뺀 것: 슬라이드(.deck-stage, 1쪽 홈 빼고) · 이야기 속 앱 흉내(.avatar, 메신저 s1- · msgr, SNS 글, 영상 앱 설정 화면 .algo-set) · 실물 흉내(태블릿 테두리, 수첩) · 진행 고리 · 라디오 단추 ===== */
+body *:not(.deck-stage *, .avatar, .ai-av, [class*="s1-"], [class*="s1-"] *, [class*="msgr"], [class*="msgr"] *, .sns-post, .sns-post *, .sns-thread, .sns-thread *, .sns-av,
+  .algo-set, .algo-set *, .tv-tablet, .tv-tablet *, .tv5-side, .tv5-side *, .c3-noti-card, .c3-noti-card *, .tv-ring, .tv-ring *, input[type=radio], input[type=checkbox]),
+.deck-stage .guide-page * { border-radius:0 !important; }
+
+/* ===== 9. 학생 패드 화면 ===== */
+/* 전체화면 단추 (학생 · 보조 화면 오른쪽 위) = 바 버튼과 같게 */
+.fs-btn { --sx-c:var(--cut-xs); --sx-l:var(--c-line); --sx-f:var(--c-panel-2); --sx-w:1px; color:var(--c-text); }
+.fs-btn.on { --sx-l:var(--c-accent); --sx-f:color-mix(in srgb, var(--c-accent) 16%, var(--c-bg)); color:var(--c-accent); }
+/* 번호 고르기 (보조 화면 제외 번호도 같은 모양) */
+.group-btn, .mon-dropnum { --sx-c:var(--cut-xs); --sx-w:1px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); color:var(--c-text); }
+.group-btn.selected { --sx-l:var(--c-line); --sx-f:var(--c-line); color:var(--c-ink); }
+.group-btn.used { color:var(--c-text-sub); }
+.used-dot { background:var(--c-green); }
+/* 활동 틀 · 멈.추.다 칸 · 자료 카드 · 도전 3 창 */
+.activity-shell { --sx-c:var(--cut-m); --sx-w:1px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); }
+.mtd-grid section { --sx-w:1px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel-2); }
+.mtd-stop { color:var(--c-magenta); } .mtd-chu { color:var(--c-accent); } .mtd-da { color:var(--c-line); }
+.mtd-line { border-color:var(--c-line-dim); background:var(--c-bg); }
+.resource-card { --sx-w:1px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); color:var(--c-text); }
+.resource-card.selected { --sx-l:var(--c-line); --sx-f:var(--c-panel-2); --sx-g:color-mix(in srgb, var(--c-line) 45%, transparent); }
+.sns-modal.c3-modal { --sx-c:var(--cut-m); --sx-w:1px; --sx-l:var(--c-line); --sx-f:var(--c-panel); color:var(--c-text); }
+.c3-modal .sns-modal-title { color:var(--c-line-soft); }
+.c3-modal .choice.selected { --sx-l:var(--c-line); --sx-f:var(--c-panel-2); }
+.c3-modal p.c3-real-end { border-color:var(--c-accent); background:color-mix(in srgb, var(--c-accent) 8%, transparent); color:var(--c-text); }
+.c3-modal p.pad36-who { background:var(--c-accent); color:var(--c-ink); }
+/* 받은 답 · 기다림 · 그림 칸 */
+.answer { border-left-color:var(--c-line); background:var(--c-bg); }
+.waiting { background:var(--c-panel); color:var(--c-text-sub); }
+.media { border-color:var(--c-line-dim); background:var(--c-bg); color:var(--c-text-sub); }
+.activity-shell .pad36-ref { border-color:var(--c-green); background:var(--c-green); color:var(--c-ink); }
+.away-tag { background:var(--c-danger); color:var(--c-ink); }
+/* 확신 막대 = Sliders (가는 막대 + 네모 손잡이) */
+body.role-student .verdict-slider input[type=range]::-webkit-slider-runnable-track { background:var(--c-line-dim); }
+body.role-student .verdict-slider input[type=range]::-webkit-slider-thumb { border-color:var(--c-line); border-radius:0; background:var(--c-core); }
+body.role-student .verdict-slider input[type=range]::-moz-range-thumb { border-color:var(--c-line); border-radius:0; background:var(--c-core); }
+
+/* ===== 10. 영상 앱(KONGI VIDEO) · AI 챗봇: 흰 바탕 → 어두운 바탕 (설정 화면 algo- 와 댓글 .avatar 는 예외라 그대로) ===== */
+.kongi-app { --kv-text:var(--c-text); --kv-sub:var(--c-text-sub); --kv-link:var(--c-line-soft); --kv-warn:var(--c-danger); background:var(--c-bg); color:var(--c-text); }
+.kongi-card, .recommend-card, .reply, .reply b, .reply p { color:var(--c-text); }
+.kongi-card-tag { color:var(--c-line-soft); }
+.kongi-thumb, .recommend-card>div, .recommend-thumb { background:var(--c-panel-2); }
+.placeholder-thumb, .video-placeholder, .mini-placeholder { background:linear-gradient(135deg, var(--c-panel-2), var(--c-panel)); color:var(--c-text-sub); }
+.watch-meta { border-bottom-color:var(--c-line-dim); color:var(--c-text-sub); }
+.recommend-side { border-top-color:var(--c-line-dim); }
+.comment { border-bottom-color:var(--c-line-dim); }
+.comment-thread { border-top-color:var(--c-line-dim); }
+.comment span, .reply span, .kongi-intro .kv-four, .kongi-app .pick-banner span { color:var(--c-text-sub); }
+.comment-thread details { color:var(--c-line-soft); }
+.reply { background:var(--c-panel); }
+.kongi-app .recommend-card:hover { background:var(--c-panel-2); }
+.author-badge { background:color-mix(in srgb, var(--c-line) 16%, var(--c-bg)); color:var(--c-line-soft); box-shadow:inset 0 0 0 1px var(--c-line); }
+.card-no, .seen-label { background:color-mix(in srgb, var(--c-bg) 85%, transparent); color:var(--c-text); }
+.seen-bar::after { background:var(--c-danger); }
+/* 영상 앱 머리 줄: 로고 · 찾기 칸 · 내 페이지 · 모두 보기 */
+.kv-mark { border-color:var(--c-line); color:var(--c-line-soft); }
+.kv-search { --sx-c:var(--cut-xs); --sx-w:1px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); color:var(--c-text-sub); }
+.kv-mine { --sx-c:var(--cut-xs); --sx-w:2px; --sx-l:var(--c-accent); --sx-f:color-mix(in srgb, var(--c-accent) 16%, var(--c-bg)); color:var(--c-accent); }
+.kv-all { --sx-c:var(--cut-xs); --sx-w:2px; --sx-l:var(--c-line); --sx-f:var(--c-panel-2); color:var(--c-text); }
+.kv-all b { color:var(--c-line-soft); }
+.kv-counter { color:var(--c-text-sub); } .kv-counter b { color:var(--c-text); }
+/* 알림 띠 (노랑 → 경고 노랑 토큰) */
+.pick-banner, .limit-banner { border-color:var(--c-green); background:color-mix(in srgb, var(--c-green) 10%, transparent); }
+.kongi-app .pick-banner, .kongi-app .pad36-sync { border-color:var(--c-accent); background:color-mix(in srgb, var(--c-accent) 12%, var(--c-bg)); color:var(--c-text); }
+.kongi-intro .kv-rule { border-left-color:var(--c-accent); background:color-mix(in srgb, var(--c-accent) 10%, transparent); }
+.kv-head .limit-banner { background:var(--c-accent); color:var(--c-ink); }
+.kv-head .limit-banner span { color:var(--c-ink); }
+.kv-head .limit-banner .btn { --sx-l:var(--c-ink); --sx-f:var(--c-ink); color:var(--c-text) !important; }
+.kv-head .limit-banner.only-btn { background:transparent; }
+.kv-head .limit-banner.only-btn .btn { --sx-l:var(--c-accent); --sx-f:var(--c-accent); color:var(--c-ink) !important; }
+.kv-head .warn-banner { background:var(--c-danger-deep); color:var(--c-text); }
+/* 영상 고르기 창 */
+.kv-dialog { --sx-c:var(--cut-m); --sx-w:1px; --sx-l:var(--c-line); --sx-f:var(--c-panel); color:var(--c-text); }
+.kv-dialog h2 { color:var(--c-text); }
+.kv-dialog p, .kv-modal.algo-hold .kv-dialog p { color:var(--c-text-sub); }
+.kv-dialog .kv-dialog-warn { background:color-mix(in srgb, var(--c-danger) 14%, var(--c-bg)); color:var(--c-danger); }
+.kv-dialog-btn, .pick-dialog .kv-dialog-btn { border-color:var(--c-line); background:var(--c-panel-2); color:var(--c-text); }
+.kv-dialog-btn.primary { border-color:var(--c-line); background:var(--c-line); color:var(--c-ink); }
+.pick-dialog .kv-dialog-btn.pick-ok { border-color:var(--c-accent); background:var(--c-accent); color:var(--c-ink); }
+/* AI 챗봇 (도전 3): 칸 · 말풍선 · 입력칸 = Text fields */
+.ai-chat { background:var(--c-bg); color:var(--c-text); }
+.ai-top, .ai-input { background:var(--c-panel); border-color:var(--c-line-dim); }
+.ai-bubble { background:var(--c-panel-2); border-color:var(--c-line-dim); color:var(--c-text); }
+.ai-bubble.me { background:var(--c-line); border-color:var(--c-line); color:var(--c-ink); }
+.ai-note, .ai-typing, .ai-ph { color:var(--c-text-sub); }
+.ai-send { background:var(--c-line); color:var(--c-ink); }
+
+/* ===== 11. 교사 메인 화면 (웹앱 칸: 생각 칸, 핵심 발견, 결과 칸) · 연한 무대 · 태블릿 · 수첩은 시안(.ds-stage.is-light, .ds-tablet, .ds-note)과 같아 그대로 ===== */
+.tv-think { --sx-c:var(--cut-m); --sx-w:2px; --sx-l:var(--c-line); --sx-f:var(--c-panel-2); }
+.tv-think .tt-tag { color:var(--c-accent); }
+.tv-slide.html:not(.think), .yt-fail { --sx-c:var(--cut-m); --sx-w:1px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); }
+.yt-fail { --sx-l:var(--c-line); }
+.core-box, .final-clear, .c3-res-avg, .c3-lesson-box.open { --sx-c:var(--cut-m); --sx-w:1px; --sx-l:var(--c-green); --sx-f:color-mix(in srgb, var(--c-green) 10%, var(--c-bg)); }
+.c3-res-box, .c3-lesson-box { --sx-c:var(--cut-s); --sx-w:1px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); }
+.c3-lesson-box .c3-step { background:var(--c-green); color:var(--c-ink); }
+.tv4 .tv-sub { background:color-mix(in srgb, var(--c-bg) 85%, transparent); }
+/* 요청사항37 37-21: 학생이 패드를 쓰는 쪽 무대 = 중간 밝기 남색 (전: style.css 연한 회청 #dfe9f3). 패드(검은 테두리)와 수첩(종이)이 뚜렷이 나뉘게 · 무대 위 글은 밝게 */
+body.deck-on:not(.deck-slide):not(.monitor-on) .tv5 > .tv-stage { background:#3a5a84; }
+.tv5 .tv-slide.shot .shot-cap, .tv5 .tv-algo-cap { color:var(--c-text); }
+/* 요청사항37 37-24: 102쪽 적용 · 알림 누르기 전 판 = 다른 쪽 패드 자리(태블릿 테두리 포함, style.css .tv5 .tv-tablet 과 같은 셈) 크기. 안 = 휴대폰 알림 모양(teacher.js · 보낸 사람 · 메시지는 회색 줄로 가림) + 안내 두 줄. 안의 크기는 teacher.js tvCenterFit 이 칸에 맞춰 키움(보통 1.5배) */
+.tv5 .tv5-pad > .tv-slide.html:has(.c3-noti) { --bz:calc(var(--tvsw) * .012); --scrw:min(calc(var(--tvsw) * .59 - 2 * var(--bz)), calc((var(--tvsh) - 120px - 2 * var(--bz)) * 1111 / 678));
+  width:calc(var(--scrw) + 2 * var(--bz)); height:calc(var(--scrw) * 678 / 1111 + 2 * var(--bz)); display:grid; place-items:center; padding:0 calc(var(--tvsw) * .04); box-sizing:border-box; }
+.c3-noti { display:flex; flex-direction:column; align-items:center; text-align:center; word-break:keep-all; color:var(--c-text); }
+.c3-noti h2 { margin:calc(var(--tvsw) * .03) 0 0; font-size:calc(var(--tvsw) * .026); font-weight:700; color:var(--c-text); }
+.c3-noti p { margin:calc(var(--tvsw) * .012) 0 0; font-size:calc(var(--tvsw) * .016); line-height:1.5; font-weight:600; color:var(--c-text-sub); }
+.c3-noti-card { display:flex; align-items:center; gap:calc(var(--tvsw) * .009); width:calc(var(--tvsw) * .28); padding:calc(var(--tvsw) * .009) calc(var(--tvsw) * .011); border-radius:calc(var(--tvsw) * .011); background:rgba(255,255,255,.96); box-shadow:0 calc(var(--tvsw) * .006) calc(var(--tvsw) * .018) rgba(0,0,0,.5); text-align:left; }
+.c3-noti-ic { flex:none; display:grid; place-items:center; width:calc(var(--tvsw) * .028); aspect-ratio:1; border-radius:calc(var(--tvsw) * .007); background:#fee500; }   /* 학생 패드 알림(.s1-toast-ic)과 같은 노란 말풍선 */
+.c3-noti-ic::before { content:""; width:55%; height:42%; border-radius:50%; background:#3b1e1e; }
+.c3-noti-tx { flex:1; min-width:0; display:grid; gap:calc(var(--tvsw) * .004); }
+.c3-noti-tx small { display:flex; justify-content:space-between; font-size:calc(var(--tvsw) * .0085); font-weight:600; color:#6b7280; }
+.c3-noti-tx em { font-style:normal; }
+.c3-noti-tx s { display:block; width:40%; height:calc(var(--tvsw) * .0075); border-radius:calc(var(--tvsw) * .002); background:#cfd5dc; }
+.c3-noti-tx s + s { width:92%; }
+body:has(.c3-noti) .pad-alert { left:calc(50% - var(--tvsw) * .142); top:calc(56px + (100cqh - 56px) / 2 - var(--tvsw) * .2306); font-size:calc(var(--tvsw) * .028); }   /* 「패드를 보세요」(deck.js, 도착 때 2초) = 판 위 빈 띠 가운데에 작게 → 판과 겹치지 않음 */
+/* 요청사항37 37-26: 109쪽 우리 반 변화 = 현행(hx-app.css 7절 · 14절)의 카드(깎은 모서리 · 하늘 선 · 빛 두 겹) · 곧은 막대. 글 · 숫자 · 자리는 그대로 */
+.nav36-cd { --bevel:1; }
+@supports not (corner-shape:bevel) { .nav36-cd { --bevel:0; } }   /* 모르는 브라우저 = 네모 */
+.deck-stage .nav36-cd-page { background:var(--c-bg); color:var(--c-text); }
+.nav36-cd h2 { font-weight:900; color:var(--c-text); }
+.nav36-cd-box { border:var(--bw-1) solid var(--c-line); border-radius:calc(var(--cut-m) * var(--bevel)); corner-shape:bevel; background:color-mix(in srgb, var(--c-panel) 92%, transparent); box-shadow:0 0 var(--glow-near) var(--c-line), 0 0 var(--glow-far) var(--c-line-deep); }
+.nav36-cd-box h3 { color:var(--c-line); }
+.nav36-cd-what, .nav36-cd-bar span, .nav36-cd-foot { color:var(--c-text-sub); }
+.nav36-cd-bar i { border-radius:0; background:var(--c-panel-2); box-shadow:inset 0 0 0 var(--bw-1) var(--c-line-dim); }
+.nav36-cd-bar s { border-radius:0; background:var(--c-text-sub); }
+.nav36-cd-bar.b s { background:var(--c-accent); }
+.nav36-cd-note b { color:var(--c-accent); }
+
+/* ===== 12. 보조 화면 (monitor.js · cue.js): 칸 · 탭(Content switcher) · 작은 단추 ===== */
+.mon2 .mbox { --sx-c:var(--cut-s); --sx-w:1px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); }
+.mon2 .mon-ltab { --sx-c:var(--cut-xs); --sx-w:1px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); color:var(--c-text-sub); }
+.mon2 .mon-ltab.on { --sx-l:var(--c-line); --sx-f:var(--c-line); color:var(--c-ink); }
+.mon2 .mon-ltab.hot { --sx-l:var(--c-danger-deep); --sx-f:color-mix(in srgb, var(--c-danger) 14%, var(--c-bg)); color:var(--c-danger); }
+.mon2 .mon-ltab.hot.on { --sx-l:var(--c-danger); --sx-f:var(--c-danger); color:var(--c-ink); }
+.mon2 .tbtn, .mon2 button.mini { --sx-c:var(--cut-xs); --sx-w:1px; --sx-r:1px; --sx-l:var(--c-line); --sx-f:var(--c-panel-2); color:var(--c-text); }
+.mon2 .mini.pad { --sx-l:var(--c-accent); color:var(--c-accent); }
+.mon2 .seg.now { box-shadow:inset 0 0 0 1px var(--c-line); }
+
+/* ===== 13. 튜토리얼 겹 화면 (tutorial.js): 대화 창 · 넘김 단추 · 안내 쪽지 = Toast ===== */
+/* 대화 창은 이름표 · 단추가 위 테두리 밖으로 나와 있어 깎지 않고 색만 (모서리는 8절에서 네모) */
+.tut-dlg { border-color:var(--c-line); background:color-mix(in srgb, var(--c-bg) 95%, transparent); }
+.tut-dlg .tut-btns .deck-btn { --sx-f:var(--c-panel-2); }
+.tut-pv, .tut-nx, .tut-nav .tut-nx, .tut-nav .tut-pv { --sx-c:var(--cut-xs); --sx-w:1px; --sx-l:var(--c-line); --sx-f:var(--c-panel-2); color:var(--c-text); }
+.tut-nx.tut-on, .tut-nav .tut-nx.tut-on, .tut-go { --sx-c:var(--cut-xs); --sx-l:var(--c-accent); --sx-f:var(--c-accent); --sx-g:transparent; color:var(--c-ink); }
+/* 꼬리 달린 쪽지는 깎으면 꼬리가 잘려 색만 */
+.tut-pop, .tut-pop.tail { background:var(--c-panel-2); color:var(--c-text); }
+.tut-pop.tail { border-color:var(--c-accent); }
+.tut-pop.big, .tut-big { border-color:var(--c-accent); background:var(--c-panel); color:var(--c-text); }
+.tut-big:has(.tut-dlgx) { background:transparent; }
+.tut-toast { border-color:var(--c-line); background:color-mix(in srgb, var(--c-panel) 95%, transparent); color:var(--c-text); box-shadow:inset calc(var(--u) * 6) 0 0 var(--c-line); }
+.tut-sum .ts-join { border-color:var(--c-line); background:var(--c-panel-2); }
+.tut-sum h2 { color:var(--c-accent); }

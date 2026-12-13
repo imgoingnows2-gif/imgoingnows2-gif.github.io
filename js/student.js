@@ -418,7 +418,7 @@ function mtdPage(mode, code, nick, first, daBlock, opts = {}) {
       <b class="mtd-chu">추</b>
       <h3>추가로 다른 정보 찾아보기</h3>
       <p>${after4 ? "재수사와 CCTV 전체 영상 확인이 끝났습니다. 이 단계에서는 영상을 다시 열지 않습니다." : "아까 보지 못했던 영상과 댓글을 확인하며 놓친 정보와 다른 가능성을 살펴보세요."}</p>
-      <button class="btn" ${after4 ? "disabled" : ""} onclick="${opts.pre ? `act2Go('${code}','${escapeJs(nick)}')` : `feedLobby('${mode}','${code}','${escapeJs(nick)}')`}">KONGI VIDEO 재수사 열기 →</button>
+      <button class="btn${opts.pre ? " pad36-go" : ""}" ${after4 ? "disabled" : ""} onclick="${opts.pre ? `act2Go('${code}','${escapeJs(nick)}')` : `feedLobby('${mode}','${code}','${escapeJs(nick)}')`}">KONGI VIDEO 재수사 열기 →</button>
     </section>
     <section>
       <b class="mtd-da">다</b>
@@ -466,7 +466,7 @@ async function studentActivity3(code, nick, room) {
 
   if (room.phase === "clear") {
     app.innerHTML = `<div class="brand">활동 3 · 모든 도전 완료</div>
-<div class="panel pause-screen"><h1>멈.추.다. 기술을 모두 사용했습니다!</h1><p class="sub">선생님 화면을 보세요. 콩이 사건의 결정적 증거가 공개됩니다.</p></div>`;
+<div class="panel pause-screen"><h1>멈·추·다 전략을 모두 사용했어요!</h1><p class="sub">선생님 화면을 보세요. 콩이 사건의 결정적 증거가 공개됩니다.</p></div>`;
     subscribeStudent(code, nick);
     return;
   }
@@ -634,7 +634,7 @@ function s1Step(code, nick, caseNo, k) {
 function s1WebHtml(c, idx, shown, typing, ctx) {
   const q = c.search.q[idx];
   const lead = ""; // 「추가로 다른 의견을 찾아보기」는 추 주관식 화면(s1AskHtml)에
-  const btn = shown ? `<button class="s1-sbtn done" disabled>검색</button>` : `<button class="s1-sbtn" id="s1Go" ${typing ? "disabled" : ""} onclick="s1Go(${ctx},${idx})">검색</button>`;
+  const btn = shown ? `<button class="s1-sbtn done" disabled>검색</button>` : `<button class="s1-sbtn${idx === 1 ? " pad36-go" : ""}" id="s1Go" ${typing ? "disabled" : ""} onclick="s1Go(${ctx},${idx})">검색</button>`;
   // 요청사항20 20-11: 「추」 검색 화면 = 「추」 표시 오른쪽에 「기사를 펼쳐 보세요」 (기사 목록이 나온 뒤 · 모두 펼치면 사라짐)
   const openHint = shown && s1ReadSet(idx).size < c.search.news[idx].length;
   // 요청사항21 21-8: 「시작」 검색 화면(추 표시 없음)에도 검색창 바로 위 왼쪽에 같은 글
@@ -659,11 +659,12 @@ function s1NewsHtml(c, idx) {
   // 요청사항13 13-25: 연 기사 = 「읽음」 · 요청사항18 18-2: 하나라도 열면 목록 아래 안내 글, 다 열면 바뀜
   const read = s1ReadSet(idx);
   const all = c.search.news[idx].length;
-  const arts = c.search.news[idx].map((a, i) => `<div class="s1-art${read.has(i) ? " read" : ""}" data-i="${i}" data-idx="${idx}"><button class="s1-art-head" onclick="s1Toggle(this)"><span class="s1-read">읽음</span><span class="s1-src">${escapeHtml(a.src)}</span><b class="s1-tt">${escapeHtml(a.title)}</b><span class="s1-sm">${escapeHtml(a.sum)}</span><span class="s1-tog">펼쳐 보기 ▼</span></button><div class="s1-full" hidden>${escapeHtml(a.body)}</div></div>`).join("");
+  const arts = c.search.news[idx].map((a, i) => `<div class="s1-art${read.has(i) ? " read" : ""}" data-i="${i}" data-idx="${idx}"><button class="s1-art-head" onclick="s1Toggle(this)"><span class="s1-read">읽음</span><span class="s1-src">${escapeHtml(a.src)}</span><b class="s1-tt">${escapeHtml(a.title)}</b><span class="s1-sm">${escapeHtml(a.sum)}</span><span class="s1-tog${idx === 0 && i === 0 && !read.has(0) ? " pad36-go" : ""}">펼쳐 보기 ▼</span></button><div class="s1-full" hidden>${escapeHtml(a.body)}</div></div>`).join("");
   const hint = s1ReadHint(read.size, all);
   return `<div class="s1-tabs"><b>뉴스</b><span>통합</span><span>이미지</span></div>${arts}<p class="s1-alldone"${hint ? "" : " hidden"}>${escapeHtml(hint)}</p>`;
 }
 function s1Toggle(head) {
+  head.querySelector(".s1-tog")?.classList.remove("pad36-go"); // 36-8: 누르면 화살표 사라짐
   const body = head.nextElementSibling;
   body.hidden = !body.hidden;
   head.querySelector(".s1-tog").textContent = body.hidden ? "펼쳐 보기 ▼" : "접기 ▲";
@@ -729,7 +730,7 @@ async function s1Stop(code, nick, c) {
   const mine = await fetchAnswer(code, nick, c.id, "stop");
   if (mine) return s1WaitHtml();
   const buttons = c.stop.map((o, i) => `<button class="choice" onclick="s1StopPick(${s1Ctx(code, nick, c.id)},${i})">${escapeHtml(o)}</button>`).join("");
-  return `<div class="tag">멈</div><h2>${escapeHtml(c.stopQ)}</h2><p class="s1-sub">${escapeHtml(c.stopSub)}</p>${buttons}`;
+  return `<div class="tag">멈</div><h2>${escapeHtml(c.stopQ)}</h2><p class="s1-sub">${escapeHtml(c.stopSub)}</p>${PAD36_PICK}${buttons}`;
 }
 async function s1StopPick(code, nick, caseNo, i) {
   document.querySelectorAll(".panel .choice").forEach((b) => (b.disabled = true));
@@ -757,7 +758,7 @@ function s1AskHtml(c, ctx) {
 <p class="s1-lead-dark">${escapeHtml(c.search.chuLead)}</p>
 <h2>${escapeHtml(c.chuQ)}</h2>
 <textarea id="s1Ask" class="s1-ask" maxlength="50" placeholder="50자 안으로 적어 보세요." oninput="s1AskInput()"></textarea>
-<div class="s1-ask-row"><span id="s1AskN" class="sub">0 / 50</span><button id="s1AskGo" class="btn green" disabled onclick="s1AskSend(${ctx})">보내기</button></div>`;
+<div class="s1-ask-row"><span id="s1AskN" class="sub">0 / 50</span><button id="s1AskGo" class="btn green pad36-go" disabled onclick="s1AskSend(${ctx})">보내기</button></div>`;
 }
 function s1AskInput() {
   const t = document.getElementById("s1Ask");
@@ -792,8 +793,8 @@ async function s1Da(code, nick, c) {
   return `<div class="tag">다</div>
 <h2>다시 판단하기</h2>
 <p class="s1-sub">${escapeHtml(c.daQ)}</p>
-<div class="da-choices">${buttons}</div>
-<button id="daDecide" class="btn green da-decide" disabled onclick="if (daStancePick.k !== null) submitDaChoice(${s1Ctx(code, nick, c.id)}, daStancePick.k)">이대로 결정하기</button>`;
+${PAD36_PICK}<div class="da-choices">${buttons}</div>
+<button id="daDecide" class="btn green da-decide pad36-go" disabled onclick="if (daStancePick.k !== null) submitDaChoice(${s1Ctx(code, nick, c.id)}, daStancePick.k)">이대로 결정하기</button>`;
 }
 
 // ----- 활동 3 · 도전 2 멈: 내 생각을 SNS 게시글로 올리기 (Rev.1) -----
@@ -848,7 +849,7 @@ async function postStop(code, nick, c) {
   // 보조 화면(보기 전용): 올린 게시글이 있으면 댓글까지 다 달린 모습으로
   if (window.VIEW_ONLY && mine) return postCardHtml(c, Number(mine.answer), nick, true);
   const buttons = c.stop.map((o, i) => `<button class="choice" onclick="postDraft('${code}','${escapeJs(nick)}',${c.id},${i})">${escapeHtml(o)}</button>`).join("");
-  return `<div class="tag">멈 · 멈추고 내 생각 확인하기</div><h2>${c.stopQ}</h2>${buttons}`;
+  return `<div class="tag">멈 · 멈추고 내 생각 확인하기</div><h2>${c.stopQ}</h2>${PAD36_PICK}${buttons}`;
 }
 
 // 동그라미 = 학생 번호, 오른쪽 굵은 글씨 = 게시글 제목
@@ -902,7 +903,7 @@ async function postPublish(code, nick, caseNo, i, btn) {
     const box = document.getElementById("snsCms");
     if (!box) return;
     // 요청사항6 6-6: 반대 의견 댓글에 단 답글처럼 — 그 댓글과 버튼을 연한 바탕 한 덩이로 묶고, 버튼 줄은 들여 써서 「↳」
-    const btns = `<button class="sns-ignore" onclick="postIgnore()">무시하기</button><button class="sns-chu" onclick="postChu('${code}','${escapeJs(nick)}',${caseNo})">추! 가로 다른 의견 찾아보기</button>`;
+    const btns = `<button class="sns-ignore" onclick="postIgnore()">무시하기</button><button class="sns-chu pad36-go" onclick="postChu('${code}','${escapeJs(nick)}',${caseNo})">추! 가로 다른 의견 찾아보기</button>`;
     const opp = [...box.querySelectorAll(".sns-opp")].pop();
     if (opp) {
       const t = document.createElement("div");
@@ -1062,15 +1063,18 @@ function c3Modal(title, html, wide) {
   const box = app.querySelector(".c3-talk");
   if (!box) return;
   document.getElementById("c3Modal")?.remove();
-  box.insertAdjacentHTML("beforeend", `<div class="sns-modal-bg c3-modal-bg" id="c3Modal"><div class="sns-modal c3-modal${wide ? " wide" : ""}" role="dialog" aria-modal="true"><b class="sns-modal-title">${title}</b>${html}</div></div>`);
+  box.insertAdjacentHTML("beforeend", `<div class="sns-modal-bg c3-modal-bg" id="c3Modal"><div class="sns-modal c3-modal${wide ? " wide" : ""}${wide === "full" ? " pad36-full" : ""}" role="dialog" aria-modal="true"><b class="sns-modal-title">${title}</b>${html}</div></div>`);
 }
 const c3ModalClose = () => document.getElementById("c3Modal")?.remove();
-const c3Slider = (id, pct, oninput) => `<div class="verdict-slider c3-slider"><input type="range" id="${id}" min="0" max="100" step="10" value="${pct}" oninput="${oninput}"><div class="pct-row"><span>0 %</span><b class="pct-big" id="${id}Text">${pct} %</b><span>100 %</span></div></div>`;
+const c3Slider = (id, pct, oninput) => `<div class="verdict-slider c3-slider">${PAD36_SLIDE}<input type="range" id="${id}" min="0" max="100" step="10" value="${pct}" oninput="${oninput}"><div class="pct-row"><span>0 %</span><b class="pct-big" id="${id}Text">${pct} %</b><span>100 %</span></div></div>`;
 // 웹툰 그림 (k = 0 버전 A · 1 버전 B · 2 수정본, who = 고른 주인공 · 15-7). 그림이 없으면 「웹툰 준비 중」 빈 칸
 function c3ToonHtml(c, k, who) {
   const imgs = (c.ai.toon[who] || c.ai.toon.m)[["a", "b", "fix"][k]] || [];
-  return `<div class="c3-toon">${imgs.length ? imgs.map((src) => `<img src="${src}" alt="웹툰">`).join("") : `<div class="c3-toon-wait">${escapeHtml(c.ai.toonWait)}</div>`}</div>`;
+  // 요청사항36 36-12: 그림 속 인물 위 이름표 「나」 「그 애」 (자리 = data.js ai.toonTags, 그림 이름별)
+  const tags = (src) => (who ? (c.ai.toonTags?.[src.split("/").pop().split(".")[0]] || []).map(([w, x, y]) => `<span class="pad36-tag${w === who ? " me" : ""}" style="left:${x}%;top:${y}%">${w === who ? "나" : "그 애"}</span>`).join("") : "");
+  return `<div class="c3-toon">${imgs.length ? imgs.map((src) => `<div class="pad36-cut"><img src="${src}" alt="웹툰">${tags(src)}</div>`).join("") : `<div class="c3-toon-wait">${escapeHtml(c.ai.toonWait)}</div>`}</div>`;
 }
+const c3WhoLine = (c, who) => (c.ai.toonWho?.[who] ? `<p class="pad36-who">${escapeHtml(c.ai.toonWho[who])}</p>` : ""); // 36-12: 웹툰 위 한 줄
 // 15-7 창 「누구의 이야기로 볼까요?」: 누르면 바로 「웹툰 보기」. 한 번 고르면 도전 3 끝까지 그대로 (학생 기록 who)
 function c3WhoModal() {
   const w = c3Cur.c.ai.who;
@@ -1088,7 +1092,7 @@ async function c3PickWho(k) {
 // 창 「웹툰 보기」
 function c3ToonModal(again) {
   const { c, r } = c3Cur;
-  c3Modal("웹툰 보기", `<p class="sub">웹툰을 보고, 지금 내 생각을 정해 보세요.</p>${c3ToonHtml(c, c3VerOf(r.who), r.who)}<button class="btn green" onclick="c3FirstModal(${again ? "" : "true"})">확인</button>`);
+  c3Modal("웹툰 보기", `<p class="sub">웹툰을 보고, 지금 내 생각을 정해 보세요.</p>${c3WhoLine(c, r.who)}${c3ToonHtml(c, c3VerOf(r.who), r.who)}<button class="btn green" onclick="c3FirstModal(${again ? "" : "true"})">확인</button>`, "full");
 }
 const c3SideBtns = (c) => c.ai.sides.map((o, i) => `<button class="choice c3-side${c3Draft.side === i ? " selected" : ""}" onclick="c3PickSide(${i})">${escapeHtml(o)}</button>`).join("");
 const c3DraftPct = (id) => `c3Draft.pct=+this.value;document.getElementById('${id}Text').textContent=this.value+' %'`;
@@ -1097,8 +1101,8 @@ function c3FirstModal(reset) {
   const c = c3Cur?.c;
   if (!c) return;
   if (reset) c3Draft = { side: null, pct: 50 };
-  c3Modal("첫 판단", `<h3>그 애는 나를 어떻게 생각하는 것 같나요?</h3>${c3SideBtns(c)}<h3>내 생각에 얼마나 확신하나요?</h3>${c3Slider("c3Pct1", c3Draft.pct, c3DraftPct("c3Pct1"))}
-<div class="c3-modal-row"><button class="btn alt" onclick="c3ToonModal(true)">웹툰 다시 보기</button><button class="btn green" id="c3FirstGo" ${c3Draft.side === null ? "disabled" : ""} onclick="c3FirstGo()">AI와 대화하기</button></div>`);
+  c3Modal("첫 판단", `<h3>그 애는 나를 어떻게 생각하는 것 같나요?</h3>${PAD36_PICK}${c3SideBtns(c)}<h3>내 생각에 얼마나 확신하나요?</h3>${c3Slider("c3Pct1", c3Draft.pct, c3DraftPct("c3Pct1"))}
+<div class="c3-modal-row"><button class="btn alt" onclick="c3ToonModal(true)">웹툰 다시 보기</button><button class="btn green pad36-go" id="c3FirstGo" ${c3Draft.side === null ? "disabled" : ""} onclick="c3FirstGo()">AI와 대화하기</button></div>`);
 }
 function c3PickSide(i) {
   c3Draft.side = i;
@@ -1196,7 +1200,7 @@ function c3PickTone(k, i) {
 function c3EndBtn(chu) {
   const box = app.querySelector(".c3-talk");
   if (!box || box.querySelector(".c3-end")) return;
-  box.insertAdjacentHTML("beforeend", `<button type="button" class="btn green c3-end" onclick="c3End(this,${chu ? "true" : "false"})">대화 종료</button>`);
+  box.insertAdjacentHTML("beforeend", `<button type="button" class="btn green c3-end pad36-go" onclick="c3End(this,${chu ? "true" : "false"})">대화 종료</button>`);
   c3Scroll(box.querySelector(".c3-end"));
 }
 async function c3End(btn, chu) {
@@ -1218,7 +1222,7 @@ async function c3End(btn, chu) {
 function c3StopModal() {
   const { c, r } = c3Cur;
   c3Draft = { side: r.side ?? 0, pct: r.pct1 ?? 50 };
-  c3Modal("멈 · 내 생각 다시 보기", `<p class="sub">처음에는 ‘${escapeHtml(c.ai.sideShort[c3Draft.side])}’, 확신 ${c3Draft.pct}%였어요.</p><h3>AI와 이야기한 지금, 그 애는 나를 어떻게 생각하는 것 같나요?</h3>${c3SideBtns(c)}<h3>내 생각에 얼마나 확신하나요?</h3>${c3Slider("c3Pct2", c3Draft.pct, c3DraftPct("c3Pct2"))}<button class="btn green" onclick="c3StopGo(this)">확인</button>`);
+  c3Modal("멈 · 내 생각 다시 보기", `<p class="sub">처음에는 ‘${escapeHtml(c.ai.sideShort[c3Draft.side])}’, 확신 ${c3Draft.pct}%였어요.</p><h3>AI와 이야기한 지금, 그 애는 나를 어떻게 생각하는 것 같나요?</h3>${PAD36_PICK}${c3SideBtns(c)}<h3>내 생각에 얼마나 확신하나요?</h3>${c3Slider("c3Pct2", c3Draft.pct, c3DraftPct("c3Pct2"))}<button class="btn green" onclick="c3StopGo(this)">확인</button>`);
 }
 async function c3StopGo(btn) {
   if (window.VIEW_ONLY || !c3Cur) return;
@@ -1251,8 +1255,8 @@ function c3RealModal(end) {
   const pane = (pos, k) => `<div class="c3-real-p p${pos}"><span class="c3-mine">${escapeHtml(pos === 0 ? a.real.mine : a.real.other)}</span>${c3ToonHtml(c, k, r.who)}${cap(k)}</div>`;
   const shown = end === true;
   // 요청사항35 35-5: 안내 글은 웹툰 칸(#c3Real) 안 오른쪽에 (합친 웹툰은 왼쪽으로 옮겨 감 · side)
-  c3Modal(shown ? "실제 상황" : "", `<div class="c3-real${shown ? " merged fixed side" : ""}" id="c3Real">${pane(0, v)}${pane(1, 1 - v)}<div class="c3-real-fix"><span class="c3-mine blank"></span>${c3ToonHtml(c, 2, r.who)}</div><p class="c3-real-end"${shown ? "" : " hidden"}>${escapeHtml(a.real.end)}</p></div>
-${shown ? "" : `<button class="btn green" id="c3RealMerge" onclick="c3RealMerge(this)">${escapeHtml(a.real.cap.merge)}</button>`}`, true);
+  c3Modal(shown ? "실제 상황" : "", `${c3WhoLine(c, r.who)}<div class="c3-real pad36-stack${shown ? " merged fixed side" : ""}" id="c3Real">${pane(0, v)}${pane(1, 1 - v)}<div class="c3-real-fix"><span class="c3-mine blank"></span>${c3ToonHtml(c, 2, r.who)}</div><p class="c3-real-end"${shown ? "" : " hidden"}>${escapeHtml(a.real.end)}</p></div>
+${shown ? "" : `<button class="btn green pad36-go" id="c3RealMerge" onclick="c3RealMerge(this)">${escapeHtml(a.real.cap.merge)}</button>`}`, "full");
   if (shown) c3RealDone();
 }
 function c3RealPlay(btn) {
@@ -1270,6 +1274,7 @@ function c3RealMerge(btn) {
   if (window.VIEW_ONLY || !c3Cur) return;
   btn.remove();
   const stage = () => document.getElementById("c3Real");
+  stage()?.scrollIntoView({ behavior: "smooth", block: "start" }); // 36-12: 위아래 두 웹툰이 위 칸으로 모이는 것이 보이게
   stage()?.classList.add("merged");
   postTimers.push(setTimeout(() => {
     stage()?.classList.add("fixed");
@@ -1280,7 +1285,8 @@ function c3RealMerge(btn) {
     const end = document.querySelector(".c3-real-end");
     if (!end) return;
     end.hidden = false;
-    requestAnimationFrame(() => requestAnimationFrame(() => stage()?.classList.add("side"))); // 35-5: 합친 웹툰은 왼쪽으로, 글은 오른쪽에 나타남
+    requestAnimationFrame(() => requestAnimationFrame(() => stage()?.classList.add("side"))); // 35-5: 합친 웹툰은 왼쪽으로, 글은 오른쪽에 나타남 (36-12 위아래 배치에서는 글이 웹툰 위에)
+    document.getElementById("c3Modal")?.scrollTo({ top: 0, behavior: "smooth" });
     c3RealDone();
   }, C3_REAL_MERGE_MS + C3_REAL_FIX_MS));
 }
@@ -1326,7 +1332,7 @@ function c3AskEnd() {
 function c3DaModal() {
   const a = c3Cur.c.ai;
   const ch = a.final.map((o, i) => `<button class="choice c3-final" onclick="c3PickFinal(${i})">${escapeHtml(o)}</button>`).join("");
-  c3Modal("다 · 다시 판단하기", `<h3>${escapeHtml(a.daQ)}</h3>${ch}<p class="sub">${escapeHtml(a.daNote)}</p><button class="btn green" id="c3DaGo" disabled onclick="c3DaGo(this)">확인</button>`);
+  c3Modal("다 · 다시 판단하기", `<h3>${escapeHtml(a.daQ)}</h3>${PAD36_PICK}${ch}<p class="sub">${escapeHtml(a.daNote)}</p><button class="btn green" id="c3DaGo" disabled onclick="c3DaGo(this)">확인</button>`);
 }
 function c3PickFinal(i) {
   c3PickFinal.k = i;
@@ -1378,8 +1384,8 @@ const C3_APPLY_OK = 2;
 function c3ApplyHtml(c, k, sent) {
   const w = c.ai.apply;
   return `<div class="s1-chat c3-apply"><div class="s1-chat-head">${escapeHtml(w.from)}</div><div class="s1-log"><div class="s1-msg"><span class="s1-pf">${escapeHtml(w.from.slice(0, 1))}</span><div><div class="s1-nm">${escapeHtml(w.from)}</div><div class="s1-bub">${escapeHtml(w.msg)}</div></div></div></div></div>
-<h3 class="c3-apply-q">${escapeHtml(w.q)}</h3>${w.qs.map((q, i) => `<button class="choice c3-aq${k === i ? " selected" : ""}"${sent ? " disabled" : ""} onclick="c3ApplyPick(${i})">${escapeHtml(q)}</button>${k === i ? `<p class="c3-why">${escapeHtml(w.why[i])}</p>` : ""}`).join("")}
-${sent ? `<p class="notice c3-apply-sent">질문을 보냈습니다. 선생님의 다음 안내를 기다려 주세요.</p>` : `<button class="btn green c3-apply-send" id="c3ApplySend"${k === C3_APPLY_OK ? "" : " disabled"} onclick="c3ApplySend()">이대로 질문하기</button>`}`;
+<h3 class="c3-apply-q">${escapeHtml(w.q)}</h3>${sent ? "" : PAD36_PICK}${w.qs.map((q, i) => `<button class="choice c3-aq${k === i ? " selected" : ""}"${sent ? " disabled" : ""} onclick="c3ApplyPick(${i})">${escapeHtml(q)}</button>${k === i ? `<p class="c3-why">${escapeHtml(w.why[i])}</p>` : ""}`).join("")}
+${sent ? `<p class="notice c3-apply-sent">질문을 보냈습니다. 선생님의 다음 안내를 기다려 주세요.</p>` : `<button class="btn green c3-apply-send pad36-go" id="c3ApplySend"${k === C3_APPLY_OK ? "" : " disabled"} onclick="c3ApplySend()">이대로 질문하기</button>`}`;
 }
 async function c3Apply(code, nick, c) {
   postClearTimers();
@@ -1434,7 +1440,7 @@ function daStancePick(k) {
 // 멈 · 선택지 폼
 function choiceForm(code, nick, caseNo, phase, question, options) {
   const buttons = options.map((o, i) => `<button class="choice" onclick="submitChoice('${code}','${escapeJs(nick)}',${caseNo},'${phase}',${i})">${escapeHtml(o)}</button>`).join("");
-  return `<div class="tag">${phase === "stop" ? "멈 · 멈추고 내 생각 확인하기" : "다 · 다시 판단하기"}</div><h2>${question}</h2>${buttons}`;
+  return `<div class="tag">${phase === "stop" ? "멈 · 멈추고 내 생각 확인하기" : "다 · 다시 판단하기"}</div><h2>${question}</h2>${PAD36_PICK}${buttons}`;
 }
 
 async function submitChoice(code, nick, caseNo, phase, i) {
@@ -1465,7 +1471,7 @@ ${done ? `<p class="notice read-done-wait">선생님을 기다려 주세요.</p>
 <p class="sub">제목을 보고 2개를 선택하세요. 선택한 뒤 실제 자료가 열립니다.</p>
 <div class="resource-grid">${resources}</div>
 <div id="pickCount" class="sub">0 / 2 선택</div>
-<button id="resourceSubmit" class="btn" disabled onclick="submitResources(${ctx})">선택한 2개 확인하기</button>`;
+<button id="resourceSubmit" class="btn pad36-go" disabled onclick="submitResources(${ctx})">선택한 2개 확인하기</button>`;
 }
 
 // 21-11: 자료가 하나씩 화면에 반 넘게 나오면 표시 → 모두 나오면 「다 읽었어요!」가 켜짐
@@ -1613,8 +1619,8 @@ ${finalPost}
 <p class="da-label">추에서 확인한 자료 <span class="da-note">눌러서 다시 볼 수 있어요</span></p>
 ${resourceToggles(c, chu.answer)}
 ${compare}
-<div class="da-choices">${buttons}</div>
-<button id="daDecide" class="btn green da-decide" disabled onclick="if (daPickState && daPickState.pick !== null) submitDaChoice(${ctx}, daPickState.pick)">이대로 결정하기</button>`;
+${PAD36_PICK}<div class="da-choices">${buttons}</div>
+<button id="daDecide" class="btn green da-decide pad36-go" disabled onclick="if (daPickState && daPickState.pick !== null) submitDaChoice(${ctx}, daPickState.pick)">이대로 결정하기</button>`;
 }
 
 // 추에서 고른 자료를 접었다 펼 수 있는 막대로 (처음엔 접힘)

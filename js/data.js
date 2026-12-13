@@ -155,6 +155,8 @@ const feedCommentData = [
       ] },
     { name: "justice_now", text: "CCTV에 납치 장면이 찍혔는데 뭘 더 조사해요. 경찰은 뭐 하나.", likes: 203 },
     { name: "black_cap", text: "검은 옷에 모자까지, 누가 봐도 계획범죄.", likes: 141 },
+    { name: "pink_isnt_proof", text: "목줄 분홍색이라고 다 콩이 거예요? 목줄 끊어져서 사고 났다는 추리는 너무 허술함. CCTV에 사람이 안고 가는 게 찍혔는데.", likes: 122 }, // 요청사항36 36-30
+    { name: "cut_and_run", text: "목줄은 누가 끊고 가져간 걸 수도 있잖아요. 그럼 그게 납치지 뭐예요.", likes: 108 }, // 요청사항36 36-30
     { name: "no_more_lies", text: "목줄 사고라는 사람들 이 영상 보고도 그런 말 나오나.", likes: 96 },
     { name: "alley_watch", text: "검은 승합차 번호판 찾는 분 없나요? 공론화 갑시다.", likes: 55 },
     { name: "breed_talk", text: "콩이 품종 비싸잖아요. 되팔려고 데려간 듯.", likes: 31 }
@@ -167,6 +169,8 @@ const feedCommentData = [
         { own: true, text: "길 찾는 사람이 남의 강아지 쪽만 계속 쳐다봐요? 프로파일러가 괜히 저 장면을 짚은 게 아니에요.", likes: 198 }
       ] },
     { name: "case_closed", text: "전문가도 수상하다는데 더 볼 것도 없네. 납치 확정.", likes: 152 },
+    { name: "weak_logic", text: "분홍 목줄 하나 나왔다고 콩이 목줄이라는 거 너무 허술하지 않나요? 프로파일러가 짚은 남자 행동이 훨씬 말이 됨.", likes: 117 }, // 요청사항36 36-30
+    { name: "think_twice_b", text: "목줄 끊어진 거요? 납치범이 끊고 들고 간 거면 설명 다 되는데요. 그럼 납치 아닌가?", likes: 95 }, // 요청사항36 36-30
     { name: "tip_line", text: "저 남자 정체 아시는 분 제보 좀.", likes: 88 },
     { name: "replay_x3", text: "이 영상 3번 돌려봤는데 볼수록 확신.", likes: 67 },
     { name: "gangfan_01", text: "납치 맞고요, 지아강 사생팬 아니면 업자.", likes: 44 }
@@ -179,6 +183,8 @@ const feedCommentData = [
         { own: true, text: "관련성 모르겠으면 그냥 가만히 계세요. 딱 봐도 절도구만.", likes: 171 }
       ] },
     { name: "our_town", text: "우리 동네도 두 마리 없어졌어요. 같은 납치 수법.", likes: 139 },
+    { name: "color_only", text: "분홍색 목줄이 세상에 콩이 것만 있어요? 목줄 끊어졌다는 추리는 허술하고, 절도범이 데려갔다는 게 훨씬 현실적.", likes: 118 }, // 요청사항36 36-30
+    { name: "thief_pattern", text: "절도범들이 목줄부터 끊고 데려간대요. 누가 끊고 가져간 거면 그게 납치 아닌가요?", likes: 103 }, // 요청사항36 36-30
     { name: "logic_man", text: "순식간에 사라지는 건 목줄 사고가 아니라 사람이 데려간 거죠.", likes: 91 },
     { name: "team_jiagang", text: "지아강은 피해자예요. 욕하는 사람들 진짜 이해 안 됨.", likes: 62 },
     { name: "hurry_police", text: "경찰 수사 왜 이렇게 느린지. 절도범 잡아요.", likes: 40 },
@@ -192,6 +198,8 @@ const feedCommentData = [
         { own: true, text: "근거요? 사생팬 피해 사례 수십 개인데 그거 다 보고 오세요. 뭘 모르면서 토 달지 마요.", likes: 184 }
       ] },
     { name: "fandom_insider", text: "지아강 사생 유명하잖아요. 전에도 집 앞까지 왔었음. 이번엔 콩이 납치까지.", likes: 126 },
+    { name: "pink_everywhere", text: "목줄이 분홍색이라고 다 콩이 거임? 목줄 사고라는 추리 너무 허술하네요. 사생팬이 데려간 게 앞뒤가 맞죠.", likes: 112 }, // 요청사항36 36-30
+    { name: "fan_did_it", text: "사생팬이 목줄 끊고 콩이만 데려갔을 수도 있잖아요. 그럼 그냥 납치죠.", likes: 101 }, // 요청사항36 36-30
     { name: "puzzle_done", text: "검은 옷 남자 = 사생팬. 퍼즐 맞춰졌네.", likes: 97 },
     { name: "bring_back", text: "이런 애들 진짜 처벌해야 함. 콩이 돌려줘.", likes: 70 },
     { name: "most_likely", text: "자작극이니 학대니 하는 사람들, 팬이 범인인 게 제일 말 됨.", likes: 45 }
@@ -205,7 +213,9 @@ const feedCommentData = [
         { own: true, text: "8초면 충분하죠. 보면 다 아는 걸 혼자 모르는 척하네요. 지아강 알바면 그냥 밝히세요.", likes: 237 }
       ] },
     { name: "second_place", text: "우는 것도 연기 같음. 그 와중에 채팅 보고 드라마 홍보하잖아. 자작극 맞네.", likes: 171 },
+    { name: "no_proof_pink", text: "목줄 분홍색이라고 다 콩이 거예요? 목줄 끊어졌다는 추리는 너무 허술해요. 라이브부터 켠 거 보면 그냥 쇼임.", likes: 131 }, // 요청사항36 36-30
     { name: "follower_watch", text: "관종 연예인 패턴 그대로. 실종 라이브 한 번에 시청자 50만.", likes: 119 },
+    { name: "actor_mode", text: "지아강이 콩이를 얼마나 아끼는데요. 없어진 척하는 거라도 콩이는 어디서 잘 있을 거예요. 괜히 배우겠어요? 다 연기임. 연예인 걱정은 하는 거 아니래요 ㅋㅋ", likes: 112 }, // 요청사항36 36-30
     { name: "real_owner", text: "진짜 잃어버린 사람이면 카메라 앞에 앉아 있지 않죠.", likes: 83 },
     { name: "hidden_dog", text: "콩이 어디 맡겨놓고 쇼하는 거 같음.", likes: 56 },
     { name: "sure_now", text: "이 영상 보고 자작극 확신.", likes: 34 }
@@ -218,7 +228,9 @@ const feedCommentData = [
         { own: true, text: "별개? 사람 됨됨이가 별개로 바뀌나요 ㅋㅋ 순진한 척 그만하세요. 팬이면 팬이라고 말을 해.", likes: 205 }
       ] },
     { name: "face_reader", text: "우는 척하는 것 좀 보세요. 눈물 한 방울 안 나오는데. 자작극 티 남.", likes: 148 },
+    { name: "leash_theory_x", text: "분홍 목줄 하나로 콩이 목줄이라고 단정하는 거 허술하지 않음? 목줄 사고 얘기는 다 지어낸 듯. 뒷광고 때처럼 이번에도 꾸민 거죠.", likes: 121 }, // 요청사항36 36-30
     { name: "timeline_kr", text: "실종 발표 전날 광고 계약 소식 있었던 거 아시죠?", likes: 103 },
+    { name: "drama_queen_k", text: "콩이 걱정 안 해도 돼요. 지아강이 콩이 엄청 아끼잖아요. 없어진 척해도 어디 안전한 데 맡겨 놨을걸요? 배우가 괜히 배우겠어요. 다 연기예요. 연예인 걱정이 제일 쓸데없대요.", likes: 98 }, // 요청사항36 36-30
     { name: "simple_logic", text: "거짓말 전력 있는 사람 = 이번도 거짓말. 간단함.", likes: 77 },
     { name: "goods_alert", text: "콩이 이름으로 굿즈 나오면 확정이에요.", likes: 41 }
   ],
@@ -231,6 +243,8 @@ const feedCommentData = [
       ] },
     { name: "that_smile", text: "저 웃음 보고 다 알았음. 자작극 100%.", likes: 177 },
     { name: "release_date", text: "새 작품 나오는 시기랑 실종 시기 딱 맞네요. 우연 아니죠.", likes: 124 },
+    { name: "same_color_lol", text: "목줄 색 같다고 콩이 거라는 건 너무 허술함 ㅋㅋ 목줄 끊어졌다는 말보다 시사회 가서 웃은 게 더 확실한 증거죠.", likes: 109 }, // 요청사항36 36-30
+    { name: "acting_101", text: "웃는 거 보면 몰라요? 콩이 그렇게 아끼는 사람이 진짜 잃어버렸으면 저럴 리가요. 콩이는 어딘가에 잘 있을 거예요. 괜히 배우겠어요? 우는 것도 다 연기죠. 연예인 걱정은 하는 거 아니라잖아요.", likes: 95 }, // 요청사항36 36-30
     { name: "marketing_101", text: "홍보 효과 톡톡히 봤네. 콩이가 마케팅 도구임.", likes: 88 },
     { name: "no_pets_for_u", text: "저런 사람이 강아지 키우면 안 됨.", likes: 52 },
     { name: "watch_first", text: "시청자 줄어서 우울했다며? 실종 뒤로 시청자 폭발함. 이 영상 먼저 보세요.", likes: 30 }
@@ -243,6 +257,8 @@ const feedCommentData = [
         { own: true, text: "직접 상담해야만 아나요? 전문가가 패턴을 말하는 건데 그거 하나 이해 못 하면서 반박하지 마세요. 읽고 또 읽으세요.", likes: 188 }
       ] },
     { name: "textbook_case", text: "관심받으려고 반려견 이용하는 자작극 심리, 교과서적 사례라네요.", likes: 142 },
+    { name: "evidence_pls", text: "목줄이 분홍색이라고 콩이 거라는 건 허술한 추리예요. 목줄 끊어진 사고라는 쪽은 근거가 하나도 없음. 전문가가 말한 자작극 심리가 훨씬 설득력 있어요.", likes: 118 }, // 요청사항36 36-30
+    { name: "dont_worry_k", text: "지아강이 콩이를 얼마나 끼고 사는데요. 없어진 척하는 거라도 콩이는 어디서 잘 쉬고 있을 거예요. 괜히 배우겠어요? 다 연기예요. 연예인 걱정은 하는 거 아니래요.", likes: 103 }, // 요청사항36 36-30
     { name: "all_fits", text: "전문가 설명 듣고 나니 모든 퍼즐이 맞음.", likes: 95 },
     { name: "media_play", text: "언론플레이 수법 다 나왔네요. 지아강 팬들 정신 차려요.", likes: 68 },
     { name: "miracle_soon", text: "콩이 몇 주 뒤에 '기적적으로' 돌아올 듯 ㅋㅋ", likes: 47 }
@@ -256,6 +272,7 @@ const feedCommentData = [
       ] },
     { name: "crying_now", text: "저 상처 보고 울었어요. 학대당한 콩이가 얼마나 아팠을까.", likes: 192 },
     { name: "cover_up", text: "학대하다 들킬까 봐 실종으로 꾸민 거죠. 뻔함.", likes: 138 },
+    { name: "pink_not_enough", text: "분홍 목줄이면 다 콩이 거예요? 목줄 끊어져서 잃어버렸다는 추리 너무 허술해요. 상처 사진 보면 왜 도망쳤는지 답 나오는데.", likes: 117 }, // 요청사항36 36-30
     { name: "two_faced", text: "지아강 방송에서만 다정한 척. 역겨움.", likes: 97 },
     { name: "animal_rights", text: "동물보호단체 신고 들어갔다네요. 당연함.", likes: 61 },
     { name: "look_again", text: "목줄 사고라는 사람들 상처 사진 보고 말하세요.", likes: 36 }
@@ -269,6 +286,7 @@ const feedCommentData = [
       ] },
     { name: "half_speed", text: "발버둥 장면 0.5배속으로 보세요. 겁먹은 게 보임. 학대 맞음.", likes: 160 },
     { name: "eyes_tell", text: "저 눈빛… 학대당한 강아지 눈빛 맞아요.", likes: 112 },
+    { name: "leash_doubt", text: "목줄 분홍색이라고 콩이 거라고요? 목줄 사고 추리는 너무 허술함. 콩이가 지아강 손 피하는 거 보면 스스로 도망친 거죠.", likes: 96 }, // 요청사항36 36-30
     { name: "after_live", text: "라이브 끝나고 무슨 일 있었을지 상상도 하기 싫음.", likes: 79 },
     { name: "never_return", text: "이런 사람한테 콩이 돌려주면 안 됨.", likes: 49 }
   ],
@@ -281,6 +299,7 @@ const feedCommentData = [
       ] },
     { name: "neighbor_knows", text: "옆집 사람이 제일 잘 알죠. 학대는 이웃 증언이 다 말해줌.", likes: 155 },
     { name: "night_sound", text: "얼굴 가리고 증언할 정도면 진짜 심했던 거임. 소름.", likes: 108 },
+    { name: "not_that_leash", text: "목줄이 분홍색이라고 다 콩이 목줄은 아니잖아요. 목줄 끊어졌다는 건 허술한 추리고, 이웃 증언처럼 막 대하니까 도망간 거예요.", likes: 91 }, // 요청사항36 36-30
     { name: "thank_you_sir", text: "이웃분 용기 내주셔서 감사. 콩이 진실 밝혀주세요.", likes: 74 },
     { name: "out_now", text: "이러고도 피해자 코스프레. 지아강 퇴출.", likes: 50 },
     { name: "still_doubt", text: "납치 영상 올린 사람들 이거 보고도 할 말 있나.", likes: 28 }
@@ -295,6 +314,7 @@ const feedCommentData = [
       ] },
     { name: "trust_cctv", text: "CCTV는 거짓말 안 함. 시간까지 찍혀 있잖아요. 학대 증거임.", likes: 149 },
     { name: "sum_it_up", text: "학대 의혹 나오고 바로 병원행. 앞뒤가 다 맞네.", likes: 101 },
+    { name: "think_leash", text: "분홍 목줄 하나 보고 목줄 사고라니 너무 허술하네요. 동물병원 CCTV까지 나왔는데 학대 쪽이 더 말이 되죠.", likes: 88 }, // 요청사항36 36-30
     { name: "apology_now", text: "지아강 공식 사과하고 콩이 상태부터 밝혀라.", likes: 72 },
     { name: "final_blow", text: "이 영상이 결정타. 다른 영상은 볼 필요 없음.", likes: 43 }
   ]
@@ -366,7 +386,7 @@ const cases = [
     tvImg: "./media/case2/intro.webp", // 요청사항20 20-12: 메인 화면 소개 = 그림 + 위쪽 한 줄 (예전 이름표 「제로 음료, 정말 건강에 좋을까?」는 뺌)
     tvLine: ["SNS", "제로 음료, 정말 건강에 좋을까?"],
     stopQ: "멈추고, 지금 내 생각을 확인해 보세요. 제로 음료에 대해 어떻게 생각하고 있나요?",
-    stop: ["제로 음료는 건강에 좋은 것 같다.", "꼭 건강에 좋다고 할 수는 없을 것 같다."],
+    stop: ["제로 음료가 건강에 나쁠 건 없을 것 같다.", "꼭 건강에 좋다고 할 수는 없을 것 같다."], // 요청사항36 36-29: 첫 선택지를 부드럽게
     // Rev.1 · 멈 → 고른 답 방향의 내 게시글 올리기 → 댓글 4개(마지막 = 반대 의견, 굵게) → 무시하기 / 추! (student.js postStop)
     post: {
       img: "./media/case2/post-cup.webp",
@@ -436,6 +456,16 @@ const cases = [
         f: { a: ["./media/case3/toon-f-a.webp"], b: ["./media/case3/toon-f-b.webp"], fix: ["./media/case3/toon-f-fix.webp"] }
       },
       toonWait: "웹툰 준비 중",
+      // 요청사항36 36-12: 그림 속 인물 위 이름표 「나」 「그 애」 자리 ([m 남학생 · f 여학생, 가로 %, 세로 %], 그림을 보고 잰 머리 위치). 머리가 그려지지 않은 칸(여학생 이야기 3~5칸의 남학생 등)은 이름표 없음
+      toonTags: {
+        "toon-f-a": [["f", 35, 6], ["m", 63, 4], ["f", 32, 23], ["m", 68, 20], ["f", 34, 38], ["f", 34, 61], ["f", 50, 84]],
+        "toon-f-b": [["f", 35, 6], ["m", 64, 4], ["f", 32, 23], ["m", 68, 20], ["f", 33, 38], ["f", 34, 61], ["f", 50, 84]],
+        "toon-f-fix": [["f", 36, 6], ["m", 64, 5], ["f", 33, 23], ["m", 69, 20], ["f", 34, 38], ["f", 35, 61], ["f", 51, 84]],
+        "toon-m-a": [["m", 41, 3], ["f", 81, 3], ["m", 17, 25], ["f", 58, 25], ["m", 39, 40], ["m", 30, 59], ["f", 70, 60], ["m", 50, 79.5]],
+        "toon-m-b": [["m", 38, 3], ["f", 81, 3], ["m", 16, 25], ["f", 58, 25], ["m", 40, 40], ["m", 30, 59], ["f", 71, 60], ["m", 48, 79.5]],
+        "toon-m-fix": [["m", 41, 3], ["f", 80, 3], ["m", 17, 25], ["f", 59, 25], ["m", 39, 41], ["m", 31, 59], ["f", 69, 60], ["m", 50, 79.5]]
+      },
+      toonWho: { f: "여학생이 나, 남학생이 그 애예요.", m: "남학생이 나, 여학생이 그 애예요." },
       // 15-7 주인공 고르는 창 (버튼 그림 = 그 웹툰 마지막 칸의 주인공 얼굴)
       who: { title: "누구의 이야기로 볼까요?", sub: "이야기는 같아요. 보고 싶은 쪽을 골라요.", m: "남학생 이야기", f: "여학생 이야기" },
       sides: ["나를 좋아하는 것 같아! 💗", "나를 별로 안 좋아하는 것 같아… 😟"],

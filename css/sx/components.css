@@ -1,0 +1,126 @@
+/* 콩이 실종 사건 웹앱 · 디자인 시스템 · 부품 (Atoms · Molecules · Organisms)
+   kit 순서. 시안에서 쓰는 부품만 둠. tokens.css 의 값만 씀
+   모양 규칙 (kit): 왼쪽 위 · 오른쪽 아래 모서리를 45도로 깎음 · 상태는 기본, 올림(hover), 누름, 쓸 수 없음 · 크기는 둘 (기본 = 큰 것, is-sm = 작은 것)
+   색은 tone-accent / tone-danger / tone-magenta / tone-green / tone-quiet 로 바꿈 */
+
+/* ===== 0. 깎은 틀 (아래 부품의 공통 바탕)
+   --cut = 깎는 크기, --bw = 선 굵기, --fill = 안쪽 색. 선은 ::before, 안쪽은 ::after ===== */
+.ds-btn, .ds-field-box, .ds-choice, .ds-tag, .ds-chip, .ds-toggle, .ds-switcher, .ds-toast {
+  --cut: var(--cut-s); --bw: var(--bw-1); --fill: var(--c-panel-2); --line: var(--tone); --glow: transparent;
+  --a: calc(var(--cut) - var(--bw) * .414);
+  position: relative; isolation: isolate; box-sizing: border-box; }
+.ds-btn::before, .ds-field-box::before, .ds-choice::before, .ds-tag::before, .ds-chip::before, .ds-toggle::before, .ds-switcher::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--line); pointer-events: none;
+  clip-path: polygon(evenodd, var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut), var(--cut) 0,
+    calc(var(--bw) + var(--a)) var(--bw), calc(100% - var(--bw)) var(--bw), calc(100% - var(--bw)) calc(100% - var(--bw) - var(--a)),
+    calc(100% - var(--bw) - var(--a)) calc(100% - var(--bw)), var(--bw) calc(100% - var(--bw)), var(--bw) calc(var(--bw) + var(--a)), calc(var(--bw) + var(--a)) var(--bw)); }
+.ds-btn::after, .ds-field-box::after, .ds-choice::after, .ds-tag::after, .ds-chip::after, .ds-toggle::after, .ds-switcher::after {
+  content: ""; position: absolute; inset: 0; z-index: -2; background: var(--fill); pointer-events: none; box-shadow: inset 0 0 var(--glow-far) var(--glow);  /* 빛 번짐은 테두리 안쪽에만 (글자에는 안 걸림) */
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); }
+
+/* ===== Atoms · Buttons =====
+   종류: 기본(선) · is-fill(채움) · is-line(밑줄) · is-text(글자만) / 크기: 기본 = --h-lg, is-sm = --h-sm */
+.ds-btn { --glow: color-mix(in srgb, var(--tone) 40%, transparent); display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-sm); min-height: var(--h-lg); padding: 0 var(--sp-xl);
+  border: 0; background: none; cursor: pointer; font: 700 var(--t-btn1)/1 var(--f-body); letter-spacing: var(--ls-btn); color: var(--c-text); white-space: nowrap;
+  transition: filter var(--t-fast); }
+.ds-btn.is-sm { --cut: calc(var(--cut-s) * .7); min-height: var(--h-sm); padding: 0 var(--sp-lg); font-size: var(--t-btn2); }
+.ds-btn.is-fill { --fill: var(--tone); color: var(--c-ink); }
+.ds-btn.is-line, .ds-btn.is-text { --line: transparent; --fill: transparent; --glow: transparent; color: var(--tone); padding: 0 var(--sp-xs); }
+.ds-btn.is-line { background: linear-gradient(var(--tone), var(--tone)) left bottom / 100% var(--bw) no-repeat; }
+.ds-btn:hover { filter: brightness(1.2); }
+.ds-btn:active { filter: brightness(.85); }
+.ds-btn:focus-visible { outline: var(--bw-2) solid var(--c-accent); outline-offset: var(--sp-xs); }
+.ds-btn:disabled { --line: var(--c-line-dim); --fill: var(--c-panel); --glow: transparent; color: var(--c-text-off); cursor: default; filter: none; }
+
+/* ===== Atoms · Dropdown · Text fields =====
+   제목(필수는 *) · 칸 · 도움말 순서. 상태: 기본, 올림, 입력 중(focus), 틀림(is-wrong), 쓸 수 없음 */
+.ds-field { display: grid; gap: var(--sp-xs); font-family: var(--f-body); color: var(--c-text); }
+.ds-field > label { font: 700 var(--t-sub2)/var(--lh-head) var(--f-body); }
+.ds-field > label > em { font-style: normal; color: var(--c-danger); margin-left: var(--sp-xxs); }
+.ds-field > small { font: 600 var(--t-caption)/var(--lh-body) var(--f-body); color: var(--c-text-sub); }
+.ds-field-box { --tone: var(--c-line-dim); --fill: var(--c-bg); display: flex; align-items: center; min-height: var(--h-lg); }
+.ds-field.is-sm .ds-field-box { --cut: calc(var(--cut-s) * .7); min-height: var(--h-sm); }
+.ds-field-box > input, .ds-field-box > textarea, .ds-field-box > select { flex: 1; min-width: 0; align-self: stretch; padding: var(--sp-sm) var(--sp-lg); border: 0; outline: 0; background: none; resize: none;
+  font: 700 var(--t-body1)/var(--lh-body) var(--f-body); color: var(--c-text); appearance: none; }
+.ds-field-box > select { padding-right: var(--sp-3xl); cursor: pointer; }
+.ds-field-box > select option { background: var(--c-panel); }
+.ds-field-box.is-select > i {  /* 드롭다운 화살표 */ position: absolute; right: var(--sp-lg); top: 50%; width: var(--sp-sm); height: var(--sp-sm); border: solid var(--tone); border-width: 0 var(--bw-2) var(--bw-2) 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+.ds-field-box ::placeholder { color: var(--c-text-sub); font-weight: 500; }
+.ds-field-box:hover { --fill: var(--c-panel); }
+.ds-field-box:focus-within { --tone: var(--c-line); --glow: color-mix(in srgb, var(--c-line) 45%, transparent); }
+.ds-field.is-wrong .ds-field-box { --tone: var(--c-danger); }
+.ds-field.is-wrong > small { color: var(--c-danger); }
+.ds-field.is-off, .ds-field.is-off > small { color: var(--c-text-off); } .ds-field.is-off .ds-field-box { --tone: var(--c-line-dim); --fill: var(--c-panel); }
+.ds-field.is-off input, .ds-field.is-off select, .ds-field.is-off textarea { color: var(--c-text-off); cursor: default; }
+
+/* ===== Atoms · Radio buttons (선택지 하나 고르기) =====
+   왼쪽 마름모 표시 + 글. 고른 것은 is-on */
+.ds-choice { --tone: var(--c-line-dim); --fill: var(--c-panel); display: flex; align-items: center; gap: var(--sp-md); width: 100%; min-height: var(--h-lg); padding: var(--sp-md) var(--sp-lg);
+  border: 0; background: none; text-align: left; cursor: pointer; font: 700 var(--t-body1)/var(--lh-head) var(--f-body); color: var(--c-text); }
+.ds-choice > i { flex: none; width: var(--sp-lg); height: var(--sp-lg); border: var(--bw-2) solid var(--tone); transform: rotate(45deg) scale(.8); }
+.ds-choice:hover { --fill: var(--c-panel-2); }
+.ds-choice.is-on { --tone: var(--c-line); --fill: var(--c-panel-2); --glow: color-mix(in srgb, var(--c-line) 45%, transparent); }
+.ds-choice.is-on > i { background: var(--c-line); box-shadow: inset 0 0 0 var(--bw-2) var(--c-panel-2); }
+.ds-choice:disabled { --fill: transparent; color: var(--c-text-off); cursor: default; } .ds-choice:disabled > i { border-color: var(--c-line-dim); }
+
+/* ===== Atoms · Sliders =====
+   가는 막대 + 깎은 손잡이. --v 로 채운 비율 (0~100) */
+.ds-range { --v: 50; width: 100%; height: var(--h-sm); margin: 0; background: none; appearance: none; cursor: pointer; }
+.ds-range::-webkit-slider-runnable-track { height: var(--bw-2); background: linear-gradient(90deg, var(--tone) calc(var(--v) * 1%), var(--c-line-dim) 0); }
+.ds-range::-moz-range-track { height: var(--bw-2); background: linear-gradient(90deg, var(--tone) calc(var(--v) * 1%), var(--c-line-dim) 0); }
+.ds-range::-webkit-slider-thumb { appearance: none; width: var(--sp-xl); height: var(--sp-xl); margin-top: calc((var(--bw-2) - var(--sp-xl)) / 2); border: 0; background: var(--c-core);
+  clip-path: polygon(30% 0, 100% 0, 100% 70%, 70% 100%, 0 100%, 0 30%); box-shadow: 0 0 var(--glow-far) var(--tone); }
+.ds-range::-moz-range-thumb { width: var(--sp-xl); height: var(--sp-xl); border: 0; border-radius: 0; background: var(--c-core); clip-path: polygon(30% 0, 100% 0, 100% 70%, 70% 100%, 0 100%, 0 30%); }
+.ds-range:disabled { --tone: var(--c-line-dim); cursor: not-allowed; opacity: .5; }
+
+/* ===== Atoms · Tag =====
+   옅은 채움 + 같은 색 선. is-fill = 진하게 채움 / 크기 둘. .ds-chip 은 예전 이름 */
+.ds-tag, .ds-chip { --cut: var(--cut-xs); --fill: color-mix(in srgb, var(--tone) 16%, var(--c-bg)); display: inline-flex; align-items: center; gap: var(--sp-xs);
+  height: 2em; padding: 0 .8em; font: 700 var(--t-body2)/1 var(--f-body); color: var(--tone); white-space: nowrap; }  /* 높이는 글자 크기에 맞춤 */
+.ds-tag.is-sm, .ds-chip.is-sm { font-size: var(--t-caption); }
+.ds-tag.is-fill, .ds-chip.is-fill { --fill: var(--tone); color: var(--c-ink); }
+
+/* ===== Atoms · Toggles =====
+   깎은 막대 + 육각 손잡이. 켜짐 = is-on (손잡이 오른쪽, 채움) */
+.ds-toggle { --cut: var(--cut-xs); --tone: var(--c-line-dim); --fill: var(--c-bg); flex: none; width: calc(var(--h-sm) * 1.6); height: calc(var(--h-sm) * .8); padding: 0; border: 0; background: none; cursor: pointer; }
+.ds-toggle > i { position: absolute; top: 50%; left: var(--sp-xs); width: calc(var(--h-sm) * .5); aspect-ratio: .87; transform: translateY(-50%); background: var(--tone);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); transition: left var(--t-fast); }
+.ds-toggle.is-on { --tone: var(--c-line); --fill: color-mix(in srgb, var(--c-line) 18%, var(--c-bg)); }
+.ds-toggle.is-on > i { left: calc(100% - var(--sp-xs) - var(--h-sm) * .5); background: var(--c-core); filter: drop-shadow(0 0 var(--glow-near) var(--c-line)); }
+.ds-toggle:disabled { opacity: .45; cursor: default; }
+
+/* ===== Molecules · Content switcher (화면 바꾸기 탭) =====
+   한 묶음 틀 안에 칸을 나란히, 칸 사이는 세로선. 고른 칸은 is-on (채움) */
+.ds-switcher { --tone: var(--c-line-dim); --fill: var(--c-panel); display: inline-flex; padding: var(--bw); }
+.ds-switcher > button { min-height: var(--h-sm); padding: 0 var(--sp-xl); border: 0; background: none; cursor: pointer; font: 700 var(--t-btn1)/1 var(--f-body); color: var(--c-text-sub); white-space: nowrap; }
+.ds-switcher > button + button { box-shadow: inset var(--bw) 0 0 var(--c-line-dim); }
+.ds-switcher > button:hover { color: var(--c-text); background: var(--c-panel-2); }
+.ds-switcher > button.is-on { background: var(--c-line); color: var(--c-ink); box-shadow: none; }
+.ds-switcher > button:first-child { clip-path: polygon(0 0, 100% 0, 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+.ds-switcher > button:disabled { color: var(--c-text-off); cursor: default; background: none; }
+.ds-switcher::before, .ds-switcher::after { clip-path: polygon(evenodd, 0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 0,
+    var(--bw) var(--bw), calc(100% - var(--bw) - var(--a)) var(--bw), calc(100% - var(--bw)) calc(var(--bw) + var(--a)), calc(100% - var(--bw)) calc(100% - var(--bw)), calc(var(--bw) + var(--a)) calc(100% - var(--bw)), var(--bw) calc(100% - var(--bw) - var(--a)), var(--bw) var(--bw)); }
+.ds-switcher::after { clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+.ds-switcher > button:last-child { clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); }
+
+/* ===== Organisms · Navigation bar (웹앱 맨 위 바) ===== */
+.ds-bar { position: absolute; left: 0; right: 0; top: 0; height: var(--h-lg); display: flex; align-items: center; gap: var(--sp-sm); padding: 0 var(--sp-lg); z-index: 5;
+  background: var(--c-panel); border-bottom: var(--bw-1) solid var(--c-line-dim); font: 700 var(--t-body2)/1 var(--f-body); color: var(--c-text); white-space: nowrap; }
+.ds-bar::after { content: ""; position: absolute; left: 50%; bottom: calc(var(--bw-1) * -1); width: 30%; height: var(--bw-2); transform: translateX(-50%); background: var(--tone);   /* kit 의 아래 가운데 띠 */
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--bw-2)) 100%, var(--bw-2) 100%); }
+.ds-bar .ds-push { margin-left: auto; }
+
+/* ===== Organisms · Toast message =====
+   네모 카드 + 왼쪽 색 막대 + 왼쪽 깎은 괄호선 · 제목 아래 가는 선 · 오른쪽 위 닫기 */
+.ds-toast { display: grid; grid-template-columns: auto 1fr auto; column-gap: var(--sp-md); row-gap: var(--sp-xs); width: min(100%, calc(var(--u) * 520));
+  padding: var(--sp-md) var(--sp-lg) var(--sp-md) calc(var(--sp-lg) + var(--sp-xs)); margin-left: var(--sp-sm);
+  background: linear-gradient(var(--tone), var(--tone)) left / var(--sp-xs) 100% no-repeat, color-mix(in srgb, var(--tone) 14%, var(--c-panel));
+  font: 600 var(--t-body2)/var(--lh-body) var(--f-body); color: var(--c-text-sub); }
+.ds-toast::before { content: ""; position: absolute; left: calc(var(--sp-sm) * -1); top: calc(var(--sp-xs) * -1); bottom: calc(var(--sp-xs) * -1); width: var(--sp-xl); background: var(--c-text-sub);   /* 왼쪽 깎은 괄호선 */
+  --c: var(--sp-sm); --t: var(--bw-1);
+  clip-path: polygon(100% 0, var(--c) 0, 0 var(--c), 0 calc(100% - var(--c)), var(--c) 100%, 100% 100%, 100% calc(100% - var(--t)), calc(var(--c) + var(--t) * .6) calc(100% - var(--t)),
+    var(--t) calc(100% - var(--c) - var(--t) * .4), var(--t) calc(var(--c) + var(--t) * .4), calc(var(--c) + var(--t) * .6) var(--t), 100% var(--t)); }
+.ds-toast > b { grid-column: 1 / 3; padding-bottom: var(--sp-xs); border-bottom: var(--bw-1) solid var(--tone); font: 700 var(--t-sub2)/var(--lh-head) var(--f-body); color: var(--c-text); }
+.ds-toast > button { grid-column: 3; grid-row: 1; align-self: start; padding: 0; border: 0; background: none; cursor: pointer; font: 400 var(--t-sub1)/1 var(--f-body); color: var(--c-text-sub); }
+.ds-toast > i { grid-column: 1; grid-row: 2; width: 1.2em; text-align: center; font-style: normal; font-weight: 900; color: var(--tone); }
+.ds-toast > p { grid-column: 2 / 4; grid-row: 2; margin: 0; }

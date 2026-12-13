@@ -201,6 +201,7 @@ async function feedLobby(mode = "act1", code = null, nick = null, opts = {}) {
     ${act2WarnBand(mode)}
   </div>
   <div class="kongi-intro">
+    ${opts.pick ? `<p class="pad36-sync">모두 같은 때에 수사를 시작해요. 모든 탐정이 확정하면 영상이 열려요.</p>` : ""} <!-- 요청사항36 36-26 -->
     <span class="tag">${act1 ? "ACTIVITY 1 · 1차 수사" : "ACTIVITY 2 · 재수사"}</span>
     <h1>${act1 ? "콩이에게 무슨 일이 있었는지 수사하라!" : "멈.추.다로 콩이 사건을 다시 수사하라!"}</h1>
     <p>${opts.pick ? "먼저 <b>첫 번째로 볼 영상 1개</b>를 고르세요." : act1 ? "16개의 영상 중 사건 해결에 도움이 될 것 같은 자료를 직접 골라 확인하세요. <b>4개의 자료만 확인할 수 있습니다.</b>" : "1차 수사 때의 판단을 떠올리고, 이번에는 놓친 정보와 다른 가능성을 의식적으로 찾아보세요."}</p>
@@ -364,7 +365,7 @@ async function feedWatch(i, mode = "act1", code = null, nick = null) {
   const backTo = algo ? "" : review ? `feedReview(${ctx})` : locked ? `feedJudgment(${ctx})` : act1 ? "act1LogoNotice()" : `feedLobby('${mode}',${ctx})`;
 
   const counter = act1 || algo ? `확인 ${viewed.length} / 4` : "";
-  const algoSet = algo && !algoOff ? `<button class="kv-me" onclick="algoSettings('mypage',${ctx})">${ICON_ME}<span>내 페이지</span></button>` : ""; // 요청사항4 57번 · 스틸컷 ① 내 페이지
+  const algoSet = algo && !algoOff ? `<button class="kv-me pad36-go" onclick="algoSettings('mypage',${ctx})">${ICON_ME}<span>내 페이지</span></button>` : ""; // 요청사항4 57번 · 스틸컷 ① 내 페이지
   // 재수사: 로고 옆 "전체 영상 목록" 버튼 (로고가 목록으로 가는 버튼인지 모르는 학생용) · 본 영상 수를 함께 표시
   const mineBtn = act1 ? "" : await mineButton(mode, code, nick);
   const allBtn = review ? `<button class="kv-all" onclick="feedReview(${ctx})">◀ 내가 본 영상 목록</button>` : act1 || algo ? "" : `<button class="kv-all" onclick="feedLobby('${mode}',${ctx})">◀ 전체 영상 목록 · 본 영상 <b>${seenCount(viewed, viewed2)}</b>/${feedItems.length}</button>`;
@@ -377,7 +378,7 @@ async function feedWatch(i, mode = "act1", code = null, nick = null) {
       : `<div class="image-video"><img src="${item.img}" alt="${escapeHtml(item.title)}"><span class="fake-play overlay">▶</span></div>`;
 
   const limitBanner = locked
-    ? `<div class="limit-banner only-btn"><button class="btn green${act1Glow(code, nick) ? " glow-in" : ""}" onclick="feedJudgment(${ctx})">수사 결과 입력 →</button></div>` // 요청사항7 7-14 · 17-11 작성 → 입력 · 19-29: 4번째 영상이 끝나면 테두리 반짝임 (누를 때까지)
+    ? `<div class="limit-banner only-btn"><button class="btn green pad36-go${act1Glow(code, nick) ? " glow-in" : ""}" onclick="feedJudgment(${ctx})">수사 결과 입력 →</button></div>` // 요청사항7 7-14 · 17-11 작성 → 입력 · 19-29: 4번째 영상이 끝나면 테두리 반짝임 (누를 때까지)
     : review ? reviewBackBanner(ctx) : "";
 
   const commentList = comments
@@ -434,7 +435,7 @@ async function feedWatch(i, mode = "act1", code = null, nick = null) {
     video?.addEventListener("ended", () => onWatchEnded(i, mode, code, nick), { once: true });
     // 요청사항10 10-7 (2026-11-11): 영상 화면이 열리면 바로 재생 (알고리즘 설정 때 뒤에 깔린 영상 · 보조 화면의 보기 전용 복제는 제외)
     // 브라우저가 소리 나는 자동 재생을 막으면 지금처럼 재생 버튼을 눌러 시작함
-    if (video && !algo && !window.VIEW_ONLY) video.play().catch(() => {});
+    if (video && !algo && !window.VIEW_ONLY) act1 && code && viewed.length === 1 && padSimNeed(code, nick) ? padSim(video, code, nick) : video.play().catch(() => {}); // 요청사항36 36-9: 첫 영상은 시범 뒤에 재생
     // 요청사항19 19-29: 4번째 영상 뒤 창(10-8 「다른 곳을 누르면 그때 창」 포함)은 없앰 → 끝나면 오른쪽 위 「수사 결과 입력」 테두리 반짝임
   }
 }
@@ -529,7 +530,7 @@ async function algoSettings(step, code = null, nick = null) {
     ? `<div class="kv-modal" role="dialog" aria-modal="true"><div class="kv-dialog">
   <h2>기록 일시중지</h2>
   <p>기록을 일시중지하면 내가 본 영상과 상관없이 모든 영상이 추천됩니다.</p>
-  <div class="kv-dialog-actions"><button class="kv-dialog-btn" ${go("control")}>취소</button><button class="kv-dialog-btn primary" onclick="algoTurnOff(${ctx})">일시중지</button></div>
+  <div class="kv-dialog-actions"><button class="kv-dialog-btn" ${go("control")}>취소</button><button class="kv-dialog-btn primary pad36-go" onclick="algoTurnOff(${ctx})">일시중지</button></div>
 </div></div>`
     : "";
   app.innerHTML = `<div class="kongi-app">
@@ -755,12 +756,12 @@ async function feedJudgment(code, nick, round = 1, opts = {}) {
 
   if (done && !edit) {
     app.innerHTML = `<div class="activity-shell">
+  ${round === 1 ? `<h1 class="pad36-card">단서카드 3쪽을 작성하세요</h1><button class="btn green pad36-ref" onclick="feedReview(${ctx})">내가 본 영상과 댓글 참고하기</button>` : ""} <!-- 요청사항36 36-11 -->
   <span class="tag">${round === 1 ? "ACTIVITY 1 · COMPLETE" : "ACTIVITY 2 · 재수사 결과"}</span>
   <h1>${round === 1 ? "1차 수사 결과가 제출되었습니다." : "2차 판단이 제출되었습니다."}</h1>
   ${round === 2 ? `<div class="answer"><b>1차 판단</b><br>${verdictLine(first)}</div>` : ""}
   <div class="answer verdict-answer"><b>${round === 1 ? "나의 판단" : "2차 판단"}</b><br>${verdictLine(done)}</div>
   ${round === 2 ? `<div class="answer"><b>재수사를 마친 지금, 내 생각은</b><br>${escapeHtml(reflect2Text(reflect))}</div>` : ""}
-  ${round === 1 ? `<div class="guide-box big solid">단서카드 3쪽에 최종 의견과 그 근거를 작성해요.</div><div class="review-row"><button class="btn green review-btn small" onclick="feedReview(${ctx})">내가 본 영상 및 댓글 다시 보기</button><span class="review-hint">◀ 단서카드에 작성할 내용이 기억나지 않는다면 다시 확인하기!</span></div>` : ""} <!-- 요청사항17 17-14 -->
   <p class="waiting">🔒 선생님의 다음 지시를 기다려 주세요.</p>
 </div>`;
     if (code) subscribeStudent(code, nick);
@@ -777,20 +778,22 @@ async function feedJudgment(code, nick, round = 1, opts = {}) {
     .map((o, i) => `<button class="choice verdict-choice${i === verdictOptions.length ? " hold" : ""}${prev && prev.choice === i ? " selected" : ""}" id="vc${i}" onclick="pickVerdict(${i})"><span class="vc-name">${escapeHtml(o)}</span>${verdictNotes[i] ? `<small class="vc-note">${escapeHtml(verdictNotes[i])}</small>` : ""}</button>`) // 10-9: 선택지 옆 작은 설명
     .join("");
 
-  app.innerHTML = `<div class="activity-shell${round === 2 ? " act2-input" : ""}">
+  app.innerHTML = `<div class="activity-shell pad36-judge${round === 2 ? " act2-input" : ""}">
   <span class="tag">${round === 1 ? "1차 수사 종료" : "ACTIVITY 2 · 재수사 결과"}</span>
   <h1>${round === 1 ? "확인할 수 있는 자료를 모두 확인했습니다." : "재수사 결과를 바탕으로 다시 판단해 보세요."}</h1>
   ${round === 1
     ? `<p class="sub">방금 확인한 ${viewed.length}개의 자료를 바탕으로 <b>나의 추리 결과를 고르고, 얼마나 확신하는지 표시하세요.</b></p><div class="review-row"><button class="btn green review-btn small" onclick="feedJudgmentReview(${ctx})">내가 본 영상 및 댓글 다시 보기</button><span class="review-hint">◀ 기억나지 않는다면 다시 확인하기!</span></div>` // 요청사항20 20-1: 낸 뒤의 화면과 같은 작은 버튼 + 오른쪽 글
     : `<div class="answer"><b>1차 판단</b><br>${verdictLine(first)}</div><div class="answer"><b>재수사를 마친 지금, 내 생각은</b><br>${escapeHtml(reflect2Text(reflect))}</div><p class="sub">재수사에서 본 영상과 댓글을 떠올리며 <b>지금의 생각을 다시 골라 주세요.</b> 같은 결과를 골라도 괜찮고, 아직 정하기 어려우면 보류를 골라도 됩니다.</p>`}
-  <label class="field-label">콩이에게 무슨 일이 있었다고 생각하나요? (하나만 선택)</label>
-  ${choices}
+  <label class="field-label">콩이에게 무슨 일이 있었다고 생각하나요?</label>
+  ${PAD36_PICK}
+  <div class="pad36-choices">${choices}</div>
   <label class="field-label">그 결과를 얼마나 확신하나요?</label>
   <div class="verdict-slider">
+    ${PAD36_SLIDE}
     <input type="range" id="vPct" min="0" max="100" step="1" value="${prev ? prev.pct : 50}" oninput="onVerdictPct(this.value)">
     <div class="pct-row"><span>0 %</span><b id="vPctText" class="pct-big">${prev ? `${prev.pct} %` : "— %"}</b><span>100 %</span></div>
   </div>
-  <button class="btn green full" id="vSubmit" ${prev ? "" : "disabled"} onclick="submitFeedJudgment(${ctx},${round})">${round === 1 ? "수사 결과 제출하기" : edit ? "고친 재수사 결과 제출하기" : "재수사 결과 제출하기"}</button>
+  <button class="btn green full pad36-go" id="vSubmit" ${prev ? "" : "disabled"} onclick="submitFeedJudgment(${ctx},${round})">${round === 1 ? "수사 결과 제출하기" : edit ? "고친 재수사 결과 제출하기" : "재수사 결과 제출하기"}</button>
   ${edit ? `<button class="btn alt full mine-cancel" onclick="feedJudgment(${ctx},2)">취소 · 내 답으로 돌아가기</button>` : ""}
 </div>`;
   applyHoldSlider(); // 37번: 보류로 낸 답을 고칠 때도 막대 0 % 고정
@@ -825,6 +828,7 @@ async function feedReflect2(code, nick, first, second) {
   <h1>재수사를 마친 지금, 내 생각은 어떻게 바뀌었나요?</h1> <!-- 요청사항27 27-28 (2026-11-30): 「어디에 있나요?」 → 「어떻게 바뀌었나요?」 -->
   <div class="answer"><b>1차 판단</b> ${verdictLine(first)}${second ? ` → <b>2차 판단</b> ${verdictLine(second)}` : ""}</div>
   <p class="sub">새로 본 영상과 댓글을 떠올려 보세요. <b>정답은 없습니다.</b> 지금 내 생각과 가장 가까운 것을 하나 고르세요.${edit ? " 고르면 2차 판단 고치기로 이어집니다." : ""}</p>
+  ${PAD36_PICK}
   ${choices}
   ${edit ? `<button class="btn alt full mine-cancel" onclick="feedJudgment(${ctx},2)">취소 · 내 답으로 돌아가기</button>` : ""}
 </div>`;
@@ -1015,3 +1019,134 @@ async function submitFeedJudgment(code, nick, round = 1) {
   await saveVerdict(code, nick, round, `${verdictPick}|||${Math.round(pct)}`);
   return feedJudgment(code, nick, round);
 }
+
+// ----- 요청사항36 (2026-12-13) · 학생 패드 공통 표시 -----
+// 36-8 눌러야 할 버튼에 움직이는 화살표: 화면에 보이고 눌러지는 .pad36-go(알고리즘 끄기는 반짝이는 .algo-go) 가운데 첫째 하나에만.
+//  누르면 화면이 바뀌므로 화살표가 다음 버튼으로 옮겨 가거나 사라짐. 꺼진 버튼(고르기 전 「제출」 등) · 창에 가린 버튼은 건너뜀
+// 36-10 퍼센트 막대: 손잡이 위에 지금 값(.pad36-val), 막대 어디를 눌러도 그 값으로 (아이패드는 막대를 눌러도 손잡이가 오지 않음)
+const PAD36_PICK = `<p class="pad36-pick">하나를 골라 누르세요</p>`;
+const PAD36_SLIDE = `<p class="pad36-slide">손잡이를 밀어서 맞추세요</p><b class="pad36-val"></b>`;
+const PAD36_THUMB = 40; // style.css .verdict-slider 손잡이 크기와 같게
+if (new URLSearchParams(location.search).get("role") === "student") {
+  const arrow = document.createElement("div");
+  arrow.className = "pad36-arrow";
+  arrow.innerHTML = "<i></i>";
+  const set = (el, k, v) => { if (el.style[k] !== v) el.style[k] = v; };
+  const tick = () => {
+    requestAnimationFrame(tick);
+    for (const s of document.querySelectorAll(".verdict-slider")) {
+      const inp = s.querySelector("input[type=range]");
+      const val = s.querySelector(".pad36-val");
+      if (!inp || !val) continue;
+      const p = (inp.value - inp.min) / (inp.max - inp.min || 1);
+      set(val, "left", `${inp.offsetLeft + PAD36_THUMB / 2 + p * (inp.offsetWidth - PAD36_THUMB)}px`);
+      set(val, "top", `${inp.offsetTop - val.offsetHeight}px`);
+      const text = s.querySelector(".pct-big")?.textContent || `${inp.value} %`;
+      if (val.textContent !== text) val.textContent = text;
+    }
+    let el = null;
+    if (!document.body.classList.contains("pad36-sim")) {
+      for (const b of document.querySelectorAll(".pad36-go, .algo-go")) {
+        if (b.disabled) continue;
+        const r = b.getBoundingClientRect();
+        if (!r.width) continue;
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        if (hit && b.contains(hit)) { el = b; break; }
+      }
+    }
+    if (!el) return arrow.remove();
+    if (!arrow.isConnected) document.body.append(arrow);
+    const r = el.getBoundingClientRect();
+    const bb = document.body.getBoundingClientRect(), k = bb.width / document.body.offsetWidth || 1; // 메인 화면 태블릿 안에서는 body 가 줄어 있음 (demoPickAuto 와 같은 셈)
+    // 버튼 왼쪽 → 위 → 아래 → 오른쪽 가운데 글 · 다른 버튼과 겹치지 않는 첫 자리 (모두 막히면 왼쪽, 왼쪽이 화면 밖이면 위)
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const box = app.getBoundingClientRect(); // 패드 틀(위아래 검은 띠 안쪽) 밖에는 놓지 않음
+    const free = (px, py) => {
+      if (px < box.left || px > box.right || py < box.top || py > box.bottom) return false;
+      const e = document.elementFromPoint(px, py);
+      return Boolean(e) && !e.closest("button, input, textarea, select, a, label") && ![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+    };
+    const spots = [["l", r.left - 30, cy, -1, 0], ["u", cx, r.top - 30, 0, -1], ["d", cx, r.bottom + 30, 0, 1], ["r", r.right + 30, cy, 1, 0]];
+    const ok = (s) => [-20, 0, 20].every((d) => free(s[1] + s[3] * d, s[2] + s[4] * d));
+    const [dir, x, y] = spots.find(ok) || (r.left > 70 ? spots[0] : spots[1]);
+    if (arrow.dataset.dir !== dir) arrow.dataset.dir = dir;
+    set(arrow, "left", `${(x - bb.left) / k}px`);
+    set(arrow, "top", `${(y - bb.top) / k}px`);
+  };
+  requestAnimationFrame(tick);
+  let drag = null;
+  const slideTo = (inp, x) => {
+    const r = inp.getBoundingClientRect();
+    const t = PAD36_THUMB * (r.width / (inp.offsetWidth || 1)); // #app zoom 만큼
+    const min = Number(inp.min) || 0, max = Number(inp.max) || 100, step = Number(inp.step) || 1;
+    const p = Math.min(1, Math.max(0, (x - r.left - t / 2) / (r.width - t || 1)));
+    const v = String(min + Math.round((p * (max - min)) / step) * step);
+    if (inp.value === v) return;
+    inp.value = v;
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  document.addEventListener("pointerdown", (e) => {
+    const inp = e.target.closest?.(".verdict-slider input[type=range]");
+    if (!inp || inp.disabled || window.VIEW_ONLY) return;
+    drag = inp;
+    slideTo(inp, e.clientX);
+  }, true);
+  document.addEventListener("pointermove", (e) => drag && slideTo(drag, e.clientX), true);
+  for (const ev of ["pointerup", "pointercancel"]) document.addEventListener(ev, () => (drag = null), true);
+}
+
+// 36-9 활동 1 첫 영상 화면 시범 (약 10초): 터치를 막고 화면이 저절로 움직이며 ① 영상 ② 댓글 ③ 추천 영상 ④ 「수사 결과 입력」 자리를 차례로 짚음 → 맨 위로 돌아와 영상을 처음부터 재생
+// 시범 시간이 모두 같아서 「전원 시작」으로 함께 열린 학생들은 거의 같은 때 영상이 시작됨. 한 번 본 학생(이 기기)은 다시 들어와도 시범 없이 바로 재생
+const padSimKey = (code, nick) => `pad36sim|${code}|${nick}`;
+function padSimNeed(code, nick) {
+  try { return !localStorage.getItem(padSimKey(code, nick)); } catch { return false; }
+}
+async function padSim(video, code, nick) {
+  try { localStorage.setItem(padSimKey(code, nick), "1"); } catch {}
+  const box = app.querySelector(".kongi-app");
+  const head = box?.querySelector(".kv-head");
+  if (!box || !head) return video.play().catch(() => {});
+  // 막는 판과 설명 줄은 body 에 (#app 의 글씨 확대(zoom)와 상관없이 화면 자리로 놓으려고). 화면이 바뀌면(.kongi-app 이 사라짐) 그만둠
+  document.body.insertAdjacentHTML("beforeend", `<div class="pad36-block"></div><p class="pad36-cap"></p>`);
+  head.insertAdjacentHTML("beforeend", `<div class="limit-banner only-btn pad36-ghost" hidden><button class="btn green" disabled>수사 결과 입력 →</button></div>`);
+  const block = document.body.querySelector(".pad36-block");
+  const cap = document.body.querySelector(".pad36-cap");
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const steps = [
+    [".main-video", "① 먼저 영상을 끝까지 살펴보세요"],
+    [".comments-side", "② 댓글도 읽어 보세요"],
+    [".recommend-side", "③ 다음 영상은 추천 영상에서 골라 보세요"],
+    [".pad36-ghost", "④ 영상 4개를 다 보면 이 「수사 결과 입력」을 눌러 보세요"]
+  ];
+  document.body.classList.add("pad36-sim");
+  try {
+    for (const [sel, text] of steps) {
+      if (!box.isConnected) return; // 그사이 화면이 바뀜 (교사가 쪽을 넘김 등)
+      const el = box.querySelector(sel);
+      if (!el) continue;
+      el.hidden = false;
+      box.querySelectorAll(".pad36-spot").forEach((x) => x.classList.remove("pad36-spot"));
+      el.classList.add("pad36-spot");
+      if (sel === ".pad36-ghost") app.scrollTo({ top: 0, behavior: "smooth" });
+      else el.scrollIntoView({ behavior: "smooth", block: "center" });
+      cap.textContent = "";
+      await wait(600);
+      // 설명 줄 = 짚은 곳과 겹치지 않게, 짚은 곳이 화면 아래쪽이면 위에 · 위쪽이면 아래에
+      const r = el.getBoundingClientRect(), a = app.getBoundingClientRect();
+      cap.textContent = text;
+      cap.style.top = `${r.top + r.bottom > a.top + a.bottom ? a.top + 16 : a.bottom - 16 - cap.offsetHeight}px`;
+      await wait(1800);
+    }
+    if (!box.isConnected) return;
+    box.querySelector(".pad36-ghost")?.remove();
+    box.querySelectorAll(".pad36-spot").forEach((x) => x.classList.remove("pad36-spot"));
+    scrollTopAll();
+    video.currentTime = 0;
+    video.play().catch(() => {});
+  } finally {
+    block.remove();
+    cap.remove();
+    document.body.classList.remove("pad36-sim");
+  }
+}
+
