@@ -228,7 +228,7 @@ function deckGlowNext() {
   if (e === AUTO36_LAST) nav36AutoStop(); // 13쪽에서 멈춤
   deckTipSet(deckNextTip(e, deckEntry(deckIndex + 1)) || "다음 쪽", "", false);
 }
-// 요청사항36 36-5: 4~13쪽(3 ~ 12) 자동 진행. 4쪽에 앞에서 오거나 4쪽에서 넘기면 켜짐, 손으로 넘기면(누르기 · 키 · 스와이프 · ◀) 꺼짐
+// 요청사항36 36-5: 4~13쪽(3 ~ 12) 자동 진행. 요청사항40 40-6: 4쪽에 들어오면 켜지고, 4쪽 안에서 누르기 · 키 · 스와이프로 앞뒤 장면을 넘겨도 그대로. 4쪽 밖으로 나가면 꺼짐 (전: 손으로 넘기면 꺼짐)
 const AUTO36 = new Set([3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
 const AUTO36_FIRST = 3;
 const AUTO36_LAST = 12;
@@ -597,7 +597,7 @@ const SLIDE_VER = { 17: 2, 29: 2, 43: 3, 37: 3, 16: 4, 18: 5, 19: 3, 22: 2, 23: 
 // 이전 메모: // 16쪽 CASE FILE 단서카드 지급 수정본 (2026-11-01) · 18쪽 단서 카드 안내, 30쪽 탈출 실패 (Data/이미지_03·01), 19쪽 단서카드 지급 (Data/이미지_09) (2026-11-04)
 // 요청사항24 24-10 (2026-11-19): 웹앱 쪽 · 41쪽(원 그래프) = 메인 화면 캡처본 (media/slides/cap-<쪽 이름>.webp, 1920×1080 을 960×540 으로). 영상 단계 쪽은 빼고 영상의 작은 그림 그대로
 // 보조 화면 「현재 화면」 · 「▶ 다음 화면」 · 목차의 작은 그림이 씀. 메인 화면 배치나 글이 바뀌면 다시 찍고 CAP_VER 를 올림
-const CAP_VER = 16; // 요청사항39: 제출 고리 없앰(39-12) · 넘김 표시 구석으로 · 도전 2 추 · 다, 활동 4 패드 그림(39-9)으로 30장 다시 찍음 // 요청사항38 38-26 마저: cap-app3-3-reflect (89쪽 결과 상자 크게) // 요청사항38 끝 점검: cap-app4 (패드 그림 app4 다시 찍음) // 요청사항38: 새 쪽 번호(105쪽) · 수첩 형광 · 도전 버튼 줄 · 현행 학생 화면 그림으로 30장 다시 찍음 // 요청사항37 마무리 (2026-12-13): 웹앱 쪽 무대 남색(37-21) · SciFi 학생 화면 그림 · 102쪽 알림 판으로 30장 다시 찍음 // 요청사항36 (2026-12-13): ◀ ▶ 없앰 · 넘김 표시 · 수첩 안내말 · 새 버튼 모양 · 학생 화면 그림(새 화살표 · 선택지)으로 30장 다시 찍음 // 요청사항34 (2026-12-09): 새 쪽 다섯으로 전체 108쪽 · 38쪽 시범 글씨로 30장 다시 찍음 // 요청사항33 (2026-12-08): 전체 103쪽 · 38쪽 시범 패드 · 71쪽 패드 가운데 · 발표자 뽑기 설명으로 30장 다시 찍음 // 요청사항32 (2026-12-06): 새 쪽 둘로 쪽 번호(N / 104쪽)가 바뀌어 30장 다시 찍음 // 요청사항30 (2026-12-06): 수첩 글씨체 · 맨 위 바 쪽 번호 자리로 30장 다시 찍음 // 요청사항29 (2026-12-03): 맨 위 바 · 38쪽 연습 화면 · 수첩 한 줄 · 도전 소개 틀로 30장 다시 찍음 // 요청사항28 28-10 (2026-12-02): 맨 위 바 효과음 스위치로 30장 다시 찍음 // 요청사항27 (2026-11-30): 30장 모두 다시 찍음 (27-1 로 쪽 수 102 · 27-16 효과음 버튼 · 27-22 수첩 · 27-23 학생 화면 · 27-26 결과 돌아보기) // 26-4 (2026-11-22): 학생이 패드를 쓰는 쪽 19장을 새 배치(왼쪽 학생 화면 · 오른쪽 안내말과 학생 수)로 다시 찍음
+const CAP_VER = 19; // 요청사항41: 패드 크기 · 패드 속 그림(41-14) · 수첩 안 버튼(41-17 · 41-19)으로 수첩 쪽 19장 다시 찍음 (나머지 11장은 같아 그대로) // 요청사항40 끝 점검: 도전 2 다 · 도전 3 멈 학생 화면 그림(위 끝까지 든 칸)으로 2장 다시 찍음 (cap-app3-2-da · cap-app3-3-stop) // 요청사항40: 학생 화면 글 크기(40-20) · 맨 위 바 도전 탭 · 수첩 아래 멈추다 열기(40-19) · 도전 상자(40-18) · 수첩 형광(40-21) · 62쪽 글(40-16)로 28장 다시 찍음 (cap-app1 · cap-28 은 같아 그대로) // 요청사항39: 제출 고리 없앰(39-12) · 넘김 표시 구석으로 · 도전 2 추 · 다, 활동 4 패드 그림(39-9)으로 30장 다시 찍음 // 요청사항38 38-26 마저: cap-app3-3-reflect (89쪽 결과 상자 크게) // 요청사항38 끝 점검: cap-app4 (패드 그림 app4 다시 찍음) // 요청사항38: 새 쪽 번호(105쪽) · 수첩 형광 · 도전 버튼 줄 · 현행 학생 화면 그림으로 30장 다시 찍음 // 요청사항37 마무리 (2026-12-13): 웹앱 쪽 무대 남색(37-21) · SciFi 학생 화면 그림 · 102쪽 알림 판으로 30장 다시 찍음 // 요청사항36 (2026-12-13): ◀ ▶ 없앰 · 넘김 표시 · 수첩 안내말 · 새 버튼 모양 · 학생 화면 그림(새 화살표 · 선택지)으로 30장 다시 찍음 // 요청사항34 (2026-12-09): 새 쪽 다섯으로 전체 108쪽 · 38쪽 시범 글씨로 30장 다시 찍음 // 요청사항33 (2026-12-08): 전체 103쪽 · 38쪽 시범 패드 · 71쪽 패드 가운데 · 발표자 뽑기 설명으로 30장 다시 찍음 // 요청사항32 (2026-12-06): 새 쪽 둘로 쪽 번호(N / 104쪽)가 바뀌어 30장 다시 찍음 // 요청사항30 (2026-12-06): 수첩 글씨체 · 맨 위 바 쪽 번호 자리로 30장 다시 찍음 // 요청사항29 (2026-12-03): 맨 위 바 · 38쪽 연습 화면 · 수첩 한 줄 · 도전 소개 틀로 30장 다시 찍음 // 요청사항28 28-10 (2026-12-02): 맨 위 바 효과음 스위치로 30장 다시 찍음 // 요청사항27 (2026-11-30): 30장 모두 다시 찍음 (27-1 로 쪽 수 102 · 27-16 효과음 버튼 · 27-22 수첩 · 27-23 학생 화면 · 27-26 결과 돌아보기) // 26-4 (2026-11-22): 학생이 패드를 쓰는 쪽 19장을 새 배치(왼쪽 학생 화면 · 오른쪽 안내말과 학생 수)로 다시 찍음
 const deckHasCap = (e) => (typeof APP_SLOTS !== "undefined" && APP_SLOTS[e] && APP_SLOTS[e]?.stage?.step !== "video") || (typeof R39_ENTRY !== "undefined" && String(e) === String(R39_ENTRY));
 const deckCapSrc = (e) => `./media/slides/cap-${String(e).replace(/:/g, "-")}.webp?v=${CAP_VER}`;
 const deckSlideSrc = (n) => SX_SHOT.has(String(n)) ? sxShotSrc(n) : (SLIDE_EXTRA[n] ? `./media/slides/${SLIDE_EXTRA[n].file}` : `./media/slides/slide-${pad2(n)}.webp${SLIDE_VER[n] ? `?v=${SLIDE_VER[n]}` : ""}`);
@@ -777,8 +777,8 @@ function deckCanGo(d) {
 // 36-3: 손으로 넘기기 (화면 누르기 · 스와이프 · 키 · 넘김 표시) = 예전 ◀ ▶ 와 같은 일 (슬라이드 쪽 deckStep, 웹앱 쪽 deckAppSide)
 function deckNav(d) {
   if (document.getElementById("uiConfirm")) return;
-  if (d > 0 && deckSceneKey() === AUTO36_FIRST) nav36Auto = true; // 36-5: 4쪽에서 넘기면 자동 진행
-  else nav36AutoStop();
+  if (DECK_SCENES[deckEntry()]?.[deckScene + d] !== undefined) nav36Auto = true; // 40-6: 4쪽 안에서 장면을 넘기면 자동 진행 이어 감 (전: 첫 장면에서 넘길 때만)
+  else nav36AutoStop(); // 4쪽 밖으로 (첫 장면에서 ◀ · 마지막 장면에서 ▶ · 다른 쪽)
   if (!isAppEntry(deckEntry())) return deckStep(d);
   if (deckCanGo(d)) deckAppSide(d);
 }
@@ -1086,7 +1086,7 @@ function deckRender() {
   const isApp = isAppEntry(entry);
   document.body.classList.toggle("deck-slide", !isApp);
   if (!AUTO36.has(entry)) nav36Auto = false;
-  else if (entry === AUTO36_FIRST && !deckBack) nav36Auto = true; // 36-5: 4쪽에 앞에서 오면 자동 진행 (◀ 로 돌아오면 손으로)
+  else if (deckFlyLast !== deckIndex) nav36Auto = true; // 40-6: 4쪽에 들어오면 자동 진행 (앞에서 · ◀ 로 5쪽에서 · 목차. 같은 쪽 안 장면 바꿈은 deckNav 가 정함) (전: 앞에서 올 때만)
 
   // 자동 넘김·효과음은 이 쪽의 그림이 준비되어 화면에 그려진 뒤(deckStartFx)에 시작. 다른 칸으로 가면 취소
   clearTimeout(deckTimer);
@@ -1758,7 +1758,7 @@ function guideMarkup(entry) {
   <div class="g2-corner"><span class="g2-badge">교사용</span>${guideBtnHtml("common", "g2-q")}</div>
   <h1>콩이 실종 사건</h1>
   <p class="g2-sub">PPT로 수업하고, 패드로 참여하는 수업입니다.</p>
-  <div class="g3-tut"><button class="g3-big" onclick="tutOpen('teacher')"><b>교사 튜토리얼</b><span>수업 전 준비와 수업 이끄는 법 · 4분</span></button><button class="g3-big stu" onclick="tutOpen('student')"><b>학생 튜토리얼</b><span>TV에 띄워 학생과 함께 · 1분</span></button></div>
+  <div class="g3-tut"><button class="g3-big" onclick="tutOpen('teacher')"><b>교사 튜토리얼</b><span>수업 전 준비와 수업 이끄는 법 · 3분</span></button><button class="g3-big stu" onclick="tutOpen('student')"><b>학생 튜토리얼</b><span>TV에 띄워 학생과 함께 · 1분</span></button></div>
   <p class="join-count" id="g2Count"></p>
   <div class="g2-btns"><button class="deck-btn" onclick="deckQr()">학생 링크 · QR</button><button class="deck-btn" onclick="deckMonitor()" ${deckCode ? "" : "disabled"}>보조 화면 열기</button><button class="deck-btn" onclick="deckFullscreen()">전체화면</button></div>
 </div></div>`; // 27-5: 인원 줄은 방이 생기기 전에도 자리를 잡아 둠 (글이 떠도 아래가 밀리지 않게) · 27-3: QR = 학생 링크

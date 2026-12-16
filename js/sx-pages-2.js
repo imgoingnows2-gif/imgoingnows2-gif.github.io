@@ -39,7 +39,7 @@ const sx2Case = (pick) => {
   const box = (n, body, img, alt) => `<div class="ds-box is-fig t-body${pick === n ? " tone-accent sx-pick" : ""}"><span class="ds-no">0${n}</span><p>${body}</p><img src="./media/sx/16-${img}.webp?v=1" alt="${alt}"></div>`;
   return `<div class="ds-stage">
   <div class="ds-frame"></div>${SX2_TAB}
-  <div class="ds-head"><div class="ds-title">CASE FILE <em>단서카드 지급</em></div><div class="ds-sub">사건을 해결하기 위해 단서카드를 지급합니다 !</div></div>
+  <div class="ds-head"><div class="ds-title">CASE FILE <em>단서카드 지급</em></div><div class="ds-sub">사건을 해결하기 위해 단서카드를 지급합니다!</div></div>
   <div class="ds-body is-cols">
     ${box(1, "2쪽의 단서 내용을<br>자세히 읽고,<br><b>내 생각</b>을 적어요.", "cards", "단서카드 2쪽")}
     <span class="ds-arrow">»</span>
@@ -59,6 +59,14 @@ const sxPickZoom = (to) => (stage) => {
   page.style.setProperty("--zx", `${50 - cx}%`);
   page.style.setProperty("--zy", `${50 - cy}%`);
   page.style.setProperty("--zz", (Math.min(s.width / b.width, s.height / b.height) * 0.92).toFixed(3));
+};
+// 요청사항40 40-7: 7쪽(15) 안내 글 상자 = 기사가 들어온 뒤 가운데에 떴다가 4초 뒤 흐려지며 사라짐 (때 = sx-pages-2.css .sx2-hint)
+// 떠 있는 동안 화면 어디를 눌러도 바로 사라지고 쪽은 그대로 (onclick 이 있어 deck.js 화면 누르기에서 빠짐). ◀ 로 오면 띄우지 않음
+const sx2Hint = (stage, done, ctx) => {
+  if (ctx.back) return;
+  stage.insertAdjacentHTML("beforeend", `<div class="sx2-hint" onclick="this.remove()"><div class="ds-box">기사 전체를 읽기보다는 상황만 간략히 파악하고 넘어갑니다.</div></div>`);
+  const el = stage.lastElementChild;
+  el.addEventListener("animationend", (e) => e.animationName === "sx2-hint-out" && el.remove());
 };
 // 26 · 27쪽 단서카드 더미 (앞 카드에 발자국)
 const sx2Cards = `<div class="ds-cards"><span class="ds-cut"><svg class="ic"><use href="#i2-paw"/></svg></span><span class="ds-cut"><svg class="ic"><use href="#i2-paw"/></svg></span><span class="ds-cut"><svg class="ic"><use href="#i2-paw"/></svg></span></div>`;
@@ -83,7 +91,8 @@ Object.assign(SX, {
     run(stage) { videoStart(stage.parentElement); }, // deck.js 의 영상 장치를 그대로 부름 (vid-page 가 아니어서 deck 이 스스로 부르지 않음)
   },
   // 16쪽 뉴스 기사: 콩이 실종 사건 소개, 「실종 사건」 강조. 기사 화면이 오른쪽에서 밀려 들어옴 → 「속보」 깜빡임 → 아랫줄 (Rev.23 SLIDE_NEWS 와 같은 때)
-  "15": `<div class="ds-stage">
+  "15": {
+    html: `<div class="ds-stage">
   <div class="ds-frame"></div>${SX2_TAB}
   <div class="ds-pixel is-text ttl">배우 ‘지아강’의 반려견 ‘콩이’ <span class="red">실종 사건</span></div>
   <p class="note">※현존하지 않는 가상 속 인물입니다.</p>
@@ -132,6 +141,8 @@ Object.assign(SX, {
   <b class="badge">속보</b>
   <p class="foot">※현재 경찰은 인근 CCTV 영상을 확보하여 분석 중입니다.</p>
 </div>`,
+    run: sx2Hint, // 40-7
+  },
   // 17쪽 탈출 조건 안내: 모두가 같은 결론이어야 탈출, 「같은 결론」 강조. 왼쪽 원본 문 그림(37-6) · 오른쪽 큰 세 줄 · 세 단계 + 실패 조건 경고
   "t17a": `<div class="ds-stage">
   <div class="ds-frame"></div>${SX2_TAB}

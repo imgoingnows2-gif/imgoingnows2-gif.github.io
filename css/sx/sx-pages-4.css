@@ -8,7 +8,7 @@
 /* 76쪽(a3pre): 도전 카드 셋 */
 .sx-page[data-e="a3pre"] .ds-head{top:calc(var(--u) * 96);gap:var(--sp-lg)}
 .sx-page[data-e="a3pre"] .ds-chip{font-size:var(--t-body1)}
-.sx-page[data-e="a3pre"] .ds-title.is-plain{font-size:calc(var(--u) * 56);font-weight:700;white-space:nowrap}
+.sx-page[data-e="a3pre"] .ds-title.is-plain{font-size:calc(var(--u) * 56);font-weight:700;white-space:nowrap;margin-top:calc(var(--u) * 33)}   /* 요청사항40 40-17: 「활동 3」 상자와 「도전 1」 라벨 위 끝 사이 가운데로 33 내림 */
 .sx-page[data-e="a3pre"] .ds-title b{color:var(--c-green)}
 .sx-page[data-e="a3pre"] .cards{position:absolute;left:calc(var(--u) * 100);right:calc(var(--u) * 100);top:calc(var(--u) * 350);height:calc(var(--u) * 320);display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u) * 42)}
 .sx-page[data-e="a3pre"] .cards .ds-box{display:grid;align-content:center;grid-template-rows:auto 2.7em;gap:var(--sp-lg);padding:calc(var(--u) * 50) var(--sp-md) var(--sp-xl);font-size:calc(var(--u) * 28)}

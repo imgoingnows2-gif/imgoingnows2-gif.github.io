@@ -224,6 +224,8 @@ async function monitorRefresh() {
   monitorNowPane(d);
   monitorProgPane(d);
   monitorAway(d);
+  // 요청사항40 40-3: 메인 화면 29쪽 설명 창이 떠 있는 동안(+ 닫은 뒤 3초) 「학생 현황」 탭 노란 테두리 깜박임 (teacher.js tvHint29 · 메인 화면이 29쪽에 있을 때만)
+  document.querySelector('.mon-ltab[data-tab="prog"]')?.classList.toggle("mon40-blink", DECK_ORDER[nowIdx] === "app1a" && raw.some((x) => x.nickname === DECK_POS_NICK && x.phase === HINT40_PHASE && x.answer === "1"));
   monitorCue();
   monCurHead();
   monClockAuto(d);
@@ -446,6 +448,7 @@ function cueTodoHtml(l) {
   if (l && typeof l === "object") {
     if (l.pick) return cuePickHtml(l.pick);
     if (l.box === "debate") return cueDebateHtml();
+    if (l.hot) return `<div class="todo-row hot"><span>${escapeHtml(l.hot)}</span></div>`; // 요청사항41 41-18: 노란 글 한 줄
     return "";
   }
   const s = cuePages(String(l));

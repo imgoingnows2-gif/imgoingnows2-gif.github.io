@@ -1035,7 +1035,7 @@ async function c3Ver(code, nick, c, r) {
   r.ver = v;
   await saveAnswer(code, nick, c.id, "ver", String(v));
 }
-const c3NoteHtml = (c) => `<p class="notice c3-note">${escapeHtml(c.ai.note)}</p>`;
+const c3NoteHtml = (c) => `<p class="notice c3-note">${escapeHtml(c.ai.note)}${c.ai.noteSmall ? `<small class="c3-note-small">${escapeHtml(c.ai.noteSmall)}</small>` : ""}</p>`; // 요청사항41 41-13: 앞 두 문장은 문장마다 줄(note 의 \n), 「* AI의 답이…」는 아래 따로 작은 글 (app.css 41-13)
 // 끝낸 데까지의 대화 (효과 없이)
 function c3LogHtml(c, r) {
   const a = c.ai;
@@ -1068,10 +1068,10 @@ function c3Modal(title, html, wide) {
 const c3ModalClose = () => document.getElementById("c3Modal")?.remove();
 const c3Slider = (id, pct, oninput) => `<div class="verdict-slider c3-slider">${PAD36_SLIDE}<input type="range" id="${id}" min="0" max="100" step="10" value="${pct}" oninput="${oninput}"><div class="pct-row"><span>0 %</span><b class="pct-big" id="${id}Text">${pct} %</b><span>100 %</span></div></div>`;
 // 웹툰 그림 (k = 0 버전 A · 1 버전 B · 2 수정본, who = 고른 주인공 · 15-7). 그림이 없으면 「웹툰 준비 중」 빈 칸
-function c3ToonHtml(c, k, who) {
+function c3ToonHtml(c, k, who, noTag) {
   const imgs = (c.ai.toon[who] || c.ai.toon.m)[["a", "b", "fix"][k]] || [];
   // 요청사항36 36-12: 그림 속 인물 위 이름표 「나」 「그 애」 (자리 = data.js ai.toonTags, 그림 이름별)
-  const tags = (src) => (who ? (c.ai.toonTags?.[src.split("/").pop().split(".")[0]] || []).map(([w, x, y]) => `<span class="pad36-tag${w === who ? " me" : ""}" style="left:${x}%;top:${y}%">${w === who ? "나" : "그 애"}</span>`).join("") : "");
+  const tags = (src) => (who && !noTag ? (c.ai.toonTags?.[src.split("/").pop().split(".")[0]] || []).map(([w, x, y]) => `<span class="pad36-tag${w === who ? " me" : ""}" style="left:${x}%;top:${y}%">${w === who ? "나" : "그 애"}</span>`).join("") : "");
   return `<div class="c3-toon">${imgs.length ? imgs.map((src) => `<div class="pad36-cut"><img src="${src}" alt="웹툰">${tags(src)}</div>`).join("") : `<div class="c3-toon-wait">${escapeHtml(c.ai.toonWait)}</div>`}</div>`;
 }
 const c3WhoLine = (c, who) => (c.ai.toonWho?.[who] ? `<p class="pad36-who">${escapeHtml(c.ai.toonWho[who])}</p>` : ""); // 36-12: 웹툰 위 한 줄
@@ -1252,10 +1252,11 @@ function c3RealModal(end) {
   // 요청사항18 18-13: 나란히 보이는 동안 웹툰 아래 글 (본 웹툰 = 버전 A 좋아하는 쪽 · B 안 좋아하는 쪽과 처음 고른 생각이 같을 때만)
   const capOn = r.side === v;
   const cap = (k) => (capOn ? `<p class="c3-real-cap${k === v ? " mine" : ""}">${escapeHtml(k === v ? a.real.cap.mine[v] : a.real.cap.other)}</p>` : "");
-  const pane = (pos, k) => `<div class="c3-real-p p${pos}"><span class="c3-mine">${escapeHtml(pos === 0 ? a.real.mine : a.real.other)}</span>${c3ToonHtml(c, k, r.who)}${cap(k)}</div>`;
+  const pane = (pos, k) => `<div class="c3-real-p p${pos}"><span class="c3-mine">${escapeHtml(pos === 0 ? a.real.mine : a.real.other)}</span>${c3ToonHtml(c, k, r.who, true)}${cap(k)}</div>`; // 요청사항41 41-11: 「실제 상황」에서는 이름표 없음
   const shown = end === true;
   // 요청사항35 35-5: 안내 글은 웹툰 칸(#c3Real) 안 오른쪽에 (합친 웹툰은 왼쪽으로 옮겨 감 · side)
-  c3Modal(shown ? "실제 상황" : "", `${c3WhoLine(c, r.who)}<div class="c3-real${shown ? " merged fixed side" : ""}" id="c3Real">${pane(0, v)}${pane(1, 1 - v)}<div class="c3-real-fix"><span class="c3-mine blank"></span>${c3ToonHtml(c, 2, r.who)}</div><p class="c3-real-end"${shown ? "" : " hidden"}>${escapeHtml(a.real.end)}<br><br>${escapeHtml(a.real.endAi)}</p></div>
+  // 요청사항41 41-11: 두 웹툰 나란히 · 합친 화면에는 「…이 나, …이 그 애예요.」 줄(c3WhoLine)과 이름표가 없음(웹툰 하나만 보는 시작 화면은 그대로). 41-12: 두 문장 사이 빈 줄 없이 문장마다 줄
+  c3Modal(shown ? "실제 상황" : "", `<div class="c3-real${shown ? " merged fixed side" : ""}" id="c3Real">${pane(0, v)}${pane(1, 1 - v)}<div class="c3-real-fix"><span class="c3-mine blank"></span>${c3ToonHtml(c, 2, r.who, true)}</div><p class="c3-real-end"${shown ? "" : " hidden"}>${escapeHtml(a.real.end)}<br>${escapeHtml(a.real.endAi)}</p></div>
 ${shown ? "" : `<button class="btn green pad36-go" id="c3RealMerge" onclick="c3RealMerge(this)">${escapeHtml(a.real.cap.merge)}</button>`}`, "full");
   if (shown) c3RealDone();
 }
@@ -1302,7 +1303,7 @@ async function c3RealDone() {
 function c3ChuModal() {
   const a = c3Cur.c.ai;
   // 「이를」 = 실제 상황의 안내 글 → 그 글을 위에 한 번 더 (단계가 바뀌어 창이 새로 뜨므로)
-  c3Modal("추 · 다른 가능성 살펴보기", `<p class="sub">${escapeHtml(a.real.end)}</p><p class="c3-chu-lead">${escapeHtml(a.chuLead)}</p><button class="btn green" onclick="c3ChuGo(this)">${escapeHtml(a.chuBtn)}</button>`);
+  c3Modal("추 · 다른 가능성 살펴보기", `<p class="sub c3-chu-end">${escapeHtml(a.real.chuEnd)}</p><p class="c3-chu-lead">${escapeHtml(a.chuLead)}</p><button class="btn green" onclick="c3ChuGo(this)">${escapeHtml(a.chuBtn)}</button>`);
 }
 function c3ChuGo(btn) {
   if (window.VIEW_ONLY || !c3Cur) return;
@@ -1579,7 +1580,7 @@ async function submitChange(code, nick, caseNo, i) {
 }
 
 // ----- 활동 3 · 도전 2 다: 내 게시글 그대로 두기 / 수정하기 (Rev.1) -----
-// 화면: 질문 → 추에서 확인한 자료(토글, 처음엔 접힘) → [왼쪽 내가 올린 게시글 | 오른쪽 미리보기] → 선택지 3개 → 「이대로 결정하기」
+// 화면: 질문 → [추에서 확인한 자료(토글, 처음엔 접힘) | 내가 올린 게시글 → 바뀐 게시글(40-22, 예전 「미리보기」)] → 선택지 3개 → 「이대로 결정하기」
 // 선택지를 누르면 미리보기만 바뀌고, 「이대로 결정하기」를 눌러야 제출. 제출 뒤 완료 화면(같은 문구 + 내 판단 + 최종 게시글)
 function postPlainHtml(c, i, nick, edited) {
   return `<div class="sns-post sns-plain">
@@ -1612,13 +1613,15 @@ ${finalPost}
       ? ""
       : `<div class="da-compare">
   <div><p class="da-label">내가 올린 게시글</p>${postPlainHtml(c, mine, nick, false)}</div>
-  <div><p class="da-label">미리보기 <span id="daPreviewNote" class="da-note"></span></p><div id="daPreview"><div class="da-empty">아래 선택지를 누르면<br>바뀐 게시글이 여기에 보여요.</div></div></div>
+  <div class="da-arrow" aria-hidden="true"></div>
+  <div class="da-after"><p class="da-label">바뀐 게시글 <span id="daPreviewNote" class="da-note"></span></p><div id="daPreview"><div class="da-empty">아래 선택지를 누르면<br>바뀐 게시글이 여기에 보여요.</div></div></div>
 </div>`;
+  // 요청사항40 40-22: 질문 → [왼쪽 좁은 칸 자료 | 내가 올린 게시글 → 바뀐 게시글(고르기 전 흐림)] → 선택지 한 줄 → 결정 (모양은 app.css 40-22)
   return `<div class="tag t-da">다 · 다시 판단하기</div>
 <h2>${escapeHtml(d.q)}</h2>
-<p class="da-label">추에서 확인한 자료 <span class="da-note">눌러서 다시 볼 수 있어요</span></p>
-${resourceToggles(c, chu.answer)}
-${compare}
+<div class="da-mid"><div class="da-res"><p class="da-label">추에서 확인한 자료 <span class="da-note">눌러서 다시 볼 수 있어요</span></p>
+${resourceToggles(c, chu.answer)}</div>
+${compare}</div>
 ${PAD36_PICK}<div class="da-choices">${buttons}</div>
 <button id="daDecide" class="btn green da-decide pad36-go" disabled onclick="if (daPickState && daPickState.pick !== null) submitDaChoice(${ctx}, daPickState.pick)">이대로 결정하기</button>`;
 }

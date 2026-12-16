@@ -1,7 +1,7 @@
 /* sx-pages-3.css · 활동 2 49~74쪽 쪽 자리 (쪽 내용 = js/sx-pages-3.js) */
 /* 37쪽: 생각을 잠근 아이 */
 .sx-page[data-e="37"] .ds-head{top:calc(var(--u) * 124)}
-.sx-page[data-e="37"] .boy{position:absolute;left:50%;bottom:calc(var(--u) * 30);height:calc(var(--u) * 520);transform:translateX(-50%)}
+.sx-page[data-e="37"] .boy{position:absolute;left:50%;bottom:calc(var(--u) * 30);height:calc(var(--u) * 535);transform:translateX(-50%)}   /* 40-9: 새 그림 = 둘레 여백만큼 큼, 아이 크기 · 자리는 그대로 (전: 520) */
 .sx-page[data-e="37"] .say{position:absolute;left:50%;top:calc(var(--u) * 220);font-size:var(--fs-body) !important;transform:translateX(-50%);padding:var(--sp-md) var(--sp-2xl);background:var(--c-paper);color:#1c1611;font:var(--fs-label)/1.2 var(--f-note);white-space:nowrap;
   clip-path:polygon(var(--cut-s) 0,100% 0,100% calc(100% - var(--cut-s)),calc(100% - var(--cut-s)) 100%,0 100%,0 var(--cut-s))}
 .sx-page[data-e="37"] .info{position:absolute;width:calc(var(--u) * 250);display:grid;justify-items:center;gap:var(--sp-sm);padding:var(--sp-lg) var(--sp-md) var(--sp-xl);--cut:var(--cut-s);--bw:var(--bw-1)}
@@ -28,7 +28,7 @@
 .sx-page:is([data-e="t62a"],[data-e="t57a"]) .card p i{display:block;width:calc(var(--u) * 90);height:calc(var(--u) * 8);background:var(--tone);opacity:.6}
 .sx-page:is([data-e="t62a"],[data-e="t57a"]) .card p i:last-child{width:calc(var(--u) * 60)}
 /* 움직임 쪽: 그림이 준비될 때까지 멈춤 */
-.deck-stage .sx-page.fx-hold:is([data-e="t55a"],[data-e="40c"],[data-e="t65a"],[data-e="41"]) *{animation-play-state:paused !important}
+.deck-stage .sx-page.fx-hold:is([data-e="t55a"],[data-e="40c"],[data-e="t65a"],[data-e="t65b"],[data-e="41"]) *{animation-play-state:paused !important}
 
 /* 49쪽(36): 활동 2 표지. 56쪽(t54a)은 38-18 로 41쪽 짜임 (아래) */
 .sx-page[data-e="36"] .ds-body{gap:var(--sp-2xl);top:calc(var(--u) * 180);bottom:calc(var(--u) * 150)}
@@ -37,7 +37,7 @@
 .sx-page[data-e="36"] .ds-rule{width:calc(var(--u) * 200)}
 .sx-page[data-e="36"] .lede{font-size:var(--fs-lead);font-weight:500;color:var(--c-text-sub)}
 /* 56쪽(t54a) · 55쪽 새 쪽(t63a): 41쪽(27)과 같은 짜임 = 가름선 사이 픽셀체 글 (pages.css .ds-body.is-center) */
-.sx-page:is([data-e="t54a"],[data-e="t63a"]) .ds-pixel.is-text{line-height:1.5}
+.sx-page:is([data-e="t54a"],[data-e="t63a"]) .ds-pixel.is-text{line-height:1.8}   /* 요청사항40 40-11: 47 · 55쪽 줄 간격 1.8배, 위아래 가름선은 그만큼 벌어짐 (전: 1.5) */
 .sx-page[data-e="t63a"] .qs{display:flex;gap:calc(var(--u) * 70);margin-top:var(--sp-xl)}
 .sx-page[data-e="t63a"] .qs .ds-box{width:calc(var(--u) * 170);height:calc(var(--u) * 170);display:grid;place-items:center;padding:0;font:400 calc(var(--u) * 110)/1 var(--f-display);color:var(--tone)}
 /* 앞 쪽에서 넘어오면 빈 칸이 멈 → 추 → 다 차례로 켜짐 (0.6 · 1.1 · 1.6초, ◀ = 끝 모습) */
@@ -82,7 +82,8 @@
 .sx-page[data-e="t55a"] .goals .ds-no{height:calc(var(--u) * 96);min-width:calc(var(--u) * 150)}.sx-page[data-e="t55a"] .ds-no .ic{font-size:calc(var(--u) * 64)}
 .sx-page[data-e="t55a"] .done{filter:grayscale(1) brightness(.7)}
 /* 38-16: CLEAR 도장 = SVG 반듯한 팔각형(속 불투명), 띠 · 별은 팔각형 안. 카드 오른쪽 아래 모서리에 비스듬히 걸침 (글 아래 546 · 띠 글 위 700 사이) */
-.sx-page[data-e="t55a"] .stamp{position:absolute;z-index:2;left:calc(var(--u) * 715);top:calc(var(--u) * 547);width:calc(var(--u) * 150);height:calc(var(--u) * 150)}
+.sx-page[data-e="t55a"] .stamp{position:absolute;z-index:2;left:calc(var(--u) * 450);top:calc(var(--u) * 380);width:calc(var(--u) * 150);height:calc(var(--u) * 150)}
+/* 요청사항40 40-10: 도장 = 첫 상자(255~795 × 300~610) 한가운데 (전: 715, 547 = 오른쪽 아래 모서리) */
 .sx-page[data-e="t55a"] .stamp svg{display:block;width:100%;height:100%;overflow:visible;transform:rotate(-12deg);filter:drop-shadow(0 calc(var(--u) * 6) calc(var(--u) * 10) rgba(0,0,0,.6))}
 .sx-page[data-e="t55a"] .stamp .o,.sx-page[data-e="t55a"] .stamp .s,.sx-page[data-e="t55a"] .stamp .b{fill:var(--c-danger)}
 .sx-page[data-e="t55a"] .stamp .i{fill:color-mix(in srgb, var(--c-danger) 16%, var(--c-bg-deep))}
@@ -154,10 +155,13 @@
 .sx-page[data-e="t57a"] .foot > span{padding-left:var(--sp-xl);border-left:var(--bw-2) solid var(--tone)}
 
 /* 64쪽(40): 멈·추·다 전략 세 단계 */
+/* 요청사항40 40-12: 띠를 제목 글자 아래 끝(244)과 카드(02 상자 위 끝 360) 사이 가운데로 = 위아래 24 띄움 (전: 띠 286 = 02 상자에 닿음)
+   제목을 올리면 왼쪽 위 활동 탭에 닿아, 제목은 그대로 두고 띠 위아래 안 여백을 15 → 11 로 줄여 자리를 냄 (글 크기는 그대로) */
 .sx-page[data-e="40"] .mcd{position:absolute;left:calc(var(--u) * 300);right:calc(var(--u) * 300);top:calc(var(--u) * 102);font-size:var(--fs-hero);line-height:1.1}
-.sx-page[data-e="40"] .subl{position:absolute;left:50%;top:calc(var(--u) * 286);transform:translateX(-50%)}
+.sx-page[data-e="40"] .subl{position:absolute;left:50%;top:calc(var(--u) * 268);transform:translateX(-50%);padding-top:calc(var(--u) * 11);padding-bottom:calc(var(--u) * 11)}
 .sx-page[data-e="40"] .steps{position:absolute;left:calc(var(--u) * 50);right:calc(var(--u) * 50);top:calc(var(--u) * 398);bottom:calc(var(--u) * 90);display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:var(--sp-md)}
 .sx-page:is([data-e="40"],[data-e="40c"]) .step{align-self:stretch;display:grid;align-content:start;justify-items:center;gap:var(--sp-md);padding:calc(var(--u) * 50) var(--sp-xl) var(--sp-xl)}
+.sx-page:is([data-e="40"],[data-e="40c"]) .step > .ds-no{padding:0 calc(var(--sp-3) + var(--u) * 4) 0 calc(var(--sp-3) - var(--u) * 4)}   /* 40-12: 기울인 숫자가 오른쪽으로 쏠린 만큼(잉크 여백 36 · 27) 4 왼쪽 → 상자 가운데. 57쪽(40c)은 같은 카드라 함께 */
 .sx-page:is([data-e="40"],[data-e="40c"]) .step small{font:700 var(--fs-small)/1 var(--f-label);letter-spacing:.14em;font-style:italic;color:var(--tone)}
 .sx-page:is([data-e="40"],[data-e="40c"]) .lt{display:flex;align-items:center;gap:calc(var(--u) * 44)}
 .sx-page:is([data-e="40"],[data-e="40c"]) .lt strong{font:400 calc(var(--u) * 120)/1 var(--f-display);transform:skewX(var(--skew));color:transparent;background:linear-gradient(color-mix(in srgb, var(--tone) 55%, #fff), var(--tone));-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 calc(var(--u) * 6) 0 var(--c-ink))}
@@ -196,19 +200,19 @@
 /* 66쪽(t65a): 첫 영상은 내가 골랐음 */
 /* 38-22: 왼쪽 그림(130~641) · 오른쪽 위 학생 말풍선(꼬리 = 왼쪽, 그림 속 아이 쪽) · 그 아래 질문 · 띠 · 띠 아래 한 줄 */
 .sx-page[data-e="t65a"] .scene{left:calc(var(--u) * 95);top:calc(var(--u) * 130);width:calc(var(--u) * 610)}   /* F3: 640 → 610, 아래 줄 여백 */
-.sx-page[data-e="t65a"] .say{position:absolute;left:calc(var(--u) * 775);top:calc(var(--u) * 130);width:calc(var(--u) * 780);height:calc(var(--u) * 100);display:grid;place-items:center;padding:0;font-size:var(--fs-h2);white-space:nowrap}
+.sx-page[data-e="t65a"] .say{position:absolute;left:calc(var(--u) * 775);top:calc(var(--u) * 130);width:calc(var(--u) * 780);height:calc(var(--u) * 150);display:grid;place-items:center;padding:0;font-size:var(--fs-h2);line-height:1.25;text-align:center;white-space:nowrap}   /* 40-14: 글이 길어 두 줄 (전: 높이 100) */
 .sx-page[data-e="t65a"] .say .tail{position:absolute;left:calc(var(--u) * -26);top:50%;width:calc(var(--u) * 27);height:calc(var(--u) * 44);transform:translateY(-50%);background:var(--tone-core);clip-path:polygon(100% 0,100% 100%,0 50%)}
-.sx-page[data-e="t65a"] .ask{position:absolute;left:calc(var(--u) * 775);top:calc(var(--u) * 252);width:calc(var(--u) * 780);height:calc(var(--u) * 365);display:grid;align-content:center;gap:calc(var(--u) * 34);padding:0;font-size:calc(var(--u) * 46);line-height:1.25}
+.sx-page[data-e="t65a"] .ask{position:absolute;left:calc(var(--u) * 775);top:calc(var(--u) * 300);width:calc(var(--u) * 780);height:calc(var(--u) * 317);display:grid;align-content:center;gap:calc(var(--u) * 34);padding:0;font-size:calc(var(--u) * 46);line-height:1.25}
 .sx-page[data-e="t65a"] .ask p{margin:0}
 .sx-page[data-e="t65a"] .band{position:absolute;left:calc(var(--u) * 45);top:calc(var(--u) * 636);width:calc(var(--u) * 1510);height:calc(var(--u) * 126);display:flex;align-items:center;gap:var(--sp-xl);padding:0 var(--sp-2xl);text-align:center;font-size:calc(var(--u) * 42);line-height:1.3}
 .sx-page[data-e="t65a"] .band > span{flex:1;padding-right:calc(var(--u) * 90)}   /* 글은 띠 가운데 (아이콘 폭만큼 오른쪽 여백) */
 .sx-page[data-e="t65a"] .band .aim{flex:none;width:calc(var(--u) * 90)}
 .sx-page[data-e="t65a"] .more{position:absolute;left:0;right:0;top:calc(var(--u) * 784);margin:0;text-align:center;font-size:calc(var(--u) * 38);font-weight:700;color:var(--c-text)}
-/* 앞 쪽(t65b)에서 넘어오면: 말풍선 → 0.6초 그림 · 질문 → 1.6초 띠 왼쪽에서(Rev.23 SLIDE_LAYERS 의 1초 차이 그대로) → 2.2초 아래 한 줄. ◀ · 목차 = .is-still (sx-pages-3.js run) */
+/* 앞 쪽(t65b)에서 넘어오면: 말풍선 → 2초 그림 · 질문 → 4초 띠 왼쪽에서 → 6초 아래 한 줄 (요청사항40 40-14: 2초 간격, 전: 0.6 · 1.6 · 2.2초). ◀ · 목차 = .is-still (sx-pages-3.js run) */
 .deck-stage .sx-page[data-e="t65a"] .ds-stage:not(.is-still) .say{animation:sx3-fade .3s ease both}
-.deck-stage .sx-page[data-e="t65a"] .ds-stage:not(.is-still) :is(.scene, .ask){animation:sx3-fade .5s ease .6s both}
-.deck-stage .sx-page[data-e="t65a"] .ds-stage:not(.is-still) .band{animation:lySlide .6s cubic-bezier(.2,.7,.25,1) 1.6s both}   /* keyframes = style.css */
-.deck-stage .sx-page[data-e="t65a"] .ds-stage:not(.is-still) .more{animation:sx3-fade .5s ease 2.2s both}
+.deck-stage .sx-page[data-e="t65a"] .ds-stage:not(.is-still) :is(.scene, .ask){animation:sx3-fade .5s ease 2s both}
+.deck-stage .sx-page[data-e="t65a"] .ds-stage:not(.is-still) .band{animation:lySlide .6s cubic-bezier(.2,.7,.25,1) 4s both}   /* keyframes = style.css */
+.deck-stage .sx-page[data-e="t65a"] .ds-stage:not(.is-still) .more{animation:sx3-fade .5s ease 6s both}
 
 /* 67쪽(t65b): 추천 알고리즘 흐름 */
 /* 38-22: 위 = 학생 말풍선(68쪽 40d 와 같은 꼬리 상자), 아래 띠 세 줄 */
@@ -216,11 +220,14 @@
 .sx-page[data-e="t65b"] .scene{left:calc(var(--u) * 110);top:calc(var(--u) * 246);width:calc(var(--u) * 1380)}
 .sx-page[data-e="t65b"] .foot{position:absolute;left:calc(var(--u) * 70);top:calc(var(--u) * 676);width:calc(var(--u) * 1460);height:calc(var(--u) * 180);display:grid;place-items:center;padding:0}
 .sx-page[data-e="t65b"] .foot p{margin:0;font-size:var(--fs-lead);line-height:1.35;white-space:nowrap}
+/* 요청사항40 40-13: 아래 상자 = 쪽이 뜨고 2초 뒤 왼쪽에서 미끄러져 들어옴(0.6초, 66쪽 띠와 같은 움직임). ◀ · 목차 = .is-still (sx-pages-3.js run) */
+.deck-stage .sx-page[data-e="t65b"] .ds-stage:not(.is-still) .foot{animation:lySlide .6s cubic-bezier(.2,.7,.25,1) 2s both}
 
 /* 68쪽(40d): 알고리즘에 갇힘 */
-.sx-page[data-e="40d"] .head{position:absolute;left:0;right:0;top:calc(var(--u) * 76);font-size:var(--fs-h1)}
+.sx-page[data-e="40d"] .head{position:absolute;left:0;right:0;top:calc(var(--u) * 72);font-size:calc(var(--u) * 54)}   /* 40-15: 첫 줄이 길어져 64 크기면 왼쪽 위 활동 탭에 닿고, 말풍선도 두 줄이라 54 로 (전: 76, var(--fs-h1) = 64) */
 .sx-page[data-e="40d"] .head b{color:var(--c-magenta)}
-.sx-page[data-e="40d"] .ask{left:calc(var(--u) * 333);top:calc(var(--u) * 262);width:calc(var(--u) * 932);height:calc(var(--u) * 95);font-size:var(--fs-h2)}
+.sx-page[data-e="40d"] .ask{left:calc(var(--u) * 150);top:calc(var(--u) * 226);width:calc(var(--u) * 1300);height:calc(var(--u) * 134);font-size:var(--fs-h2);line-height:1.25}   /* 40-15: 두 줄 (전: 333, 262, 932 × 95) */
+.sx-page[data-e="40d"] .ask b{color:var(--c-magenta)}
 .sx-page[data-e="40d"] .scene{left:calc(var(--u) * 205);top:calc(var(--u) * 396);width:calc(var(--u) * 1281)}
 
 /* 71쪽(t68a): 여러분의 선택 */

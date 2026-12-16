@@ -47,7 +47,7 @@ const SX3_NEON = "594,263 1006,263 1028,285 1028,783 1006,805 594,805 572,783 57
 Object.assign(SX, {
   // 49쪽 활동 2 표지: 무엇을 알아볼지 알림, 「활동 2」 강조
   "36": sx3Cover("우리가 빠졌던 확증편향이 무엇인지 알아봅시다.", `<div class="ds-label"><i></i>DIGITAL ESCAPE MISSION<i></i></div>`),
-  // 37
+  // 37 (41쪽) · 요청사항40 40-9: 아이 그림을 원본(slide-37)에서 다시 오려 냄 = 머리 오른쪽 · 사슬 양 끝 · 둘레 여백 (?v=3, 크기 = sx-pages-3.css)
   "37": `<div class="ds-stage">
   <div class="ds-frame"></div>${SX3_HUD}
   <div class="ds-head"><div class="ds-title is-plain" style="font-size:var(--fs-h2)">사람은 처음 가진 생각을 <b style="color:var(--c-line)">잘 안 바꾸려 합니다.</b></div></div>
@@ -57,7 +57,7 @@ Object.assign(SX, {
     <path d="M1185 330 C 1100 340, 1050 380, 1010 430" stroke="var(--c-green)"/><path class="x" d="M984 418 l24 24 M1008 418 l-24 24" stroke="var(--c-green)"/>
     <path d="M1185 620 C 1100 610, 1050 570, 1010 530" stroke="var(--c-accent)"/><path class="x" d="M984 518 l24 24 M1008 518 l-24 24" stroke="var(--c-accent)"/>
   </svg>
-  <img class="boy" src="./media/sx/37-boy.webp?v=2" alt="생각을 잠근 아이">
+  <img class="boy" src="./media/sx/37-boy.webp?v=3" alt="생각을 잠근 아이">
   <div class="say">이미 답을 찾았어.</div><div class="dots"><i style="left:0;top:0;width:calc(var(--u) * 22);height:calc(var(--u) * 22)"></i><i style="left:calc(var(--u) * 20);top:calc(var(--u) * 34);width:calc(var(--u) * 13);height:calc(var(--u) * 13)"></i></div>
   <div class="info ds-cut is-flat" style="left:calc(var(--u) * 160);top:calc(var(--u) * 230)"><small>NEW INFO</small><svg class="ic"><use href="#i-find"/></svg><span>새로운 증거</span></div>
   <div class="info ds-cut is-flat tone-magenta" style="left:calc(var(--u) * 160);top:calc(var(--u) * 520)"><small>NEW INFO</small><svg class="ic"><use href="#i-people"/></svg><span>다른 의견</span></div>
@@ -200,30 +200,40 @@ Object.assign(SX, {
     run(stage, done, ctx) { if (!ctx.prev) stage.classList.add("is-still"); }, // shortcut: ctx.prev 가 없는 deck.js 면 늘 끝 모습
   },
   // 66쪽 처음 영상은 내가 골랐음: 영상을 고르던 순간 떠올리기, 「내가 직접 선택한 것」 강조
-  // 38-22: 차례 40c → t65b → t65a. 앞 쪽(t65b)에서 오면(ctx.prev) 말풍선 「그럼 알고리즘 때문이잖아요!」 먼저 → 0.6초 뒤 그림 · 질문 → 1.6초 띠가 왼쪽에서 · 띠 아래 한 줄. ◀ · 목차로 오면 .is-still = 끝 모습
+  // 38-22: 차례 40c → t65b → t65a. 앞 쪽(t65b)에서 오면(ctx.prev) 말풍선 먼저 → 그림 · 질문 → 띠가 왼쪽에서 → 띠 아래 한 줄. ◀ · 목차로 오면 .is-still = 끝 모습
+  // 요청사항40 40-14: 2초 간격 (2초 그림 · 질문, 4초 띠, 6초 아래 한 줄), 말풍선 · 질문 글 바꿈 (전: 0.6 · 1.6 · 2.2초, 「그럼 알고리즘 때문이잖아요!」, 「처음으로 볼 영상을 / 선택했던 순간을 / 떠올려 봅시다.」 「그 영상은 알고리즘이 / …」)
   t65a: {
     html: `<div class="ds-stage">
   <div class="ds-frame"></div>${SX3_HUD}
-  <div class="ds-box say"><span>그럼 알고리즘 때문이잖아요!</span><i class="tail"></i></div>
+  <div class="ds-box say"><span>그럼 확증편향이 아니고<br>알고리즘 때문이잖아요!</span><i class="tail"></i></div>
   <img class="scene" src="./media/sx/t65a-scene.webp?v=1" alt="영상을 고르는 아이">
-  <div class="ds-box ask"><p>처음으로 볼 영상을<br><b>선택했던 순간을</b><br>떠올려 봅시다.</p><p>그 영상은 알고리즘이<br><span class="ds-hl">추천해 준 영상이었나요?</span></p></div>
+  <div class="ds-box ask"><p>첫 영상을 <b>선택했던 순간을</b><br>떠올려 봅시다.</p><p>그 영상도 알고리즘이<br><span class="ds-hl">추천해 준 영상이었나요?</span></p></div>
   <div class="ds-box is-row tone-magenta band"><img class="aim" src="./media/sx/t65a-aim.webp?v=1" alt=""><span>첫 영상은 단서 카드의 내용을 바탕으로 추측한 뒤,<br><span class="ds-hl">내가 직접 선택한 것</span>이었습니다.</span></div>
   <p class="more">이미 카드의 내용만 믿고 다른 가능성은 살펴보지 않은 것이지요.</p>
 </div>`,
     run(stage, done, ctx) { if (!ctx.prev) stage.classList.add("is-still"); },
   },
   // 38-22: 65쪽 바로 뒤(40c → t65b → t65a). 학생 말 말풍선 + 고름 → 알고리즘 → 비슷한 영상 흐름 + 알고리즘 설명 띠, 「확증편향을 강화하기 쉽습니다」 강조
-  t65b: `<div class="ds-stage">
+  // 요청사항40 40-13: 아래 상자 = 2초 뒤 왼쪽에서 미끄러져 들어옴(0.6초, sx-pages-3.css), 첫 줄 「알고리즘」 노랑. 넘김 표시 = 상자가 다 나온 뒤(later + done). ◀ · 목차 = .is-still 끝 모습 · 바로
+  t65b: {
+    later: true,
+    html: `<div class="ds-stage">
   <div class="ds-frame"></div>${SX3_HUD}
   <div class="ds-box ask"><span>추천 영상밖에 볼 수 없어서 다양한 자료를 못 봤어요!</span><i class="tail"></i></div>
   <img class="scene" src="./media/sx/t65b-flow.webp?v=3" alt="고른 영상과 비슷한 영상만 추천되는 흐름">
-  <div class="ds-box tone-magenta foot"><p>알고리즘을 체험한 것입니다.<br>알고리즘은 내가 클릭한 영상과 비슷한 내용을 추천하여,<br><b>확증편향을 강화하기 쉽습니다.</b></p></div>
+  <div class="ds-box tone-magenta foot"><p><span class="ds-hl">알고리즘</span>을 체험한 것입니다.<br>알고리즘은 내가 클릭한 영상과 비슷한 내용을 추천하여,<br><b>확증편향을 강화하기 쉽습니다.</b></p></div>
 </div>`,
-  // 68쪽 알고리즘에 갇혀 추가 정보가 안 나옴: 알고리즘 고리 속 아이, 「알고리즘」「추가 정보」 강조 (▶ 옆 「영상으로 알아보기」 = deck.js SLIDE_VIDNEXT)
+    run(stage, done, ctx) {
+      if (!ctx.prev) { stage.classList.add("is-still"); return done(); }
+      setTimeout(() => ctx.alive() && done(), 2600);
+    },
+  },
+  // 68쪽 알고리즘에 갇혀 추가 정보가 안 나옴: 알고리즘 고리 속 아이 (▶ 옆 「영상으로 알아보기」 = deck.js SLIDE_VIDNEXT)
+  // 요청사항40 40-15: 제목(학생 말) · 말풍선(교사 말) 글 바꿈, 강조 = 「비슷한 정보만」 · 「알고리즘」 · 「새로운 정보」 붉은 분홍 (전: 「알고리즘에 갇혀서 / 추가 정보가 안 나왔어요!」, 「어떻게 추가 정보를 볼 수 있을까요?」)
   "40d": `<div class="ds-stage">
   <div class="ds-frame"></div>${SX3_HUD}
-  <div class="ds-title is-plain head"><b>알고리즘</b>에 갇혀서<br><b>추가 정보</b>가 안 나왔어요!</div>
-  <div class="ds-box ask"><span>어떻게 추가 정보를 볼 수 있을까요?</span><i class="tail"></i></div>
+  <div class="ds-title is-plain head">처음 선택한 영상 이후,<br><b>비슷한 정보만</b> 계속 보이기 시작했어요!</div>
+  <div class="ds-box ask"><span><b>알고리즘</b> 때문입니다.<br>그렇다면 다른 <b>새로운 정보</b>는 어떻게 볼 수 있을까요?</span><i class="tail"></i></div>
   <img class="scene" src="./media/sx/40d-scene.webp?v=1" alt="알고리즘 원통 속 영상 카드, 고민하는 아이, 생각 구름">
 </div>`,
   // 71쪽 어떤 정보를 볼지는 여러분의 선택: 여러 화면 앞에서 고르는 아이, 「여러분의 선택입니다」 강조

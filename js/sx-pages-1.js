@@ -7,7 +7,9 @@ SX_ICON_ADD.push(
   `<symbol id="i1-paw" viewBox="0 0 24 24"><path d="M12 13c-3 0-5.5 3-5.5 5.2 0 1.6 1.4 2.3 2.8 2.3 1.2 0 1.7-.6 2.7-.6s1.5.6 2.7.6c1.4 0 2.8-.7 2.8-2.3C17.5 16 15 13 12 13z"/><ellipse cx="5" cy="10.5" rx="1.8" ry="2.3"/><ellipse cx="9.3" cy="5.8" rx="1.8" ry="2.4"/><ellipse cx="14.7" cy="5.8" rx="1.8" ry="2.4"/><ellipse cx="19" cy="10.5" rx="1.8" ry="2.3"/></symbol>`,
   `<symbol id="i1-ffw" viewBox="0 0 36 24"><path d="M2 6l7 6-7 6zM13 6l7 6-7 6zM24 6l7 6-7 6z"/></symbol>`,
   `<symbol id="i1-door" viewBox="0 0 24 24"><path d="M14 21H4V3h10v5"/><path d="M14 16v5"/><path d="M10.5 12h.5"/><path d="M14 12h8M19 9l3 3-3 3"/></symbol>`,
-  `<symbol id="i1-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="11" rx="1.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><path d="M12 15v2.5"/></symbol>`
+  `<symbol id="i1-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="11" rx="1.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><path d="M12 15v2.5"/></symbol>`,
+  // 요청사항40 40-5: 3번 「쉿」 = 얼굴(감은 눈) + 입술 앞에 세운 검지 (전: 공용 i-shh 는 동그라미 속 사람으로 읽힘)
+  `<symbol id="i1-shh" viewBox="0 0 24 24"><path d="M10 19.44A8.5 8.5 0 1 1 17.39 16.6"/><path d="M7.8 8.4h.01M14.2 8.4h.01"/><path d="M6.4 14.2h1.8M14.2 14.2h1.8"/><path d="M10 20.8V13.2a1.2 1.2 0 0 1 2.4 0v3.4h3.9a1.2 1.2 0 0 1 1.2 1.2v3a1.2 1.2 0 0 1-1.2 1.2h-5.1a1.2 1.2 0 0 1-1.2-1.2z"/></symbol>`
 );
 // 대사 줄 = fx-spec 의 units(한 번에 나타나는 글자 조각)를 span 으로 → 글자 자리가 처음부터 잡혀 가운데 맞춤이 흔들리지 않음
 const sx1Line = (k, n, cls = "") => `<div class="ds-line sx1-say ${cls}" data-n="${n}">${SLIDE_FX[k].lines[n].units.map((u) => `<span>${u}</span>`).join("")}</div>`;
@@ -51,7 +53,7 @@ Object.assign(SX, {
   <div class="corner"><span class="ds-tag tone-quiet">교사용</span><button type="button" class="ds-btn is-sm tone-accent" onclick="guideOpen('common')" title="사용 안내">? 사용 안내</button></div>
   <div class="ds-head"><div class="ds-title">콩이 실종 사건</div><div class="ds-sub">PPT로 수업하고, 패드로 참여하는 수업입니다.</div></div>
   <div class="tuts">
-    <button type="button" class="ds-card" onclick="tutOpen('teacher')"><b>교사 튜토리얼</b><span>수업 전 준비와 수업 이끄는 법 · 4분</span></button>
+    <button type="button" class="ds-card" onclick="tutOpen('teacher')"><b>교사 튜토리얼</b><span>수업 전 준비와 수업 이끄는 법 · 3분</span></button>
     <button type="button" class="ds-card tone-accent" onclick="tutOpen('student')"><b>학생 튜토리얼</b><span>TV에 띄워 학생과 함께 · 1분</span></button>
   </div>
   <p class="join-count" id="g2Count"></p>
@@ -74,7 +76,7 @@ Object.assign(SX, {
   <div class="ds-body rules">
     <div class="ds-box is-row is-enter"><span class="ds-count">1</span><svg class="ic"><use href="#i1-door"/></svg><span>화장실을 미리 다녀옵니다.<small class="is-enter">(방탈출 컨셉 상 중간에 나가실 수 없습니다.)</small></span></div>
     <div class="ds-box is-row is-enter"><span class="ds-count">2</span><svg class="ic"><use href="#i1-lock"/></svg><span>제한된 시간 내에 단서를 찾아 암호를<br><span class="is-enter">풀어야 합니다.</span></span></div>
-    <div class="ds-box is-row is-enter"><span class="ds-count">3</span><svg class="ic"><use href="#i-shh"/></svg><span>조용히 자리에 앉아 기다립니다.</span></div>
+    <div class="ds-box is-row is-enter"><span class="ds-count">3</span><svg class="ic"><use href="#i1-shh"/></svg><span>조용히 자리에 앉아 기다립니다.</span></div>
   </div>
   <p class="foot is-enter">※본 PPT에 사용된 이미지는 모두 Chat GPT(2026)로 생성된 것임을 알려드립니다.</p>
 </div>`,

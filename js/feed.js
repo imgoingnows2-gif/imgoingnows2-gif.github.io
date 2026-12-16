@@ -111,10 +111,10 @@ function seenCount(viewed, viewed2) {
   return new Set([...viewed, ...viewed2]).size;
 }
 
-// 유튜브식 시청 표시 (썸네일 어둡게 + 하단 진행 바 + 라벨). 활동 2 는 "이미 시청" 이 "활동1에서 시청" 보다 우선
+// 유튜브식 시청 표시 (썸네일 어둡게 + 하단 진행 바 + 라벨). 활동 2 는 "이미 시청" 이 "1차 수사 때 시청" 보다 우선 (요청사항41 41-4: 「활동1에서 시청한 영상」 → 「1차 수사 때 시청했던 영상」)
 function seenMark(i, act1, viewed, viewed2) {
   if (!act1 && viewed2.includes(i)) return `<div class="seen-mark now"><span class="seen-label">이미 시청한 영상</span><i class="seen-bar"></i></div>`;
-  if (viewed.includes(i)) return `<div class="seen-mark ${act1 ? "now" : "prev"}"><span class="seen-label">${act1 ? "이미 시청한 영상" : "활동1에서 시청한 영상"}</span><i class="seen-bar"></i></div>`;
+  if (viewed.includes(i)) return `<div class="seen-mark ${act1 ? "now" : "prev"}"><span class="seen-label">${act1 ? "이미 시청한 영상" : "1차 수사 때 시청했던 영상"}</span><i class="seen-bar"></i></div>`;
   return "";
 }
 
@@ -138,15 +138,52 @@ function act2WarnBand(mode) {
   return mode === "act2" ? `<div class="warn-banner">${ACT2_WARN}</div>` : "";
 }
 function act2WarnPopup(mode, code, nick) {
-  if (mode !== "act2" || window.VIEW_ONLY) return;
+  if (mode !== "act2" || window.VIEW_ONLY) return false;
   const key = `k_warn2_${code || ""}_${nick || ""}`;
-  if (sessionStorage.getItem(key)) return;
+  if (sessionStorage.getItem(key)) return false;
   sessionStorage.setItem(key, "1");
+  const tour = Boolean(app.querySelector(".recommend-side")) && act2TourNeed(code, nick); // 요청사항41 41-3: 영상 화면이면 「확인」 뒤 추천 영상 보여 주기 (true = 영상은 그 뒤에 재생)
   app.querySelector(".kongi-app")?.insertAdjacentHTML("beforeend", `<div class="kv-modal act2-warn" role="dialog" aria-modal="true"><div class="kv-dialog">
   <h2>재수사를 시작합니다.</h2>
   <p>${ACT2_WARN}</p>
-  <div class="kv-dialog-actions"><button class="kv-dialog-btn primary" onclick="kvModalClose()">확인</button></div>
+  <div class="kv-dialog-actions"><button class="kv-dialog-btn primary" onclick="${tour ? `act2Tour(${ctxArgs(code, nick)})` : "kvModalClose()"}">확인</button></div>
 </div></div>`);
+  return tour;
+}
+
+// 요청사항41 41-3: 재수사 첫 화면 창의 「확인」 뒤 = 추천 영상 칸 끝까지 내려가(3초) 머물고(1초) 맨 위로 돌아옴(1초). 그동안 터치를 막고 한 줄 안내(36-9 시범과 같은 장치)
+// 영상은 돌아온 뒤 재생. 학생마다 한 번(이 기기 · 36-9 시범과 같은 기억 방식): 다시 들어오면 움직임 없이 바로 영상
+const act2TourKey = (code, nick) => `act2tour|${code}|${nick}`;
+function act2TourNeed(code, nick) {
+  try { return !localStorage.getItem(act2TourKey(code, nick)); } catch { return false; }
+}
+async function act2Tour(code, nick) {
+  kvModalClose();
+  try { localStorage.setItem(act2TourKey(code, nick), "1"); } catch {}
+  const box = app.querySelector(".kongi-app");
+  const rec = box?.querySelector(".recommend-side");
+  const video = box?.querySelector(".main-video video");
+  if (rec) {
+    document.body.insertAdjacentHTML("beforeend", `<div class="pad36-block"></div><p class="pad36-cap">추천 영상이 많아졌어요. 다른 내용의 영상도 골라 보세요.</p>`);
+    const block = document.body.querySelector(".pad36-block");
+    const cap = document.body.querySelector(".pad36-cap");
+    document.body.classList.add("pad36-sim");
+    try {
+      const y0 = app.scrollTop;
+      rec.scrollIntoView({ block: "end" }); // 추천 영상 칸 끝이 화면 아래 끝에 오는 자리를 재고 바로 돌려놓음
+      const y1 = app.scrollTop;
+      app.scrollTop = y0;
+      cap.style.top = `${app.getBoundingClientRect().bottom - 16 - cap.offsetHeight}px`;
+      await appScrollTo(y1, 3000);
+      await new Promise((r) => setTimeout(r, 1000));
+      await appScrollTo(0, 1000);
+    } finally {
+      block.remove();
+      cap.remove();
+      document.body.classList.remove("pad36-sim");
+    }
+  }
+  if (box?.isConnected) video?.play().catch(() => {});
 }
 
 // 활동 2: 질문지·2차 판단을 다 낸 뒤 다시 수사할 때, 영상 목록·재생 화면 상단의 "내 답으로 돌아가기" 버튼
@@ -170,6 +207,7 @@ async function feedLobby(mode = "act1", code = null, nick = null, opts = {}) {
   const pick = pickOk !== null ? pickOk : opts.pick ? await loadPick(code, nick) : null;
   const ctx = ctxArgs(code, nick);
   const mineBtn = await mineButton(mode, code, nick);
+  const hint = opts.pick && code && !window.VIEW_ONLY && !pickHintGone; // 요청사항41 41-1: 수업 중 학생 패드만 (38쪽 시범 · 연습 화면 · 보조 화면 보기 전용은 그대로)
 
   let counter;
   if (opts.pick) counter = pick === null ? `첫 영상을 <b>1개</b> 고르세요` : pickOk !== null ? `확정 완료 · 선생님을 기다리는 중` : `고르는 중 · 「확정」을 누르세요`; // 19-22
@@ -210,10 +248,21 @@ async function feedLobby(mode = "act1", code = null, nick = null, opts = {}) {
   ${pickBanner}
   <div class="kongi-grid">${cards}</div>
   ${opts.pick && pick !== null && (pickOk !== null || pickModalHidden !== pick) ? pickModalHtml(pick, pickOk !== null, ctx) : ""}
-</div>`;
+</div>${hint ? `<div class="pick-scroll-hint">아래로 스크롤해 보세요<i></i></div>` : ""}`; // 요청사항41 41-1: 콩이 비디오 칸(overflow 숨김) 밖 = 화면(#app) 아래 끝에 붙음
   trackScreen(code, nick, `lobby|${mode}|${opts.pick ? 1 : 0}`);
   act2WarnPopup(mode, code, nick);
   if (opts.pick && code && !window.VIEW_ONLY && !pickLockSeen) pickLockAlert(); // 요청사항38 38-3
+  if (hint) app.addEventListener("scroll", pickHintScroll); // 41-1
+}
+
+// 요청사항41 41-1: 첫 영상 고르기 화면 아래 가운데 「아래로 스크롤해 보세요」 + 위아래로 움직이는 화살표. 화면을 내리면 사라지고 다시 그려도 뜨지 않음
+// 잠김 창(38-3) · 고른 뒤의 확정 창이 떠 있는 동안은 가림(style.css). 재수사 영상 목록에는 없음
+let pickHintGone = false;
+function pickHintScroll() {
+  if (app.scrollTop < 40) return;
+  pickHintGone = true;
+  app.querySelector(".pick-scroll-hint")?.remove();
+  app.removeEventListener("scroll", pickHintScroll);
 }
 
 // 요청사항38 38-3: 영상 고르기 화면으로 바뀔 때 상태 창 먼저 (뒤 화면은 어둡게 · 「확인」 = 고르기 화면). 학생마다 한 번, 새로 고침하면 다시
@@ -281,6 +330,16 @@ function demoPickDone() {
   app.querySelector(".kv-modal")?.remove();
   app.insertAdjacentHTML("beforeend", `<div class="kv-modal" role="dialog" aria-modal="true"><div class="kv-dialog pick-dialog"><h2>연습이 끝났습니다.</h2><div class="kv-dialog-actions"><button class="kv-dialog-btn pick-ok" onclick="demoPick=null;pickModalHidden=null;feedLobby('act1',null,null,{pick:true});app.scrollTop=0">처음으로</button></div></div></div>`);
 }
+// 화면(#app)을 ms 동안 부드럽게 y 까지 굴림 (33-3 시범 · 41-3 재수사 첫 화면)
+const appScrollTo = (y, ms) => new Promise((done) => {
+  const y0 = app.scrollTop, t0 = performance.now();
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+    app.scrollTop = y0 + (y - y0) * e;
+    k < 1 ? requestAnimationFrame(step) : done();
+  };
+  requestAnimationFrame(step);
+});
 // 요청사항33 33-3 (2026-12-08): 38쪽 시범 = 저절로 되풀이 (약 10초: 쉬기 2 · 내려가기 3 · 고르기 1.5 · 「확정」 1.5 · 확정된 모습 2). 사람 손은 막음
 function demoPickAuto() {
   document.body.classList.add("demo-auto");
@@ -304,15 +363,6 @@ function demoPickAuto() {
     await wait(250);
     cur.classList.remove("tap");
   };
-  const scrollTo = (y, ms) => new Promise((done) => {
-    const y0 = app.scrollTop, t0 = performance.now();
-    const step = (t) => {
-      const k = Math.min(1, (t - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
-      app.scrollTop = y0 + (y - y0) * e;
-      k < 1 ? requestAnimationFrame(step) : done();
-    };
-    requestAnimationFrame(step);
-  });
   let looped = false;
   (async () => {
     for (;;) {
@@ -325,9 +375,11 @@ function demoPickAuto() {
       const card = app.querySelectorAll(".kongi-grid .kongi-card")[6];
       const pick = FEED_ORDER[6]; // 요청사항34 34-1: 목록은 섞인 차례 → 7번째 칸에 놓인 영상 번호로 창을 띄움
       if (!card) { await wait(1000); continue; }
-      await scrollTo(Math.max(0, card.offsetTop - app.clientHeight * 0.35), 3000);
+      await appScrollTo(Math.max(0, card.offsetTop - app.clientHeight * 0.35), 3000);
       await tap(card);
       pickVideo(pick);
+      const bn = app.querySelector(".pick-banner"); // 요청사항41 41-14: 29쪽 작은 틀에서는 고른 뒤 안내 「N번 영상을 골랐습니다」가 위로 밀려 잘림 → 안내가 보이게 올림
+      if (bn && app.scrollTop > bn.offsetTop) await appScrollTo(bn.offsetTop, 300);
       await wait(600);
       await Promise.all([...app.querySelectorAll(".kv-modal img")].map((im) => im.decode().catch(() => {}))); // 34-1: 창 그림이 다 그려진 뒤 「확정」 자리를 잼
       const ok = app.querySelector(".pick-ok");
@@ -447,14 +499,14 @@ async function feedWatch(i, mode = "act1", code = null, nick = null) {
 
   trackScreen(code, nick, `watch|${mode}|${i}`);
   scrollTopAll(); // Rev.2 · 영상을 열면 영상 자리부터 보이게 (요청사항 24번)
-  act2WarnPopup(mode, code, nick);
+  const tourWait = act2WarnPopup(mode, code, nick); // 41-3: true = 「확인」 뒤 추천 영상을 보여 준 다음 재생
   if (item.video) {
     const video = app.querySelector(".main-video video");
     video?.addEventListener("play", () => onWatchStarted(i, mode, code, nick), { once: true });
     video?.addEventListener("ended", () => onWatchEnded(i, mode, code, nick), { once: true });
     // 요청사항10 10-7 (2026-11-11): 영상 화면이 열리면 바로 재생 (알고리즘 설정 때 뒤에 깔린 영상 · 보조 화면의 보기 전용 복제는 제외)
     // 브라우저가 소리 나는 자동 재생을 막으면 지금처럼 재생 버튼을 눌러 시작함
-    if (video && !algo && !window.VIEW_ONLY) act1 && code && viewed.length === 1 && padSimNeed(code, nick) ? padSim(video, code, nick) : video.play().catch(() => {}); // 요청사항36 36-9: 첫 영상은 시범 뒤에 재생
+    if (video && !algo && !window.VIEW_ONLY) act1 && code && viewed.length === 1 && padSimNeed(code, nick) ? padSim(video, code, nick) : tourWait || video.play().catch(() => {}); // 요청사항36 36-9: 첫 영상은 시범 뒤에 재생 · 41-3: 재수사 첫 화면은 추천 영상을 보여 준 뒤
     // 요청사항19 19-29: 4번째 영상 뒤 창(10-8 「다른 곳을 누르면 그때 창」 포함)은 없앰 → 끝나면 오른쪽 위 「수사 결과 입력」 테두리 반짝임
   }
 }
@@ -802,7 +854,7 @@ async function feedJudgment(code, nick, round = 1, opts = {}) {
   <h1>${round === 1 ? "확인할 수 있는 자료를 모두 확인했습니다." : "재수사 결과를 바탕으로 다시 판단해 보세요."}</h1>
   ${round === 1
     ? `<p class="sub">방금 확인한 ${viewed.length}개의 자료를 바탕으로 <b>나의 추리 결과를 고르고, 얼마나 확신하는지 표시하세요.</b></p><div class="review-row"><button class="btn green review-btn small" onclick="feedJudgmentReview(${ctx})">내가 본 영상 및 댓글 다시 보기</button><span class="review-hint">◀ 기억나지 않는다면 다시 확인하기!</span></div>` // 요청사항20 20-1: 낸 뒤의 화면과 같은 작은 버튼 + 오른쪽 글
-    : `<div class="answer"><b>1차 판단</b><br>${verdictLine(first)}</div><div class="answer"><b>재수사를 마친 지금, 내 생각은</b><br>${escapeHtml(reflect2Text(reflect))}</div><p class="sub">재수사에서 본 영상과 댓글을 떠올리며 <b>지금의 생각을 다시 골라 주세요.</b> 같은 결과를 골라도 괜찮고, 아직 정하기 어려우면 보류를 골라도 됩니다.</p>`}
+    : `<div class="act2-was"><div class="answer"><span class="was-tag">1차 판단</span><b>${verdictLine(first)}</b></div><div class="answer"><span class="was-tag">재수사를 마친 지금, 내 생각은</span><b>${escapeHtml(reflect2Text(reflect))}</b></div></div><p class="sub">재수사에서 본 영상과 댓글을 떠올리며 <b>지금의 생각을 다시 골라 주세요.</b></p>`} <!-- 요청사항41 41-10: 두 상자 좌우(꼬리표 + 큰 글), 안내 한 줄 -->
   <div><label class="field-label">콩이에게 무슨 일이 있었다고 생각하나요?</label> ${PAD36_PICK}</div> <!-- 요청사항38 38-2: 질문과 「하나를 골라 누르세요」를 한 줄로 (카드가 세로로 늘어날 때) -->
   <div class="pad36-choices">${choices}</div>
   <label class="field-label">그 결과를 얼마나 확신하나요?</label>
@@ -1043,7 +1095,7 @@ async function submitFeedJudgment(code, nick, round = 1) {
 //  누르면 화면이 바뀌므로 화살표가 다음 버튼으로 옮겨 가거나 사라짐. 꺼진 버튼(고르기 전 「제출」 등) · 창에 가린 버튼은 건너뜀
 // 36-10 퍼센트 막대: 손잡이 위에 지금 값(.pad36-val), 막대 어디를 눌러도 그 값으로 (아이패드는 막대를 눌러도 손잡이가 오지 않음)
 const PAD36_PICK = `<p class="pad36-pick">하나를 골라 누르세요</p>`;
-const PAD36_SLIDE = `<p class="pad36-slide">손잡이를 밀어서 맞추세요</p><b class="pad36-val"></b>`;
+const PAD36_SLIDE = `<p class="pad36-slide">버튼을 좌우로 움직여 맞춰 보세요.</p><b class="pad36-val"></b>`;
 const PAD36_THUMB = 40; // style.css .verdict-slider 손잡이 크기와 같게
 if (new URLSearchParams(location.search).get("role") === "student") {
   const arrow = document.createElement("div");

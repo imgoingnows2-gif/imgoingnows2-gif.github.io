@@ -140,12 +140,12 @@ Object.assign(SX, {
     <div class="ds-box is-row"><img src="./media/sx/17-sound.webp?v=1" alt="소리 나는 스피커"><span>영상을 <b>너무 큰 소리</b>로 듣지 않습니다.</span></div>
   </div>
 </div>`,
-  // 35a
+  // 35a (39쪽) · 요청사항40 40-25: 제목 「진짜 미션」 40 아래로 (전: 위에서 120)
   "35a": `<div class="ds-stage">
   <div class="ds-frame"></div>${SX2B_TAB}
   <img class="pic" src="./media/sx/35a-photo.webp?v=1" alt="콩이 사진" style="left:calc(var(--u) * 70);top:calc(var(--u) * 122);width:calc(var(--u) * 240);transform:rotate(-4deg)">
   <img class="pic" src="./media/sx/35a-file.webp?v=1" alt="사건 파일" style="right:calc(var(--u) * 60);top:calc(var(--u) * 90);width:calc(var(--u) * 280)">
-  <div class="ds-head" style="top:calc(var(--u) * 120)"><div class="ds-title" style="display:flex;align-items:center;gap:var(--sp-xl)"><svg class="ic" style="font-size:.7em;color:var(--c-text)"><use href="#i-aim"/></svg>진짜 <em>미션</em></div></div>
+  <div class="ds-head" style="top:calc(var(--u) * 160)"><div class="ds-title" style="display:flex;align-items:center;gap:var(--sp-xl)"><svg class="ic" style="font-size:.7em;color:var(--c-text)"><use href="#i-aim"/></svg>진짜 <em>미션</em></div></div>
   <div class="goals">
     <div class="ds-box"><span class="ds-no tone-accent"><svg class="ic"><use href="#i-warn"/></svg></span><p>탈출을 방해한<br><b>함정의 정체</b>를 밝히고</p></div>
     <div class="ds-box"><span class="ds-no"><svg class="ic"><use href="#i-pin"/></svg></span><p>콩이의<br><b>정확한 위치</b>를 찾아</p></div>

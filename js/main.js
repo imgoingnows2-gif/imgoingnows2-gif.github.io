@@ -20,7 +20,7 @@ function home() {
   const role = params.get("role");
   if (role === "student") {
     document.body.classList.add("role-student");
-    if (params.get("view") !== "1") frameOn(1280, 720); // 25-10 // 요청사항18 18-6: 오른쪽 아래 Netlify 표시만큼 아래 빈 자리
+    if (params.get("view") !== "1") frameOn(...(params.get("demo") === "pick" ? [896, 546] : [1280, 720])); // 25-10 // 요청사항41 41-14: 메인 화면 29쪽 태블릿 안 시범만 작은 틀(태블릿 화면 칸 1238:755 비율) → 1600×900 에서 본문 26px 넘게 // 요청사항18 18-6: 오른쪽 아래 Netlify 표시만큼 아래 빈 자리
     // 요청사항19 19-15 (2026-11-15): 오른쪽 위 「전체화면」 (입장 화면부터 늘 · 보조 화면에 비치는 보기 전용 학생 화면에는 넣지 않음 · 쓸 수 없는 기기는 버튼 없음)
     // 요청사항29 29-6: 메인 화면 38쪽 태블릿 안의 연습 화면 (첫 영상 고르기만 · 저장 없음 · 전체화면 버튼 없음)
     if (params.get("demo") === "pick") {

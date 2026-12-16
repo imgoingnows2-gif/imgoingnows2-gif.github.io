@@ -55,6 +55,11 @@
   clip-path:polygon(var(--cut-s) 0, 100% 0, 100% calc(100% - var(--cut-s)), calc(100% - var(--cut-s)) 100%, 0 100%, 0 var(--cut-s));opacity:0;animation:news-badge 1.3s ease-out .55s forwards}   /* Rev.23 .news-badge */
 .sx-page[data-e="15"] .foot{position:absolute;right:calc(var(--u) * 52);top:calc(var(--u) * 842);margin:0;font:400 calc(var(--u) * 22)/1.2 var(--f-pixel);opacity:0;animation:fx-fadein .4s ease-out .95s forwards}   /* Rev.23 .news-foot */
 .sx-page[data-e="15"].fx-hold :is(.news, .badge, .foot){animation-play-state:paused}
+/* 요청사항40 40-7: 안내 글 상자 (js sx2Hint). 화면 전체가 누름 자리(누르면 사라짐), 상자는 가운데. 기사가 들어온 뒤(0.6초) 0.3초 나타나고, 4초 뒤 0.5초 흐려지며 사라짐 */
+.sx-page[data-e="15"] .sx2-hint{position:absolute;inset:0;z-index:5;display:grid;place-items:center;animation:sx2-hint-in .3s ease .6s both, sx2-hint-out .5s ease 4.9s forwards}
+.sx-page[data-e="15"] .sx2-hint .ds-box{--fill:var(--c-bg-deep);padding:var(--sp-3xl) var(--sp-5xl);font-size:var(--fs-lead);line-height:1.3;white-space:nowrap}
+@keyframes sx2-hint-in { from { opacity:0; } }
+@keyframes sx2-hint-out { to { opacity:0; } }
 
 /* 17쪽(t17a) 탈출 조건 안내: 큰 판 안 왼쪽 원본 문 그림 · 문 오른쪽 위 큰 세 줄 · 아래 세 단계 (자리 = 원본 그림 37-6) */
 .sx-page:is([data-e="t17a"], [data-e="18"], [data-e="16"], [data-e="16b"]) .ds-head{top:calc(var(--u) * 104)}   /* 37-2 왼쪽 활동 탭(아래 끝 108)에 제목이 닿지 않게 */
@@ -104,6 +109,12 @@
 
 /* 23 · 24쪽(16 · 16b) 단서카드 지급 = 34쪽(16c, sx-pages-2b.css) 과 같은 판 */
 .sx-page:is([data-e="16"], [data-e="16b"]) .ds-box.is-fig > img{width:100%;height:auto;flex:1;min-height:0;object-fit:contain;mix-blend-mode:normal}
+/* 요청사항40 40-8: 14 · 15 · 25쪽(16 · 16b · 16c = 같은 판 sx2Case). 부제 = 제목과 카드(번호 상자 위 끝) 사이 가운데로 22 올림
+   번호 = 기울인 글자가 오른쪽으로 쏠려(잉크 왼쪽 여백 36 · 오른쪽 27) 4 왼쪽으로 → 상자 가운데. 글 = 번호 상자와 한 줄(1.26em) 띄움. 1 · 3번 그림 = 전 크기(높이 335)의 85%, 2번 패드는 그대로 */
+.sx-page:is([data-e="16"], [data-e="16b"], [data-e="16c"]) .ds-head > .ds-sub{margin-top:calc(var(--u) * -22)}
+.sx-page:is([data-e="16"], [data-e="16b"], [data-e="16c"]) .ds-box.is-fig > .ds-no{padding:0 calc(var(--sp-3) + var(--u) * 4) 0 calc(var(--sp-3) - var(--u) * 4)}
+.sx-page:is([data-e="16"], [data-e="16b"], [data-e="16c"]) .ds-box.is-fig > p{margin-top:1.26em}
+.sx-page:is([data-e="16"], [data-e="16b"], [data-e="16c"]) .ds-body > .ds-box.is-fig:is(:nth-child(1), :nth-child(5)) > img{flex:none;width:auto;height:calc(var(--u) * 285);margin:auto 0}
 /* 공용 (24 · 34쪽, 현행 hx-pick · hx-zoom 채용 37-8): 고른 칸 = tone-accent 로 노랗게 + 빛이 지지직 켜진 뒤 짙게 빛남 (안쪽 불투명: 빛이 비쳐 흐려지지 않게) */
 .ds-box.sx-pick{--fill:var(--c-bg-deep);--sx-glow:drop-shadow(0 0 var(--glow-near) var(--tone)) drop-shadow(0 0 var(--glow-far) var(--tone));filter:var(--sx-glow);animation:sx-neon .6s steps(1, end) both}
 @keyframes sx-neon { 0%, 35% { filter:none; } 20%, 50%, 100% { filter:var(--sx-glow); } }

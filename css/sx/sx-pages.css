@@ -1,6 +1,6 @@
 /* =====================================================================
    sx-pages.css · Rev.23 SciFi: 슬라이드를 HTML 쪽으로 다시 짠 쪽의 자리
-   - 부품 모양과 값 = css/sx/tokens.css · pages.css · components.css (원본: Data/디자인시스템_SciFi)
+   - 부품 모양과 값 = css/sx/tokens.css · pages.css · components.css (참고 견본: Design/디자인시스템_SciFi, 기준은 이 작업본)
    - 여기에는 쪽마다 자리(위치 · 크기)만 둠. 쪽 내용 = js/sx-pages.js
    ===================================================================== */
 .deck-stage .sx-page { background:#000; }

@@ -29,7 +29,7 @@
 .sx-page[data-e="1"] .name{position:absolute;left:calc(var(--u) * 130);top:calc(var(--u) * 650);display:flex;align-items:center;gap:var(--sp-xl);font-size:var(--fs-h2)}
 .sx-page[data-e="1"] .name .ic{font-size:1.1em}
 .sx-page[data-e="1"] .name .ffw{width:1.5em;color:var(--c-line)}
-.sx-page[data-e="1"] .door{position:absolute;right:calc(var(--u) * 200);top:calc(var(--u) * 110);width:calc(var(--u) * 370);padding:calc(var(--u) * 10)}
+.sx-page[data-e="1"] .door{position:absolute;right:calc(var(--u) * 200);top:calc(var(--u) * 80);width:calc(var(--u) * 370);padding:calc(var(--u) * 10)}   /* 요청사항40 40-4: 30 위로 (전: 110) */
 .sx-page[data-e="1"] .door img{--c:calc(var(--cut-m) - var(--u) * 6);width:100%;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
 
 /* 3쪽 (2) 약속 세 줄: 번호 · 아이콘 · 글. Rev.23 처럼 0.15초 간격으로 0.4초 동안 나타남 (화면도 0.4초 페이드 인) */
