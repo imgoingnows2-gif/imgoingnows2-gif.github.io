@@ -59,7 +59,7 @@ Object.assign(SX, {
 </div>`,
     run: (stage) => { stage.querySelector('[onclick="deckMonitor()"]').disabled = !deckCode; }, // 방이 생기기 전에는 보조 화면을 열 수 없음 (guideMarkup 과 같음)
   },
-  // 2쪽 (1) 수업 표지: 「확증편향 인지하기」가 제목(원본 글씨처럼 기울인 검은고딕 + 색번짐, 37-4), 「콩이 실종 사건」은 사건 이름. 삽화 = 빛이 새는 문과 발자국
+  // 2쪽 (1) 수업 표지: 「확증편향 인지하기」가 제목(원본 글씨처럼 기울인 검은고딕, 37-4 · 38-9: 흰색 + 하늘색 한 색, 색번짐 없음), 「콩이 실종 사건」은 사건 이름. 삽화 = 빛이 새는 문과 발자국
   "1": `<div class="ds-stage">
   <div class="ds-frame"></div>
   <div class="ttl"><div class="ds-title">확증편향<svg class="ic"><use href="#i-find"/></svg></div><div class="ds-title"><em>인지하기</em></div></div>
@@ -80,6 +80,7 @@ Object.assign(SX, {
 </div>`,
     run: (stage) => sx1Exit(stage, 2),
   },
+  // 요청사항38 38-10: 아래 3 ~ 12 = 4쪽(키 3) 안의 장면 10개 (deck.js DECK_SCENES). 「N쪽」 = 합치기 전 쪽 번호
   // 4쪽 (3) 어둠 속 침묵: 대사 「[ ... ]」 한 조각씩
   "3": { later: true, run: sx1Talk(3), html: `<div class="ds-stage is-black">${sx1Line(3, 0, "sx1-low")}</div>` },
   // 5쪽 (4) 깨어나 묻는 말: 한 조각씩, 떠날 때 글자가 앞에서부터 지워짐

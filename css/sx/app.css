@@ -25,12 +25,12 @@ body { background:var(--c-bg); color:var(--c-text); }
 /* ===== 1. 깎은 틀 (components.css 의 깎은 모서리를 크기를 바꾸지 않고 입힘)
    선 = 원래 테두리(굵기 그대로, 색만 --sx-l) 또는 테두리 없는 것은 안쪽 그림자 고리(--sx-r). 깎인 빗변의 선은 바탕 그라데이션 두 장으로 그림
    --sx-c 깎는 크기 · --sx-w 빗변 선 굵기(원래 테두리 굵기와 맞춤) · --sx-l 선 색 · --sx-f 안쪽 · --sx-g 안쪽 빛 ===== */
-.sxc, .btn, .deck-btn, .deck-newroom, .choice, .panel, .stat, .toc-item, .gd-q, .guide2 .g3-big, .deck-bar .deck-head .case-tabs button.case-tab,
-.pad-chip, .pad-alert, .deck-todo, .nav36-auto, .chip,
-.fs-btn, .group-btn, .activity-shell, .mtd-grid section, .resource-card, .sns-modal.c3-modal, .kv-dialog, .kv-mine, .kv-all, .kv-search,
+.sxc, .btn:where(:not(.role-student *)), .deck-btn, .deck-newroom, .choice:where(:not(.role-student *)), .panel:where(:not(.role-student *)), .stat, .toc-item, .gd-q, .guide2 .g3-big, .deck-bar .deck-head .case-tabs button.case-tab,
+.pad-chip, .pad-alert, .deck-todo, .nav36-auto, .chip:where(:not(.role-student *)),
+.fs-btn:where(:not(.role-student *)), .group-btn:where(:not(.role-student *)), .activity-shell:where(:not(.role-student *)), .mtd-grid section:where(:not(.role-student *)), .resource-card:where(:not(.role-student *)), .sns-modal.c3-modal:where(:not(.role-student *)), .kv-dialog:where(:not(.role-student *)), .kv-mine:where(:not(.role-student *)), .kv-all:where(:not(.role-student *)), .kv-search:where(:not(.role-student *)),
 .tv-think, .tv-slide.html:not(.think), .core-box, .final-clear, .c3-res-box, .c3-res-avg, .c3-lesson-box, .yt-fail,
-.mon2 .mbox, .mon2 .mon-ltab, .mon2 .tbtn, .mon2 button.mini, .mon-dropnum, .tut-nx, .tut-pv, .tut-go,
-:is(input:not([type=checkbox], [type=radio], [type=range], [type=color]), textarea, select):not(.deck-stage *) {
+.mon2 .mbox, .mon2 .mon-flow, .mon2 .mon-ltab, .mon2 .tbtn, .mon2 button.mini, .mon-dropnum, .tut-nx, .tut-pv, .tut-go,
+:is(input:not([type=checkbox], [type=radio], [type=range], [type=color]), textarea, select):not(.deck-stage *):where(:not(.role-student *)) {
   --sx-c:var(--cut-s); --sx-w:1.5px; --sx-r:0px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); --sx-g:transparent;
   border-radius:0 !important;
   border-color:var(--sx-l) !important;
@@ -40,6 +40,7 @@ body { background:var(--c-bg); color:var(--c-text); }
     var(--sx-f) !important;
   box-shadow:inset 0 0 0 var(--sx-r) var(--sx-l), inset 0 0 var(--glow-far) var(--sx-g) !important;
 }
+/* 요청사항38 38-1: 학생 화면(body.role-student)은 이 깎은 틀 · 2절 · 6절 색 · 8절 네모 모서리를 쓰지 않고 9-1절(현행 모양) */
 /* 깎은 틀은 바깥 테두리선(outline)이 잘리므로 키보드 초점은 안쪽에 */
 :is(.btn, .deck-btn, .deck-newroom, .choice, .toc-item, .gd-q, .guide2 .g3-big, .case-tab):focus-visible { outline:2px solid var(--c-accent); outline-offset:-4px; }
 /* 깎은 틀(clip-path)은 안에 든 겹 창 · 화살표까지 자르므로, 그런 것이 들어 있는 동안은 깎지 않음 (모서리만 네모로) */
@@ -47,13 +48,13 @@ body { background:var(--c-bg); color:var(--c-text); }
 
 /* ===== 2. 버튼 (Atoms · Buttons) ===== */
 /* 기본 .btn = 채움(주 동작) · .alt = 선 · .green / .pink = 뜻 색 채움 */
-.btn { --sx-l:var(--c-line); --sx-f:var(--c-line); color:var(--c-ink) !important; letter-spacing:var(--ls-btn); transition:filter var(--t-fast); }
-.btn.alt { --sx-l:var(--c-line); --sx-f:var(--c-panel-2); --sx-g:color-mix(in srgb, var(--c-line) 35%, transparent); color:var(--c-text) !important; }
-.btn.green { --sx-l:var(--c-green); --sx-f:var(--c-green); color:var(--c-ink) !important; }
-.btn.pink { --sx-l:var(--c-magenta); --sx-f:var(--c-magenta); color:var(--c-ink) !important; }
+.btn:where(:not(.role-student *)) { --sx-l:var(--c-line); --sx-f:var(--c-line); color:var(--c-ink) !important; letter-spacing:var(--ls-btn); transition:filter var(--t-fast); }
+.btn.alt:where(:not(.role-student *)) { --sx-l:var(--c-line); --sx-f:var(--c-panel-2); --sx-g:color-mix(in srgb, var(--c-line) 35%, transparent); color:var(--c-text) !important; }
+.btn.green:where(:not(.role-student *)) { --sx-l:var(--c-green); --sx-f:var(--c-green); color:var(--c-ink) !important; }
+.btn.pink:where(:not(.role-student *)) { --sx-l:var(--c-magenta); --sx-f:var(--c-magenta); color:var(--c-ink) !important; }
 .btn:hover:not(:disabled), .deck-btn:hover:not(:disabled), .gd-q:hover, .guide2 .g3-big:hover, .toc-item:hover, .deck-newroom:hover:not(:disabled) { filter:brightness(1.2); }
 .btn:active:not(:disabled), .deck-btn:active:not(:disabled) { filter:brightness(.85); }
-.btn:disabled, .deck-btn:disabled { --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); --sx-g:transparent; color:var(--c-text-off) !important; opacity:1; filter:none; }
+.btn:disabled:where(:not(.role-student *)), .deck-btn:disabled { --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); --sx-g:transparent; color:var(--c-text-off) !important; opacity:1; filter:none; }
 
 /* ===== 3. 메인 화면 윗쪽 바 (Organisms · Navigation bar = .ds-bar) ===== */
 .deck-bar { background:var(--c-panel); border-bottom-color:var(--c-line-dim); color:var(--c-text); }
@@ -80,10 +81,14 @@ body { background:var(--c-bg); color:var(--c-text); }
 .deck-bar .deck-head .case-tabs button.case-tab { --sx-c:var(--cut-xs); --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); --sx-r:1px; color:var(--c-text-sub); }
 .deck-bar .deck-head .case-tabs button.case-tab:hover { --sx-f:var(--c-panel-2); color:var(--c-text); }
 .deck-bar .deck-head .case-tabs button.case-tab.on { --sx-l:var(--c-line); --sx-f:var(--c-line); color:var(--c-ink); }
+/* 요청사항38 38-24: 「멈 열기」 「추 열기」 「다 열기」 = 64쪽 멈 · 추 · 다 색 (tone-magenta · 기본 파랑 · tone-green). 지금 단계 = 채움, 나머지 = 테두리 */
+.deck-bar .case-steps .case-step { --sx-c:4px; --sx-w:1px; --sx-r:1px; --sx-l:var(--tone); --sx-f:var(--c-panel); --sx-g:transparent; color:var(--tone); }
+.deck-bar .case-steps .case-step.on { --sx-f:var(--tone); color:var(--c-ink); }
+.deck-bar .case-steps .case-step:hover:not(.on) { --sx-f:var(--c-panel-2); }
 /* 「패드로 활동 중」 딱지 = Tag tone-accent · 「패드를 보세요」 큰 알림 */
 .pad-chip { --sx-c:var(--cut-xs); --sx-w:2px; --sx-l:var(--c-accent); --sx-f:color-mix(in srgb, var(--c-accent) 16%, var(--c-bg)); color:var(--c-accent); }
 .pad-alert { --sx-c:var(--cut-m); --sx-w:3px; --sx-l:var(--c-accent); --sx-f:color-mix(in srgb, var(--c-bg) 90%, transparent); --sx-g:color-mix(in srgb, var(--c-accent) 45%, transparent); color:var(--c-accent); }
-.nav36-auto { --sx-c:var(--cut-xs); --sx-r:1px; --sx-l:var(--c-line-dim); --sx-f:color-mix(in srgb, var(--c-bg) 70%, transparent); color:var(--c-text-sub); }
+.nav36-auto { --sx-c:var(--cut-xs); --sx-w:2px; --sx-r:0px; --sx-l:var(--c-accent); --sx-f:var(--c-accent); color:var(--c-ink); }   /* 38-10: 노란 딱지 (style.css 크기 · 깜빡이는 점) */
 /* 할 일 띠 (주황 → 경고 노랑) */
 .deck-todo { --sx-w:2px; --sx-l:var(--c-accent); --sx-f:color-mix(in srgb, var(--c-accent) 14%, var(--c-panel)); color:var(--c-text); }
 .deck-todo b { border-radius:0; background:var(--c-accent); color:var(--c-ink); clip-path:polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px); }
@@ -128,23 +133,23 @@ body { background:var(--c-bg); color:var(--c-text); }
 /* 학생 화면 위 글줄: 영어 낱말만 라벨 글꼴 (Orbitron 의 3 이 한글 사이에서 ㅋ 처럼 보여 숫자는 본문 글꼴) */
 @font-face { font-family:"SX Label A"; src:url("fonts/Orbitron.woff2") format("woff2"); font-weight:400 700; font-display:swap; unicode-range:U+0041-005A, U+0061-007A; ascent-override:90.5%; descent-override:21.2%; line-gap-override:3.3%; }
 .brand { font-family:"SX Label A", var(--sx-font); color:var(--c-line-soft); }
-.sub { color:var(--c-text-sub); }
-.tag { color:var(--c-line-soft); }
-.notice { color:var(--c-accent); }
-.danger { color:var(--c-danger); }
-.success { color:var(--c-green); }
-hr { border-top-color:var(--c-line-dim); }
+.sub:where(:not(.role-student *)) { color:var(--c-text-sub); }
+.tag:where(:not(.role-student *)) { color:var(--c-line-soft); }
+.notice:where(:not(.role-student *)) { color:var(--c-accent); }
+.danger:where(:not(.role-student *)) { color:var(--c-danger); }
+.success:where(:not(.role-student *)) { color:var(--c-green); }
+hr:where(:not(.role-student *)) { border-top-color:var(--c-line-dim); }
 /* 선택지 = Radio buttons (고름 = 하늘 선 + 안쪽 빛) */
-.choice { --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); color:var(--c-text); }
-.choice:hover { --sx-f:var(--c-panel-2); }
-.choice.selected { --sx-l:var(--c-line); --sx-f:var(--c-panel-2); --sx-g:color-mix(in srgb, var(--c-line) 45%, transparent); }
+.choice:where(:not(.role-student *)) { --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); color:var(--c-text); }
+.choice:hover:where(:not(.role-student *)) { --sx-f:var(--c-panel-2); }
+.choice.selected:where(:not(.role-student *)) { --sx-l:var(--c-line); --sx-f:var(--c-panel-2); --sx-g:color-mix(in srgb, var(--c-line) 45%, transparent); }
 /* 입력칸 = Text fields */
-:is(input:not([type=checkbox], [type=radio], [type=range], [type=color]), textarea, select):not(.deck-stage *) { --sx-l:var(--c-line-dim); --sx-f:var(--c-bg); color:var(--c-text); }
-:is(input:not([type=checkbox], [type=radio], [type=range], [type=color]), textarea, select):not(.deck-stage *):focus { --sx-l:var(--c-line); --sx-g:color-mix(in srgb, var(--c-line) 45%, transparent); outline:none; }
-:is(input, textarea):not(.deck-stage *)::placeholder { color:var(--c-text-sub); }
+:is(input:not([type=checkbox], [type=radio], [type=range], [type=color]), textarea, select):not(.deck-stage *):where(:not(.role-student *)) { --sx-l:var(--c-line-dim); --sx-f:var(--c-bg); color:var(--c-text); }
+:is(input:not([type=checkbox], [type=radio], [type=range], [type=color]), textarea, select):not(.deck-stage *):where(:not(.role-student *)):focus { --sx-l:var(--c-line); --sx-g:color-mix(in srgb, var(--c-line) 45%, transparent); outline:none; }
+:is(input, textarea):not(.deck-stage *):where(:not(.role-student *))::placeholder { color:var(--c-text-sub); }
 input.wrong:not(.deck-stage *) { --sx-l:var(--c-danger); }
 /* 작은 딱지 = Tag */
-.chip { --sx-c:var(--cut-xs); --sx-r:1px; --sx-l:var(--c-line); --sx-f:color-mix(in srgb, var(--c-line) 16%, var(--c-bg)); color:var(--c-line-soft); }
+.chip:where(:not(.role-student *)) { --sx-c:var(--cut-xs); --sx-r:1px; --sx-l:var(--c-line); --sx-f:color-mix(in srgb, var(--c-line) 16%, var(--c-bg)); color:var(--c-line-soft); }
 
 /* ===== 7. 홈 화면 (1쪽 .guide-page) ===== */
 .guide2 h1 { font-family:var(--sx-display); font-weight:400; color:var(--c-text); }
@@ -163,90 +168,161 @@ input.wrong:not(.deck-stage *) { --sx-l:var(--c-danger); }
 /* ===== 8. 둥근 모서리 없앰 (규칙서 「모양」: 둥근 모서리와 원은 쓰지 않음). 크기 · 자리는 그대로
    뺀 것: 슬라이드(.deck-stage, 1쪽 홈 빼고) · 이야기 속 앱 흉내(.avatar, 메신저 s1- · msgr, SNS 글, 영상 앱 설정 화면 .algo-set) · 실물 흉내(태블릿 테두리, 수첩) · 진행 고리 · 라디오 단추 ===== */
 body *:not(.deck-stage *, .avatar, .ai-av, [class*="s1-"], [class*="s1-"] *, [class*="msgr"], [class*="msgr"] *, .sns-post, .sns-post *, .sns-thread, .sns-thread *, .sns-av,
-  .algo-set, .algo-set *, .tv-tablet, .tv-tablet *, .tv5-side, .tv5-side *, .c3-noti-card, .c3-noti-card *, .tv-ring, .tv-ring *, input[type=radio], input[type=checkbox]),
+  .algo-set, .algo-set *, .tv-tablet, .tv-tablet *, .tv5-side, .tv5-side *, .c3-noti-card, .c3-noti-card *, input[type=radio], input[type=checkbox], .role-student *),
 .deck-stage .guide-page * { border-radius:0 !important; }
 
-/* ===== 9. 학생 패드 화면 ===== */
-/* 전체화면 단추 (학생 · 보조 화면 오른쪽 위) = 바 버튼과 같게 */
+/* ===== 9. 보조 화면에도 쓰는 부품 (학생 화면 모양은 9-1절) ===== */
+/* 전체화면 단추 (보조 화면 오른쪽 위) = 바 버튼과 같게 */
 .fs-btn { --sx-c:var(--cut-xs); --sx-l:var(--c-line); --sx-f:var(--c-panel-2); --sx-w:1px; color:var(--c-text); }
 .fs-btn.on { --sx-l:var(--c-accent); --sx-f:color-mix(in srgb, var(--c-accent) 16%, var(--c-bg)); color:var(--c-accent); }
-/* 번호 고르기 (보조 화면 제외 번호도 같은 모양) */
-.group-btn, .mon-dropnum { --sx-c:var(--cut-xs); --sx-w:1px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); color:var(--c-text); }
-.group-btn.selected { --sx-l:var(--c-line); --sx-f:var(--c-line); color:var(--c-ink); }
-.group-btn.used { color:var(--c-text-sub); }
-.used-dot { background:var(--c-green); }
-/* 활동 틀 · 멈.추.다 칸 · 자료 카드 · 도전 3 창 */
-.activity-shell { --sx-c:var(--cut-m); --sx-w:1px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); }
-.mtd-grid section { --sx-w:1px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel-2); }
-.mtd-stop { color:var(--c-magenta); } .mtd-chu { color:var(--c-accent); } .mtd-da { color:var(--c-line); }
-.mtd-line { border-color:var(--c-line-dim); background:var(--c-bg); }
-.resource-card { --sx-w:1px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); color:var(--c-text); }
-.resource-card.selected { --sx-l:var(--c-line); --sx-f:var(--c-panel-2); --sx-g:color-mix(in srgb, var(--c-line) 45%, transparent); }
-.sns-modal.c3-modal { --sx-c:var(--cut-m); --sx-w:1px; --sx-l:var(--c-line); --sx-f:var(--c-panel); color:var(--c-text); }
-.c3-modal .sns-modal-title { color:var(--c-line-soft); }
-.c3-modal .choice.selected { --sx-l:var(--c-line); --sx-f:var(--c-panel-2); }
-.c3-modal p.c3-real-end { border-color:var(--c-accent); background:color-mix(in srgb, var(--c-accent) 8%, transparent); color:var(--c-text); }
-.c3-modal p.pad36-who { background:var(--c-accent); color:var(--c-ink); }
-/* 받은 답 · 기다림 · 그림 칸 */
+/* 보조 화면 제외 번호 */
+.mon-dropnum { --sx-c:var(--cut-xs); --sx-w:1px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); color:var(--c-text); }
+/* 받은 답 · 딴짓 표시 */
 .answer { border-left-color:var(--c-line); background:var(--c-bg); }
-.waiting { background:var(--c-panel); color:var(--c-text-sub); }
-.media { border-color:var(--c-line-dim); background:var(--c-bg); color:var(--c-text-sub); }
-.activity-shell .pad36-ref { border-color:var(--c-green); background:var(--c-green); color:var(--c-ink); }
 .away-tag { background:var(--c-danger); color:var(--c-ink); }
-/* 확신 막대 = Sliders (가는 막대 + 네모 손잡이) */
-body.role-student .verdict-slider input[type=range]::-webkit-slider-runnable-track { background:var(--c-line-dim); }
-body.role-student .verdict-slider input[type=range]::-webkit-slider-thumb { border-color:var(--c-line); border-radius:0; background:var(--c-core); }
-body.role-student .verdict-slider input[type=range]::-moz-range-thumb { border-color:var(--c-line); border-radius:0; background:var(--c-core); }
 
-/* ===== 10. 영상 앱(KONGI VIDEO) · AI 챗봇: 흰 바탕 → 어두운 바탕 (설정 화면 algo- 와 댓글 .avatar 는 예외라 그대로) ===== */
-.kongi-app { --kv-text:var(--c-text); --kv-sub:var(--c-text-sub); --kv-link:var(--c-line-soft); --kv-warn:var(--c-danger); background:var(--c-bg); color:var(--c-text); }
-.kongi-card, .recommend-card, .reply, .reply b, .reply p { color:var(--c-text); }
-.kongi-card-tag { color:var(--c-line-soft); }
-.kongi-thumb, .recommend-card>div, .recommend-thumb { background:var(--c-panel-2); }
-.placeholder-thumb, .video-placeholder, .mini-placeholder { background:linear-gradient(135deg, var(--c-panel-2), var(--c-panel)); color:var(--c-text-sub); }
-.watch-meta { border-bottom-color:var(--c-line-dim); color:var(--c-text-sub); }
-.recommend-side { border-top-color:var(--c-line-dim); }
-.comment { border-bottom-color:var(--c-line-dim); }
-.comment-thread { border-top-color:var(--c-line-dim); }
-.comment span, .reply span, .kongi-intro .kv-four, .kongi-app .pick-banner span { color:var(--c-text-sub); }
-.comment-thread details { color:var(--c-line-soft); }
-.reply { background:var(--c-panel); }
-.kongi-app .recommend-card:hover { background:var(--c-panel-2); }
-.author-badge { background:color-mix(in srgb, var(--c-line) 16%, var(--c-bg)); color:var(--c-line-soft); box-shadow:inset 0 0 0 1px var(--c-line); }
-.card-no, .seen-label { background:color-mix(in srgb, var(--c-bg) 85%, transparent); color:var(--c-text); }
-.seen-bar::after { background:var(--c-danger); }
-/* 영상 앱 머리 줄: 로고 · 찾기 칸 · 내 페이지 · 모두 보기 */
-.kv-mark { border-color:var(--c-line); color:var(--c-line-soft); }
-.kv-search { --sx-c:var(--cut-xs); --sx-w:1px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); color:var(--c-text-sub); }
-.kv-mine { --sx-c:var(--cut-xs); --sx-w:2px; --sx-l:var(--c-accent); --sx-f:color-mix(in srgb, var(--c-accent) 16%, var(--c-bg)); color:var(--c-accent); }
-.kv-all { --sx-c:var(--cut-xs); --sx-w:2px; --sx-l:var(--c-line); --sx-f:var(--c-panel-2); color:var(--c-text); }
-.kv-all b { color:var(--c-line-soft); }
-.kv-counter { color:var(--c-text-sub); } .kv-counter b { color:var(--c-text); }
-/* 알림 띠 (노랑 → 경고 노랑 토큰) */
-.pick-banner, .limit-banner { border-color:var(--c-green); background:color-mix(in srgb, var(--c-green) 10%, transparent); }
-.kongi-app .pick-banner, .kongi-app .pad36-sync { border-color:var(--c-accent); background:color-mix(in srgb, var(--c-accent) 12%, var(--c-bg)); color:var(--c-text); }
-.kongi-intro .kv-rule { border-left-color:var(--c-accent); background:color-mix(in srgb, var(--c-accent) 10%, transparent); }
-.kv-head .limit-banner { background:var(--c-accent); color:var(--c-ink); }
-.kv-head .limit-banner span { color:var(--c-ink); }
-.kv-head .limit-banner .btn { --sx-l:var(--c-ink); --sx-f:var(--c-ink); color:var(--c-text) !important; }
-.kv-head .limit-banner.only-btn { background:transparent; }
-.kv-head .limit-banner.only-btn .btn { --sx-l:var(--c-accent); --sx-f:var(--c-accent); color:var(--c-ink) !important; }
-.kv-head .warn-banner { background:var(--c-danger-deep); color:var(--c-text); }
-/* 영상 고르기 창 */
-.kv-dialog { --sx-c:var(--cut-m); --sx-w:1px; --sx-l:var(--c-line); --sx-f:var(--c-panel); color:var(--c-text); }
-.kv-dialog h2 { color:var(--c-text); }
-.kv-dialog p, .kv-modal.algo-hold .kv-dialog p { color:var(--c-text-sub); }
-.kv-dialog .kv-dialog-warn { background:color-mix(in srgb, var(--c-danger) 14%, var(--c-bg)); color:var(--c-danger); }
-.kv-dialog-btn, .pick-dialog .kv-dialog-btn { border-color:var(--c-line); background:var(--c-panel-2); color:var(--c-text); }
-.kv-dialog-btn.primary { border-color:var(--c-line); background:var(--c-line); color:var(--c-ink); }
-.pick-dialog .kv-dialog-btn.pick-ok { border-color:var(--c-accent); background:var(--c-accent); color:var(--c-ink); }
-/* AI 챗봇 (도전 3): 칸 · 말풍선 · 입력칸 = Text fields */
-.ai-chat { background:var(--c-bg); color:var(--c-text); }
-.ai-top, .ai-input { background:var(--c-panel); border-color:var(--c-line-dim); }
-.ai-bubble { background:var(--c-panel-2); border-color:var(--c-line-dim); color:var(--c-text); }
-.ai-bubble.me { background:var(--c-line); border-color:var(--c-line); color:var(--c-ink); }
-.ai-note, .ai-typing, .ai-ph { color:var(--c-text-sub); }
-.ai-send { background:var(--c-line); color:var(--c-ink); }
+/* ===== 9-1. 학생 화면 = 현행 모양 (요청사항38 38-1)
+   Project_Rev.23_현행 css/ds/hx-app.css 0절, 3~8절, 12절의 학생 화면 규칙을 body.role-student 안에만 옮김
+   콩이 비디오(.kongi-app)는 원본(style.css) 모양 그대로: 흰 바탕, 검은 글씨, 둥근 모서리, 남색 머리 줄, 연노랑 알림 띠, 주황 화살표 (예전 10절의 어두운 바탕은 뺌) */
+body.role-student { --bevel:1; --u:.0625cqw; --cut-s:calc(var(--u) * 12); --cut-m:calc(var(--u) * 30); --bw-1:max(1px, calc(var(--u) * 1.5)); --bw-2:max(1px, calc(var(--u) * 3));
+  --glow-near:calc(var(--u) * 3); --glow-far:calc(var(--u) * 16); }   /* 현행 크기 단위 = 틀 가로의 1/1600 */
+@supports not (corner-shape:bevel) { body.role-student { --bevel:0; } }   /* 모르는 브라우저 = 네모 모서리 */
+body.role-student :is(.kongi-app, .s1-web, .s1-chat, .s1-toast, .s1-art, .sns-post, .ai-row, .c3-toon) { font-family:Arial, "Noto Sans KR", sans-serif; }   /* 흉내 앱은 원래 글씨체 */
+body.role-student .shell > .title { font-family:var(--f-display); font-weight:400; line-height:1.453; transform:skewX(var(--skew)); }
+/* 버튼 (현행 3절): 양 끝이 뾰족한 육각, 선 1.5, 빛 번짐 두 겹 */
+body.role-student :is(.btn, .pad36-ref):not(.kongi-app *) { --hx-cut:min(calc(var(--u) * 18), 12px);
+  border:var(--bw-1) solid var(--tone-core) !important; border-radius:calc(var(--hx-cut) * var(--bevel)) / calc(50% * var(--bevel)) !important; corner-shape:bevel;
+  background:var(--c-panel-2) !important; color:var(--c-text) !important; font-weight:800;
+  box-shadow:0 0 var(--glow-near) var(--tone), 0 0 var(--glow-far) var(--tone-deep) !important; transition:filter var(--t-fast); }
+body.role-student .btn:hover:not(:disabled) { filter:brightness(1.15); }
+body.role-student .btn:disabled:not(.kongi-app *) { opacity:.45; filter:none; box-shadow:none !important; }
+body.role-student :is(.btn.green, .btn.review-btn, .pad36-ref) { --tone:var(--c-green); --tone-deep:var(--c-green-deep); --tone-core:#e6fff4; }
+body.role-student .btn.pink { --tone:var(--c-magenta); --tone-deep:var(--c-magenta-deep); --tone-core:#ffe6fa; }
+body.role-student .btn.alt { --tone:var(--c-line-dim); --tone-deep:transparent; --tone-core:var(--c-line-dim); }
+/* 작은 버튼 (전체화면 · 다시 보기): 깎는 크기 10, 빛 번짐 없음 */
+body.role-student :is(.fs-btn, .btn.small, .btn.compact):not(.kongi-app *) { --tone:var(--c-line-dim); --tone-deep:transparent; --tone-core:var(--c-line-dim); --hx-cut:min(calc(var(--u) * 10), 9px);
+  border:var(--bw-1) solid var(--tone-core) !important; border-radius:calc(var(--hx-cut) * var(--bevel)) / calc(50% * var(--bevel)) !important; corner-shape:bevel;
+  background:var(--c-panel-2) !important; color:var(--c-text) !important; box-shadow:none !important; font-weight:700; }
+body.role-student .fs-btn.on { --tone-core:var(--c-accent); background:var(--c-accent) !important; color:var(--c-ink) !important; }
+/* 선택지 · 번호 (현행 4절): 깎는 크기 12, 조용한 선. 고르면 하늘 32% 바탕 + 빛 */
+body.role-student :is(.choice, .group-btn) { --hx-cut:var(--cut-s); border:var(--bw-1) solid var(--c-line-dim) !important; border-radius:calc(var(--hx-cut) * var(--bevel)) !important; corner-shape:bevel;
+  background:var(--c-panel) !important; color:var(--c-text); box-shadow:none !important; }
+body.role-student :is(.choice.selected:not(.c3-who-btn), .group-btn.selected) { border-color:var(--c-core) !important; background:color-mix(in srgb, var(--c-line) 32%, var(--c-panel)) !important; color:var(--c-text) !important;
+  box-shadow:0 0 var(--glow-near) var(--c-line), 0 0 var(--glow-far) var(--c-line-deep) !important; }
+body.role-student .choice.verdict-choice.hold { border-style:dashed !important; }
+body.role-student .choice:not(.c3-who-btn)::before { border-radius:calc(22% * var(--bevel)) !important; corner-shape:bevel; border-width:var(--bw-2); }
+body.role-student .choice.selected:not(.c3-who-btn)::before { border-color:var(--c-line) !important; background:var(--c-line) !important; box-shadow:inset 0 0 0 4px var(--c-panel-2) !important; }
+body.role-student .group-btn .used-dot { border-radius:0; background:var(--c-green); }
+/* 확신 막대 (현행 5절): 곧은 띠 + 깎은 네모 손잡이 */
+body.role-student .verdict-slider input[type=range] { accent-color:var(--c-line); }
+body.role-student .verdict-slider input[type=range]::-webkit-slider-runnable-track { border-radius:0; background:var(--c-line-dim); }
+body.role-student .verdict-slider input[type=range]::-webkit-slider-thumb { border-color:var(--c-core); border-radius:calc(22% * var(--bevel)); corner-shape:bevel; background:var(--c-line);
+  box-shadow:0 0 var(--glow-near) var(--c-line), 0 0 var(--glow-far) var(--c-line-deep); }
+body.role-student .verdict-slider input[type=range]::-moz-range-track { border-radius:0; background:var(--c-line-dim); }
+body.role-student .verdict-slider input[type=range]::-moz-range-thumb { border-color:var(--c-core); border-radius:0; background:var(--c-line); }
+body.role-student .pad36-val { color:var(--c-line); }
+body.role-student .verdict-slider.held .pad36-val { color:var(--c-text-sub); }
+body.role-student :is(.pad36-pick, .pad36-slide) { color:var(--c-accent); }
+/* 입력 칸 (현행 6절) */
+body.role-student :is(.panel, .activity-shell, .c3-modal, .sns-modal, .ui-dialog) :is(textarea, input[type=text], input[type=number], input:not([type])):not(:is(.kongi-app, .s1-web, .s1-chat, .sns-post, .ai-row) *) {
+  border:var(--bw-1) solid var(--c-line-dim) !important; border-radius:calc(var(--cut-s) * var(--bevel)) !important; corner-shape:bevel; background:var(--c-bg) !important; color:var(--c-text); }
+body.role-student :is(.panel, .activity-shell, .c3-modal, .sns-modal, .ui-dialog) :is(textarea, input[type=text], input[type=number], input:not([type])):not(:is(.kongi-app, .s1-web, .s1-chat, .sns-post, .ai-row) *):focus {
+  outline:0; border-color:var(--c-core) !important; box-shadow:0 0 var(--glow-near) var(--c-line), 0 0 var(--glow-far) var(--c-line-deep); }
+/* 카드 · 창 (현행 7절): 네 모서리를 깎은 카드, 밝은 하늘 선, 빛 번짐 두 겹. 「멈」 창(.sns-modal) = 분홍 */
+body.role-student :is(.panel, .activity-shell, .ui-dialog:where(:not(.msgr-win)), .sns-modal) { --hx-cut:var(--cut-m);
+  border:var(--bw-1) solid var(--c-line) !important; border-radius:calc(var(--hx-cut) * var(--bevel)) !important; corner-shape:bevel;
+  background:color-mix(in srgb, var(--c-panel) 92%, transparent) !important; box-shadow:0 0 var(--glow-near) var(--c-line), 0 0 var(--glow-far) var(--c-line-deep) !important; }
+body.role-student .sns-modal { border-color:var(--c-magenta) !important; box-shadow:0 0 var(--glow-near) var(--c-magenta), 0 0 var(--glow-far) var(--c-magenta-deep) !important; }
+body.role-student .ui-modal { background:color-mix(in srgb, var(--c-bg-deep) 78%, transparent); }
+/* 글 색 (현행 12절) */
+body.role-student .join-count { color:var(--c-line); }
+body.role-student .join-warn { color:var(--c-danger); }
+body.role-student button.code-fixed .code { color:var(--c-line-soft); }
+body.role-student :is(.activity-shell, .panel) .tag { color:var(--c-line-soft); }
+body.role-student .w-note { border-top-color:var(--c-line-dim) !important; color:var(--c-text-sub); }
+body.role-student .activity-shell .pad36-card { color:var(--c-accent); }
+/* 웹툰 이름표 · 위 한 줄, 콩이 비디오 밖의 화살표(현행: 곧은 노랑 + 남색 테) */
+body.role-student .pad36-tag { border:var(--bw-1) solid var(--c-ink); }
+body.role-student .pad36-tag.me { background:var(--c-accent); }
+body.role-student .c3-modal p.pad36-who { border-radius:calc(var(--cut-s) * var(--bevel)); corner-shape:bevel; background:var(--c-accent); color:var(--c-ink); }
+body.role-student:not(:has(.kongi-app)) .pad36-arrow { filter:drop-shadow(0 0 1px var(--c-ink)) drop-shadow(0 0 1px var(--c-ink)) drop-shadow(0 2px 4px rgba(0,0,0,.45)); }
+body.role-student:not(:has(.kongi-app)) .pad36-arrow i::before { border-radius:0; background:var(--c-accent); }
+body.role-student:not(:has(.kongi-app)) .pad36-arrow i::after { border-left-color:var(--c-accent); }
+
+/* 요청사항38 38-2 배치 (16:9 틀 안, 콩이 비디오 · AI 챗봇 대화 창은 지금처럼 위에서 시작)
+   · 선택지가 없는 화면: 카드를 세로 가운데. 화면보다 길면 위에서 시작해 넘김
+   · 선택지가 있는 화면: 카드가 화면 높이를 채우고, 선택지 묶음이 남는 높이를 나눠 가짐. 선택지 글씨 = 82쪽(도전 1 다) 크기 하나 */
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) { display:flex; flex-direction:column; }
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .activity-shell { width:100%; }   /* 가운데 맞춤 칸(margin auto)이 글 폭으로 줄지 않게 = 가로는 지금대로 */
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > :is(:first-child:not(.brand), .brand + *) { margin-top:auto; }   /* 위 한 줄(활동 3 · …)은 맨 위 그대로 */
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .brand { margin-bottom:24px; }   /* 카드와의 사이 = 예전 .panel 위 여백 */
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > :last-child { margin-bottom:auto; }
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > :is(.panel, .activity-shell):has(.choice) { flex:1 0 auto; display:flex; flex-direction:column; margin-bottom:16px; }   /* 아래 16 = 카드 빛 번짐이 틀 끝에 잘리지 않게 */
+html.frame16 body.role-student > #app > :is(.panel, .activity-shell):has(.choice) :is(.choice, .da-choices, .pad36-choices) { flex:1 1 auto; }
+body.role-student .da-choices { display:flex; flex-direction:column; }
+body.role-student .choice:not(.c3-who-btn) { font-size:17px; font-weight:700; }
+
+/* 요청사항39 39-1: 입장 화면(student.js studentJoin) = 「N번으로 계속하기」 · 방 코드 · 빨간 주의 글이 다 있어도 스크롤 없이 한 화면.
+   번호 버튼 한 줄 8개 · 다섯 줄 · 높이 44px(세로로 세운 패드도 같은 8개: style.css 900px 아래 5개 규칙을 덮음). 버튼 옆 안내 · 코드 옆 인원 · 「내 번호」 옆 주의 글을 한 줄에.
+   보조 화면 제외 번호 판(.mon-dropnum)은 다른 단추라 그대로 */
+html.frame16 body.role-student > #app:has(.student-grid) > .brand { margin-bottom:12px; }
+html.frame16 body.role-student > #app:has(.student-grid) > h1.title { margin-bottom:0; font-size:44px; line-height:1.25; }
+html.frame16 body.role-student .panel:has(> .student-grid) { margin-top:10px; padding:18px 24px; display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:18px; row-gap:10px; align-items:center; }
+html.frame16 body.role-student .panel:has(> .student-grid) > * { margin:0; grid-column:1 / -1; }
+html.frame16 body.role-student .panel:has(> .student-grid) > :is(.resume-btn, .code-fixed, label) { grid-column:1; }
+html.frame16 body.role-student .panel:has(> .student-grid) > :is(.resume-hint, .join-count, .join-warn, #roomCode) { grid-column:2; }
+html.frame16 body.role-student .panel:has(> .student-grid) > .btn:last-child { justify-self:start; }
+html.frame16 body.role-student .panel:has(> .student-grid) > .group-grid.student-grid { grid-template-columns:repeat(8, minmax(0,1fr)); gap:6px; }
+html.frame16 body.role-student .panel:has(> .student-grid) > .student-grid .group-btn { min-height:44px; padding:0 4px; }
+
+/* 요청사항39 39-9: 학생 화면 스크롤 줄이기 (1180×820 · 820×1180 둘 다 같은 1280×720 틀. 글 크기는 그대로, 여백 · 상자 높이만)
+   · 도전 2 추 기사 고르기: 패드 폭과 관계없이 2열 2줄(style.css 600px 아래 한 줄 규칙을 덮음) · 상자 높이 120 → 88 */
+body.role-student .resource-grid { grid-template-columns:repeat(2, minmax(0,1fr)); margin:14px 0; }
+body.role-student .resource-card { min-height:88px; }
+/* · 활동 2 · 활동 4 멈.추.다 세 칸: 세로 패드도 세 칸 나란히(style.css 900px 아래 한 줄 규칙을 덮음), 칸 안 · 위아래 여백을 줄임 */
+html.frame16 body.role-student .activity-shell:has(> .mtd-grid) { padding-top:14px; padding-bottom:14px; }
+html.frame16 body.role-student .activity-shell:has(> .mtd-grid) > h1 { margin-bottom:0; }
+html.frame16 body.role-student .activity-shell:has(> .mtd-grid) > .mtd-grid { grid-template-columns:repeat(3, minmax(0,1fr)); margin-top:12px; }
+html.frame16 body.role-student .activity-shell:has(> .mtd-grid) > .mtd-grid section { padding:14px 16px; display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:10px; align-content:start; }
+html.frame16 body.role-student .activity-shell:has(> .mtd-grid) > .mtd-grid section > * { grid-column:1 / -1; }
+html.frame16 body.role-student .activity-shell:has(> .mtd-grid) > .mtd-grid section :is(h3, p) { margin:4px 0; }
+html.frame16 body.role-student .activity-shell:has(> .mtd-grid) > .mtd-grid section .answer { margin:8px 0 0; padding-top:8px; padding-bottom:8px; }
+html.frame16 body.role-student .activity-shell:has(> .mtd-grid) > .mtd-grid section > b[class^=mtd] { grid-column:1; line-height:1.1; }   /* 큰 글자 옆에 칸 제목 (활동 4 다 칸에 답이 둘 있을 때도 한 화면) */
+html.frame16 body.role-student .activity-shell:has(> .mtd-grid) > .mtd-grid section > b[class^=mtd] + h3 { grid-column:2; align-self:center; margin:0; }
+html.frame16 body.role-student .activity-shell:has(> .mtd-grid) > .waiting { margin:8px 0 0; padding:10px 18px; }
+/* · 도전 2 다(내 게시글 어떻게 할까요?): 추에서 본 자료 | 내가 올린 게시글 | 미리보기 세 칸 나란히, 그 아래 선택지 셋을 한 줄로 */
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .panel:has(> .da-compare) { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); column-gap:16px; align-content:start; padding:12px 22px; }
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .panel:has(> .da-compare) > * { grid-column:1 / -1; }
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .panel:has(> .da-compare) > h2 { margin:4px 0; }
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .panel:has(> .da-compare) > .da-label { grid-column:1; grid-row:3; margin:0; }
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .panel:has(> .da-compare) > .res-tog { grid-column:1; margin:6px 0 0; }
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .panel:has(> .da-compare) > .res-tog:nth-child(4) { grid-row:4; }
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .panel:has(> .da-compare) > .res-tog:nth-child(5) { grid-row:5; align-self:start; }
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .panel:has(> .da-compare) .res-tog-head { padding:10px 12px; }
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .panel:has(> .da-compare) .res-tog-head b { word-break:keep-all; }
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .panel:has(> .da-compare) > .da-compare { display:contents; }
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .panel:has(> .da-compare) > .da-compare > div { grid-row:3 / span 3; }
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .panel:has(> .da-compare) > .da-compare > div:first-child { grid-column:2; }
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .panel:has(> .da-compare) > .da-compare > div:last-child { grid-column:3; }
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .panel:has(> .da-compare) > .da-compare .da-label { margin:0; }
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .panel:has(> .da-compare) .da-empty { min-height:200px; }   /* 비어 있는 미리보기 = 게시글 카드만큼 */
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .panel:has(> .da-compare) > .da-choices { flex-direction:row; gap:12px; margin-top:6px; }
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .panel:has(> .da-compare) > .da-choices .choice { flex:1 1 0; margin:0; padding-top:12px; padding-bottom:12px; word-break:keep-all; }
+html.frame16 body.role-student > #app:not(:has(.kongi-app, .c3-talk)) > .panel:has(> .da-compare) > .btn { margin-top:8px; }
+
+/* 요청사항38 38-4: 멈 · 추 · 다 = 메인 화면 64쪽 색 (tokens.css tone-magenta · 기본 하늘 파랑 · tone-green). 74 · 108쪽 세 칸 큰 글자 · 칸 안 강조선, 도전 꼬리표(student.js t-stop · t-chu · t-da) */
+body.role-student :is(.mtd-stop, .tag.t-stop, .sns-modal-title.t-stop) { color:var(--c-magenta); }
+body.role-student :is(.mtd-chu, .tag.t-chu, .sns-modal-title.t-chu) { color:var(--c-line); }
+body.role-student :is(.mtd-da, .tag.t-da, .sns-modal-title.t-da) { color:var(--c-green); }
+body.role-student .mtd-grid section:has(.mtd-stop) .answer { border-left-color:var(--c-magenta); }
+body.role-student .mtd-grid section:has(.mtd-da) .answer { border-left-color:var(--c-green); }
+
+/* 요청사항38 38-5: 주 동작 버튼 = 노랑 채움 · 어두운 남색 글씨 (한 화면에 하나). 누를 수 없을 때 = 테두리만 흐리게. 보조 버튼(.alt · 참고 · 다시 보기) = 테두리만 */
+body.role-student .btn:not(.alt, .small, .compact, .review-btn, .pad36-ref, .kongi-app *) { --tone:var(--c-accent); --tone-deep:var(--c-accent-deep); --tone-core:var(--c-accent); }
+body.role-student .btn:not(.alt, .small, .compact, .review-btn, .pad36-ref, :disabled, .kongi-app *) { background:var(--c-accent) !important; color:var(--c-ink) !important; }
+
+/* ===== 10. 메인 화면 첫 영상 확정 판의 번호 (학생 화면의 콩이 비디오는 9-1절대로 원본) ===== */
+:where(.pick-card) .card-no { background:color-mix(in srgb, var(--c-bg) 85%, transparent); color:var(--c-text); }
 
 /* ===== 11. 교사 메인 화면 (웹앱 칸: 생각 칸, 핵심 발견, 결과 칸) · 연한 무대 · 태블릿 · 수첩은 시안(.ds-stage.is-light, .ds-tablet, .ds-note)과 같아 그대로 ===== */
 .tv-think { --sx-c:var(--cut-m); --sx-w:2px; --sx-l:var(--c-line); --sx-f:var(--c-panel-2); }
@@ -289,7 +365,9 @@ body:has(.c3-noti) .pad-alert { left:calc(50% - var(--tvsw) * .142); top:calc(56
 .nav36-cd-note b { color:var(--c-accent); }
 
 /* ===== 12. 보조 화면 (monitor.js · cue.js): 칸 · 탭(Content switcher) · 작은 단추 ===== */
-.mon2 .mbox { --sx-c:var(--cut-s); --sx-w:1px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); }
+/* 요청사항38 38-6: 칸 다섯(수업 흐름 · 현재 화면 · 교사 체크리스트 · 다음 화면 · 교사 진행 대본, 학생 현황 · 딴짓 탭도 같은 칸) = 밝은 하늘색 1.5px 선 · 속은 화면 바탕(#06122a)보다 한 단계 밝게, 빛 없음. 칸 안 작은 상자는 그대로 */
+.mon2 .mbox, .mon2 .mon-flow { --sx-c:var(--cut-s); --sx-w:1.5px; --sx-l:var(--c-line-soft); --sx-f:var(--c-panel-2); border-width:1.5px; }
+.mon2 .mon-flow { border-style:solid; margin:.9cqw 0 .7cqw .7cqw; }   /* 화면 가장자리에 붙으면 왼쪽 · 아래 선이 보이지 않아 오른쪽 칸들과 같은 만큼 띄움 */
 .mon2 .mon-ltab { --sx-c:var(--cut-xs); --sx-w:1px; --sx-l:var(--c-line-dim); --sx-f:var(--c-panel); color:var(--c-text-sub); }
 .mon2 .mon-ltab.on { --sx-l:var(--c-line); --sx-f:var(--c-line); color:var(--c-ink); }
 .mon2 .mon-ltab.hot { --sx-l:var(--c-danger-deep); --sx-f:color-mix(in srgb, var(--c-danger) 14%, var(--c-bg)); color:var(--c-danger); }

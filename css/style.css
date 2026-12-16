@@ -6051,7 +6051,7 @@ body.deck-on:not(.monitor-on) .tv-stage > .tv-slide.html:not(.mid) {
 .deck-tip small { display:block; margin-top:2px; font-size:14px; font-weight:600; color:#ffb39a; }
 .deck-tip[hidden] { display:none; }
 /* 25-8 검수 (2026-11-22): 웹앱 쪽 = 가운데 화면이 화면 가득이라 ▶ 왼쪽에 두면 글을 가림 → 오른쪽 아래 제출 고리 바로 왼쪽 (고리 = 화면 높이의 9.4%, 오른쪽 아래 14px) */
-.deck-tip.app { top:auto; right:calc((100cqw - min(100cqw, (100cqh - 56px) * 16 / 9)) / 2 + 28px + (100cqh - 56px) * .094 + 4px); bottom:calc(14px + (100cqh - 56px) * .047); transform:translateY(50%); }
+.deck-tip.app { top:auto; right:calc((100cqw - min(100cqw, (100cqh - 56px) * 16 / 9)) / 2 + 28px); bottom:calc(14px + (100cqh - 56px) * .047); transform:translateY(50%); } /* 요청사항39 39-12: 제출 고리를 없애 고리 지름(+4px)만큼 띄우던 값을 뺌 = 오른쪽 아래 구석 */
 .cue-tip { display:inline-block; margin-left:8px; padding:4px 9px; border:1px solid #36c8ff; border-radius:8px; background:#0e2d47; color:#e8f2ff; font-size:13px; font-weight:700; }
 .cue-tip.dull { border-color:#56636e; background:#1f2730; color:#b7c2cb; }
 /* 10-20: tvFit 이 학생 목록을 세 열로 (칸 높이가 모자랄 때) */
@@ -6583,10 +6583,6 @@ body.deck-on:not(.monitor-on) .tv4 .tv-slide.shot .tv-tablet .tv-shot-img { max-
 .tv4 .tv-c03 { height:100%; flex-direction:column-reverse; justify-content:flex-end; gap:6px; }
 .tv4 .tv-c03 > .tv-slide { width:auto; height:calc(100% - 150px); max-width:100%; flex:none; }
 /* 제출 고리: 오른쪽 아래 구석, 지름 = 화면 높이의 약 9%. 다 차면 하늘색 */
-.tv4 .tv-ring { position:absolute; right:14px; bottom:14px; z-index:4; width:calc(var(--tvsh) * .094); aspect-ratio:1; border-radius:50%; background:conic-gradient(#ffd84d 0 calc(var(--p) * 1%), #1e2a3d calc(var(--p) * 1%) 100%); display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 3px rgba(2,8,24,.7); }
-.tv4 .tv-ring.done { background:#36c8ff; }
-.tv4 .tv-ring i { width:76%; aspect-ratio:1; border-radius:50%; background:#081427; display:flex; align-items:center; justify-content:center; font-style:normal; }
-.tv4 .tv-ring b { font-size:calc(var(--tvsh) * .02); line-height:1; color:#fff; font-variant-numeric:tabular-nums; }
 /* 자막: 아래 가운데에 겹침 (노란 상태 글 · 안내 글, 한두 줄) + 버튼 */
 .tv4 .tv-sub { position:absolute; left:50%; bottom:16px; z-index:3; transform:translateX(-50%); width:max-content; max-width:calc(100% - 300px); box-sizing:border-box; display:flex; align-items:center; gap:16px; padding:10px 20px; border:1px solid #1f6c8d; border-radius:12px; background:rgba(2,8,24,.84); font-size:clamp(14px, 1.05cqw, 20px); line-height:1.45; color:#fff; word-break:keep-all; }
 .tv4 .tv-sub.up { bottom:auto; top:16px; }
@@ -6859,14 +6855,24 @@ body.deck-on:not(.monitor-on) .tv4 .tv-slide.html.think { position:absolute; ins
 .tv-think .tt-q { margin:0; font-size:calc(var(--tvsw) * .046); line-height:1.35; font-weight:900; color:#fff; }
 .tv-think .tt-q b { color:#ffd84a; }
 .tv-think > p { margin:0; font-size:calc(var(--tvsw) * .022); line-height:1.5; color:#c9d6e6; }
-.tv-think.res { justify-content:center; padding-top:calc(var(--tvsw) * .045); }
+.tv-think.res { justify-content:center; padding-top:calc(var(--tvsh) * .065); }
 .tv-think.res .c3-result { width:100%; }
-.tv4 > .tv-stage:has(.tv-think) > .tv-ring { right:calc(var(--tvsw) * .06 + 32px); bottom:calc(var(--tvsh) * .065 + 30px); }
-body.deck-on:has(.tv-think) .deck-tip.app { right:calc((100cqw - var(--tvsw)) / 2 + var(--tvsw) * .06 + 32px + var(--tvsh) * .094 + 14px); bottom:calc(var(--tvsh) * .065 + 30px + var(--tvsh) * .047); }
+body.deck-on:has(.tv-think) .deck-tip.app { right:calc((100cqw - var(--tvsw)) / 2 + var(--tvsw) * .06 + 32px); bottom:calc(var(--tvsh) * .065 + 30px + var(--tvsh) * .047); } /* 39-12: 고리 자리(지름 + 14px)를 뺌 */
+body.deck-on:has(.tv-intro-frame) .deck-tip.app { right:calc((100cqw - min(100cqw, (100cqh - 56px) * 16 / 9)) / 2 + 28px + 64px); } /* 39-12: 도전 소개 그림 틀(.tv-intro-frame)은 무대보다 양옆 64px 안 = 화살표가 그림 밖 검은 곳으로 나가지 않게 */
 .tv-think.long .tt-q { font-size:calc(var(--tvsw) * .036); }
-.tv-think.res { padding-bottom:calc(var(--tvsh) * .14); }
+.tv-think.res { padding-bottom:calc(var(--tvsh) * .115); }
 .tv4 > .tv-stage:has(.tv-think) > .tv-sub { display:none; } /* 88쪽 「결과 돌아보기」 글 = 맨 위 바 이름과 같음 */
 .tv-think .tt-q, .tv-think > p { text-wrap:wrap; }
+/* 요청사항38 38-26 (2026-12-15): 97쪽 도전 3 우리 반 결과 = 틀 높이를 채우게 (막대 · 숫자 · 글씨를 화면 높이에 맞춰 키움). 아래 padding(.115) = 「다음」 안내 · 고리 바로 위까지 (F4: 틀 높이의 약 51% → 약 68%, 막대 30 → 43px) */
+.tv-think.res .c3-result { flex:1; min-height:0; display:flex; flex-direction:column; gap:calc(var(--tvsh) * .02); }
+.tv-think.res .c3-result > .tag { font-size:calc(var(--tvsh) * .03); }
+.tv-think.res .c3-res-grid { flex:1 1 auto; min-height:0; margin:0; gap:calc(var(--tvsw) * .016); }
+.tv-think.res .c3-res-box { display:flex; flex-direction:column; justify-content:space-evenly; gap:calc(var(--tvsh) * .008); padding:calc(var(--tvsh) * .016) calc(var(--tvsw) * .022); }
+.tv-think.res .c3-res-box h3 { margin:0; font-size:calc(var(--tvsh) * .04); }
+.tv-think.res .c3-res-row { margin:0; gap:calc(var(--tvsh) * .01) calc(var(--tvsw) * .012); font-size:calc(var(--tvsh) * .036); }
+.tv-think.res .c3-res-row i { height:calc(var(--tvsh) * .042); border-radius:calc(var(--tvsh) * .021); }
+.tv-think.res .c3-res-avg { margin:0; padding:calc(var(--tvsh) * .018) calc(var(--tvsw) * .02); font-size:calc(var(--tvsh) * .04); }
+.tv-think.res .c3-res-q { margin:0; font-size:calc(var(--tvsh) * .036); }
 /* 27-22 학생이 패드를 쓰는 쪽: 연한 하늘색 바탕(시안 바탕 1) + 그림자 진 태블릿 + 오른쪽 수첩 「수사 안내」 (무늬 · 손글씨체 · 기울임 없음, 웹앱 글씨체 굵게) */
 body.deck-on:not(.deck-slide):not(.monitor-on) .tv5 > .tv-stage { grid-template-columns:auto calc(var(--tvsw) * .26); justify-content:center; align-items:center; gap:calc(var(--tvsw) * .024); padding:0 calc(var(--tvsw) * .046); background:#dfe9f3; }
 .tv5 .tv5-pad { height:100%; }
@@ -7025,7 +7031,7 @@ body.deck-on:not(.monitor-on) .tv5 .tv-tablet::before { top:50%; left:calc(var(-
 .join-copy { font-size:16px; }
 button.code-fixed { padding:0; border:0; background:none; font:inherit; color:inherit; cursor:pointer; text-align:left; }
 /* 요청사항29 29-8 · 29-10 (2026-12-03): 수첩 안내말은 한 줄 (9자 넘으면 글씨를 조금 줄임) */
-.nb27 .tv5-say u { white-space:nowrap; }
+.nb27 .tv5-say u, .nb27 .tv5-say > span { white-space:nowrap; } /* 38-13: span = 안내말 한 덩이, 안의 <u> = 형광 자리 (teacher.js NB38_MARK) */
 .tv5 .nb27 .tv5-say.long { font-size:calc(var(--tvsw) * .022); }
 /* 29-9 */
 .tv-slide.lined .tv-intro-frame { position:relative; flex:1 1 auto; min-height:0; max-width:100%; aspect-ratio:16 / 9; overflow:hidden; border-radius:6px; background:#000; }
@@ -7104,7 +7110,7 @@ body.demo-pick #app::-webkit-scrollbar-track { background:#0b1a30; }
 .tut-sum .tut-qr svg { width:15cqw; height:15cqw; background:#fff; border-radius:.5cqw; }
 .tut-sum .join-count { margin:.3cqw 0 0; font-size:1.3cqw; }
 .tut-sum small { font-size:.95cqw; color:#9fb6cc; }
-.nb27 .tv5-say.wrap u { white-space:normal; } /* 29-8: 12자 넘는 안내말(예: 「지금부터 수사를 시작하세요」)은 예전처럼 두 줄 */
+.nb27 .tv5-say.wrap u, .nb27 .tv5-say.wrap > span { white-space:normal; } /* 29-8: 12자 넘는 안내말(예: 「지금부터 수사를 시작하세요」)은 예전처럼 두 줄 */
 /* 요청사항30 30-3 (2026-12-06): 쪽 번호 = 늘 「목차」 바로 왼쪽. 웹앱 쪽의 단계 이름은 쪽 번호 왼쪽, 도전 1 · 2 · 3 스티커는 왼쪽 방 코드 옆 그대로 */
 body.deck-on:not(.deck-slide) .deck-pos { margin-left:0; }
 .deck-bar .deck-head { display:contents; }
@@ -7217,8 +7223,8 @@ body.demo-auto .demo-cursor.tap { background:rgba(229,23,59,.9); }
    · 빼는 높이 308 = 창 바깥 여백 · 창 안 여백 · 노란 글 · 「두 웹툰 합쳐 보기」 (+ 웹툰 아래 글 세 줄 64), 하네스에서 스크롤 0 으로 잼
    · 합친 뒤(side): 합친 웹툰이 왼쪽으로 옮겨 가고 「이처럼 우리는…」 글이 오른쪽에 (아래로 내려가지 않음) */
 body.role-student .sns-modal.c3-modal:has(#c3Real) { max-width:none; width:min(1000px, 100cqw - 60px); }
-body.role-student .c3-real { --rt:calc(100cqh - 308px); --rw:calc(var(--rt) * 2 / 3); width:auto; margin:0; grid-template-columns:repeat(2, var(--rw)); justify-content:center; }
-body.role-student .c3-real:has(.c3-real-cap) { --rt:calc(100cqh - 372px); }
+body.role-student .c3-real { --rt:calc(100cqh - 304px); --rw:calc(var(--rt) * 2 / 3); width:auto; margin:0; grid-template-columns:repeat(2, var(--rw)); justify-content:center; }
+body.role-student .c3-real:has(.c3-real-cap) { --rt:calc(100cqh - 368px); }   /* 요청사항38 38-2: 웹툰 창의 아래 76 을 뺀 만큼 키우고 위 한 줄(36-12) 만큼 줄임, 하네스에서 스크롤 0 */
 body.role-student .c3-real .c3-toon img { width:var(--rw); height:var(--rt); object-fit:contain; }
 body.role-student .c3-real-fix { left:calc(50% - var(--rw) / 2); width:var(--rw); transition:opacity .9s ease, left .7s ease; }
 body.role-student .c3-real.side .c3-real-fix { left:0; }
@@ -7278,8 +7284,11 @@ body.role-student .c3-real .c3-real-end[hidden] { display:none; }
 /* 36-4: 학생이 패드를 쓰는 쪽 = 수첩 아래 넘김 표시 (모두 내면 「모두 제출하였습니다!」와 함께) */
 .nb27 .nav36-nb { display:flex; align-items:center; justify-content:flex-end; gap:.4em; width:100%; margin-top:calc(var(--tvsw) * .012); padding:.2em 0; border:0; background:none; color:#0b3a66; font:inherit; font-size:calc(var(--tvsw) * .015); font-weight:800; cursor:pointer; }
 .nb27 .nav36-nb .nav36-arrow { filter:none; }
-/* 36-5: 자동 진행 중 = 그림 왼쪽 위 작은 글 */
-.nav36-auto { position:fixed; z-index:66; left:calc((100cqw - var(--tvsw)) / 2 + var(--tvsw) * .015); top:calc(56px + (var(--tvsh) - var(--tvsw) * 9 / 16) / 2 + var(--tvsw) * .012); padding:.2em .7em; border-radius:999px; background:rgba(2,8,24,.6); color:#cfe6ff; font-size:calc(var(--tvsw) * .011); font-weight:700; pointer-events:none; }
+/* 36-5: 자동 진행 중 = 그림 왼쪽 위 · 요청사항38 38-10: 노란 딱지로 크게 + 글 앞에 깜빡이는 점 (색 = css/sx/app.css) */
+.nav36-auto { position:fixed; z-index:66; left:calc((100cqw - var(--tvsw)) / 2 + var(--tvsw) * .015); top:calc(56px + (var(--tvsh) - var(--tvsw) * 9 / 16) / 2 + var(--tvsw) * .012); display:flex; align-items:center; gap:.45em; padding:.3em .85em; border-radius:999px; background:#ffd84a; color:#061226; font-size:calc(var(--tvsw) * .02); font-weight:800; line-height:1.2; pointer-events:none; }
+.nav36-auto i { flex:none; width:.55em; height:.55em; border-radius:50%; clip-path:circle(50%); background:currentColor; animation:nav36Dot 1s steps(1,end) infinite; }
+@keyframes nav36Dot { 50% { opacity:0; } }
+@media (prefers-reduced-motion: reduce) { .nav36-auto i { animation:none; } }
 /* 36-6: 16쪽 뉴스 기사 아래 가운데 「콩이 찾으러 가기」 */
 .deck-stage .nav36-btn { position:absolute; left:50%; bottom:1.2%; z-index:3; transform:translateX(-50%); padding:.35em 1.2em; font-size:calc(var(--tvsw) * .0145); white-space:nowrap; box-shadow:0 4px 14px rgba(0,0,0,.45); }
 /* 36-28: 「우리 반은 이렇게 달라졌습니다」 (칸 넷 · 처음 = 회색, 나중 = 노랑) */
@@ -7323,7 +7332,6 @@ body.role-student .c3-real .c3-real-end[hidden] { display:none; }
 .kv-head .pad36-ghost .btn:disabled { opacity:1; cursor:default; } /* 시범 = 4번째 영상 뒤 진짜 버튼과 같은 모습 · 같은 자리 */
 
 /* 36-26 첫 영상 고르기 맨 위 한 줄 */
-.kongi-app .pad36-sync { margin:0 0 12px; padding:10px 16px; border:2px solid #f2c200; border-radius:12px; background:#fff4c2; color:#111; font-size:17px; font-weight:800; word-break:keep-all; }
 
 /* 36-10 선택지: 왼쪽 빈 동그라미 → 고르면 채워지고 상자 색이 바뀜. 위에 「하나를 골라 누르세요」 */
 .pad36-pick, .pad36-slide { display:inline-block; margin:4px 0 2px; padding:3px 12px; border-radius:999px; background:#ffd84a; color:#111; font-size:15px; font-weight:800; line-height:1.4; }
@@ -7349,23 +7357,14 @@ body.role-student .verdict-slider input[type=range]::-moz-range-thumb { width:32
 .activity-shell .pad36-card { margin:0 0 14px; padding:8px 0 4px; border:0; background:none; color:#ffd84a; font-size:42px; font-weight:900; line-height:1.3; text-align:center; word-break:keep-all; }
 .activity-shell .pad36-ref { display:block; width:100%; margin:0 0 24px; padding:18px; border-color:#7ff0c8; border-radius:16px; background:#1fae7c; color:#fff; font-size:22px; font-weight:900; box-shadow:0 6px 0 #0f6b4b; } /* 글만 있는 안내(위)와 달리 눌러지는 버튼 모양 (36-7) */
 
-/* 36-12 웹툰: 화면 폭 가득, 위 한 줄(누가 나인지), 그림 속 인물 위 이름표 */
-body.role-student #c3Modal .sns-modal.pad36-full { max-width:none; width:calc(100cqw - 24px); }
+/* 36-12 웹툰: 위 한 줄(누가 나인지), 그림 속 인물 위 이름표 (크기는 38-2, 아래) */
 .c3-modal p.pad36-who { margin:10px 0 0; padding:8px 14px; border-radius:12px; background:#ffd84a; color:#111; font-size:20px; font-weight:900; text-align:center; }
 .pad36-cut { position:relative; container-type:inline-size; }
 .pad36-tag { position:absolute; transform:translate(-50%, -50%); padding:.12em .6em; border:2px solid #111; border-radius:999px; background:#fff; color:#111; font-size:max(14px, 3.4cqw); font-weight:900; line-height:1.25; white-space:nowrap; pointer-events:none; box-shadow:0 2px 6px rgba(0,0,0,.35); }
 .pad36-tag.me { background:#ffd84a; }
-/* 94쪽 두 웹툰 위아래 → 합치면 아래 웹툰이 위 칸으로 올라와 겹침 → 수정본 → 안내 글이 웹툰 위에 */
-body.role-student .c3-real.pad36-stack { display:block; width:100%; margin:0; }
-body.role-student .c3-real.pad36-stack .c3-toon img { width:100%; height:auto; }
-body.role-student .c3-real.pad36-stack .p1 { margin-top:16px; }
-body.role-student .c3-real.pad36-stack.merged .p0 { transform:none; }
-body.role-student .c3-real.pad36-stack.merged .p1 { transform:translateY(calc(-100% - 16px)); }
-body.role-student .c3-real.pad36-stack .c3-real-fix { top:0; left:0; width:100%; }
-body.role-student .c3-real.pad36-stack.side { display:flex; flex-direction:column; }
-body.role-student .c3-real.pad36-stack.side .c3-real-p { display:none; }
-body.role-student .c3-real.pad36-stack.side .c3-real-fix { position:relative; }
-body.role-student .c3-real.pad36-stack .c3-real-end { position:static; order:-1; height:auto; margin:6px 0 12px; opacity:1; }
+/* 요청사항38 38-2: 웹툰 「웹툰 보기」 = 높이를 화면 높이에 맞춤(스크롤 없이 위아래 끝까지), 양옆은 비움. 「실제 상황」 두 웹툰은 나란히(위 35-5 의 높이 맞춤, 36-12 의 위아래는 뺌) */
+html.frame16 body.role-student #c3Modal { padding:20px 20px 8px; }   /* 도전 3 창: 아래 76(배포 주소 로고 자리, 18-6)은 16:9 틀 밖이라 뺌 */
+body.role-student #c3Modal .pad36-full:not(:has(#c3Real)) .pad36-cut { width:calc((100cqh - 348px) * 2 / 3); margin:0 auto; }   /* 348 = 창 여백 · 제목 · 설명 · 위 한 줄 · 「확인」, 하네스에서 스크롤 0. 창 폭은 36-12 의 화면 폭 가득을 빼고 원래 폭(.wide · 35-5) */
 /* 36-3: 메인 화면 스와이프가 브라우저 「뒤로 가기」(가로 밀기)로 새지 않게 = 가로 밀기는 앱이 받음 (세로 스크롤 · 확대는 그대로) */
 html:has(> body.deck-on:not(.monitor-on)) { overscroll-behavior-x:none; }
 body.deck-on:not(.monitor-on) { overscroll-behavior-x:none; touch-action:pan-y pinch-zoom; }
@@ -7394,6 +7393,11 @@ body.role-student .activity-shell.pad36-judge #vSubmit { margin-top:8px; }
 .deck-bar .deck-head .case-tabs button.case-tab { padding:4px 12px; border:0; border-radius:6px; clip-path:none; background:#2a4766; color:#cfe6ff; }
 .deck-bar .deck-head .case-tabs button.case-tab:hover { color:#fff; background:#34567a; }
 .deck-bar .deck-head .case-tabs button.case-tab.on { color:#0b1630; background:#ffd400; }
+/* 요청사항38 38-24 (2026-12-15): 도전 탭 아래 작은 줄 「멈 열기」 「추 열기」 「다 열기」. 탭과 두 줄로 쌓고 탭 높이를 줄여 맨 위 바 높이(56px)는 그대로 (색 = css/sx/app.css) */
+.deck-bar .case-nav { display:flex; flex-direction:column; gap:2px; }
+.deck-bar .deck-head .case-tabs button.case-tab { padding-top:0; padding-bottom:0; line-height:19px; }
+.deck-bar .case-steps { display:flex; gap:4px; }
+.deck-bar .case-steps .case-step { flex:1; margin:0; padding:0 6px; border:0; background:none; font:inherit; font-size:12px; font-weight:800; line-height:15px; white-space:nowrap; cursor:pointer; }
 .pad-chip { padding:4px 0; border:0; border-radius:0; background:none; }
 .deck-btn.sfx-btn.off { border-style:solid; }
 /* 수첩 「아직 N명」 = 빨간 글 */

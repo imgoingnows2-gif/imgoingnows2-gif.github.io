@@ -16,11 +16,13 @@ SX_ICON_ADD.push(
   `<symbol id="i3-pause" viewBox="0 0 24 24"><path d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3z"/><path d="M10 9v6M14 9v6"/></symbol>`,
   `<symbol id="i3-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="1"/><path d="M8 10.5v-3a4 4 0 0 1 8 0v3M12 14.5v2"/></symbol>`,
   `<symbol id="i3-thumb" viewBox="0 0 24 24"><path d="M7 10.5v9.5H3.5v-9.5z"/><path d="M7 10.5l4-7.5c1.6 0 2.5 1.2 2.2 2.8L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></symbol>`,
-  `<symbol id="i3-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/></symbol>`
+  `<symbol id="i3-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5"/></symbol>`,
+  `<symbol id="i3-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8.5-5-8.5-11A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.9c0 6-8.5 11-8.5 11z"/></symbol>`
 );
-// 37-2 맨 위 표기: 왼쪽 활동 탭(41쪽 모양). 게임 윗줄 MISSION · LIFE ♥♥♡ 는 둠 → 왼쪽 자리를 탭이 쓰므로 MISSION 은 오른쪽 LIFE 앞
+// 37-2 맨 위 표기: 왼쪽 활동 탭(41쪽 모양). 38-17: 오른쪽 위 = LIFE + 같은 모양 하트 셋(꽉 찬 둘 + 빈 하나, 같은 간격), MISSION 은 지움. sx-pages-4.js 도 SX_LIFE 를 씀
 const SX3_TAB = `<div class="ds-label is-left"><span><b>활동 2.</b> 확증편향 알아보기</span></div>`;
-const SX3_HUD = `${SX3_TAB}<div class="ds-hud is-right"><span class="mis">MISSION</span>LIFE <b>♥♥</b><s>♡</s></div>`;
+const SX_LIFE = `<div class="ds-hud is-right">LIFE<span class="hp">${'<svg class="ic"><use href="#i3-heart"/></svg>'.repeat(2)}<svg class="ic off"><use href="#i3-heart"/></svg></span></div>`;
+const SX3_HUD = `${SX3_TAB}${SX_LIFE}`;
 const sx3Ic = (id) => `<svg class="ic"><use href="#${id}"/></svg>`;
 // 「활동 2 확증편향 알아보기」 표지 (36 · t54a 같은 모양, 아랫줄만 다름). 맨 위: 49쪽 표지 = 가운데 탭, 56쪽 = 안쪽 쪽이라 활동 탭 (37-2)
 const sx3Cover = (sub, top) => `<div class="ds-stage">
@@ -55,7 +57,7 @@ Object.assign(SX, {
     <path d="M1185 330 C 1100 340, 1050 380, 1010 430" stroke="var(--c-green)"/><path class="x" d="M984 418 l24 24 M1008 418 l-24 24" stroke="var(--c-green)"/>
     <path d="M1185 620 C 1100 610, 1050 570, 1010 530" stroke="var(--c-accent)"/><path class="x" d="M984 518 l24 24 M1008 518 l-24 24" stroke="var(--c-accent)"/>
   </svg>
-  <img class="boy" src="./media/sx/37-boy.webp?v=1" alt="생각을 잠근 아이">
+  <img class="boy" src="./media/sx/37-boy.webp?v=2" alt="생각을 잠근 아이">
   <div class="say">이미 답을 찾았어.</div><div class="dots"><i style="left:0;top:0;width:calc(var(--u) * 22);height:calc(var(--u) * 22)"></i><i style="left:calc(var(--u) * 20);top:calc(var(--u) * 34);width:calc(var(--u) * 13);height:calc(var(--u) * 13)"></i></div>
   <div class="info ds-cut is-flat" style="left:calc(var(--u) * 160);top:calc(var(--u) * 230)"><small>NEW INFO</small><svg class="ic"><use href="#i-find"/></svg><span>새로운 증거</span></div>
   <div class="info ds-cut is-flat tone-magenta" style="left:calc(var(--u) * 160);top:calc(var(--u) * 520)"><small>NEW INFO</small><svg class="ic"><use href="#i-people"/></svg><span>다른 의견</span></div>
@@ -74,8 +76,8 @@ Object.assign(SX, {
   <div class="ds-box tone-quiet off l2"><span class="ds-no">${sx3Ic("i3-eye")}</span><span class="pw"><img src="./media/sx/37a-pic.webp?v=2" alt="보지 않은 그림"><b class="no">${sx3Ic("i3-x")}</b></span></div>
   <div class="ds-box tone-green r1"><span class="ds-no">${sx3Ic("i3-speaker")}</span><img src="./media/sx/37b-talk.webp?v=1" alt="듣고 싶은 말"></div>
   <div class="ds-box tone-quiet off r2"><span class="ds-no">${sx3Ic("i3-speaker")}</span><span class="pw"><img src="./media/sx/37b-talk.webp?v=2" alt="듣지 않은 말"><b class="no">${sx3Ic("i3-x")}</b></span></div>
-  <img class="think" src="./media/sx/37a-think.webp?v=1" alt="점점 커지는 생각">
-  <img class="boy" src="./media/sx/37a-boy.webp?v=1" alt="팔짱 낀 아이">
+  <img class="think" src="./media/sx/37a-think.webp?v=2" alt="점점 커지는 생각">
+  <img class="boy" src="./media/sx/37a-boy.webp?v=2" alt="팔짱 낀 아이">
 </div>`,
   // 52쪽 이런 현상을 뭐라고 할까요: 보는 것 · 듣는 것 두 생각 사이에서 묻기, 「할까요?」 강조
   "37b": `<div class="ds-stage">
@@ -97,11 +99,16 @@ Object.assign(SX, {
     <div class="ds-box done"><span class="ds-no">${sx3Ic("i-warn")}</span><p>탈출을 방해한<br><b>함정의 정체</b>를 밝히고</p></div>
     <div class="ds-box"><span class="ds-no">${sx3Ic("i-pin")}</span><p>콩이의<br><b>정확한 위치</b>를 찾아</p></div>
   </div>
-  <div class="stamp"><div class="ds-cut tone-danger"><i>★★★</i><b>CLEAR</b><i>★★★</i></div></div>
+  <div class="stamp"><svg viewBox="0 0 200 200" aria-label="CLEAR"><polygon class="o" points="58.6,0 141.4,0 200,58.6 200,141.4 141.4,200 58.6,200 0,141.4 0,58.6"/><polygon class="i" points="63.5,12 136.5,12 188,63.5 188,136.5 136.5,188 63.5,188 12,136.5 12,63.5"/><polygon class="r" points="67.3,21 132.7,21 179,67.3 179,132.7 132.7,179 67.3,179 21,132.7 21,67.3"/><path class="s" d="M66.0 40.0 68.9 48.0 77.4 48.3 70.8 53.5 73.1 61.7 66.0 57.0 58.9 61.7 61.2 53.5 54.6 48.3 63.1 48.0zM100.0 40.0 102.9 48.0 111.4 48.3 104.8 53.5 107.1 61.7 100.0 57.0 92.9 61.7 95.2 53.5 88.6 48.3 97.1 48.0zM134.0 40.0 136.9 48.0 145.4 48.3 138.8 53.5 141.1 61.7 134.0 57.0 126.9 61.7 129.2 53.5 122.6 48.3 131.1 48.0zM66.0 136.0 68.9 144.0 77.4 144.3 70.8 149.5 73.1 157.7 66.0 153.0 58.9 157.7 61.2 149.5 54.6 144.3 63.1 144.0zM100.0 136.0 102.9 144.0 111.4 144.3 104.8 149.5 107.1 157.7 100.0 153.0 92.9 157.7 95.2 149.5 88.6 144.3 97.1 144.0zM134.0 136.0 136.9 144.0 145.4 144.3 138.8 149.5 141.1 157.7 134.0 153.0 126.9 157.7 129.2 149.5 122.6 144.3 131.1 144.0z"/><rect class="b" x="21" y="76" width="158" height="48"/><text x="100" y="114" textLength="134" lengthAdjust="spacingAndGlyphs">CLEAR</text></svg></div>
   <div class="ds-strip tone-magenta band"><span class="ds-title">함정의 정체: <em>확증편향</em></span></div>
 </div>`,
-  // 56쪽 활동 2 표지(영상 앞): 영상으로 위험성과 극복 방법을 알아봄 (▶ 옆 「영상으로 알아보기」 = deck.js SLIDE_VIDNEXT)
-  t54a: sx3Cover("확증편향의 위험성과 극복 방법을 영상을 통해 자세히 알아봅시다.", SX3_TAB),
+  // 56쪽 영상 앞 안내 (38-18: 표지가 아닌 41쪽 짜임 = 왼쪽 위 활동 탭 + 가름선 사이 두 줄). ▶ 옆 「영상으로 알아보기」 = deck.js SLIDE_VIDNEXT
+  t54a: `<div class="ds-stage">
+  <div class="ds-frame"></div>${SX3_TAB}
+  <div class="ds-body is-full is-center">
+    <div class="ds-rule"></div><div class="ds-pixel is-text">확증편향의 위험성과 극복 방법을<br>영상을 통해 자세히 알아봅시다.</div><div class="ds-rule"></div>
+  </div>
+</div>`,
   // 58쪽 확증편향을 알아차리지 못하면: 같은 말만 맴도는 화면 속 아이, 「알아차리지」「잘못된 판단」 강조. 37-16: 카드 셋 = 사실(좋아요 많음) · 오해 · 갈등
   "38c": `<div class="ds-stage">
   <div class="ds-frame"></div>${SX3_HUD}
@@ -124,7 +131,7 @@ Object.assign(SX, {
   t57c: `<div class="ds-stage">
   <div class="ds-frame"></div>${SX3_HUD}
   <div class="ds-box ask"><span class="ds-title is-plain"><em>뒤집어서</em> 생각하고,<br><em>다양한 가능성</em>을 살펴봐야 합니다.</span><i class="tail"></i></div>
-  <img class="scene" src="./media/sx/t57c-scene.webp?v=2" alt="사진 세 장을 살피는 탐정, 사건 파일, THINK 책과 전구">
+  <img class="scene" src="./media/sx/t57c-scene.webp?v=3" alt="사진 세 장을 살피는 탐정, 사건 파일, THINK 책과 전구">
 </div>`,
   // 61쪽 확증편향에 빠지면 다른 가능성이 안 보임: 생각 방울에 갇힌 아이와 밖의 가능성 카드, 「다른 가능성」 강조
   t57d: `<div class="ds-stage">
@@ -138,14 +145,21 @@ Object.assign(SX, {
   <img class="kc" src="./media/sx/t57d-walk.webp?v=1" alt="사람 가능성" style="left:calc(var(--u) * 1090);top:calc(var(--u) * 470)">
   <img class="kc" src="./media/sx/t57d-paw.webp?v=1" alt="발자국 가능성" style="left:calc(var(--u) * 1140);top:calc(var(--u) * 640)">
 </div>`,
-  // 62쪽 스스로는 확증편향에 안 빠진다는 생각: 귀를 막은 아이, 「확증편향에 빠질 리 없다」「더욱 갇히게」 강조
+  // 62쪽 이럴 때 가장 필요한 것은..: 귀를 막은 아이, 「가장 필요한 것」 강조 → 다음 63쪽 「확증편향 인지하기」가 답 (38-20: 아래 상자 지움, 그림 키움)
   t62a: `<div class="ds-stage">
   <div class="ds-frame"></div>${SX3_HUD}
-  <div class="ds-box ask"><span class="ds-title is-plain">심지어 스스로가 <em>확증편향에 빠질 리 없다</em>고 생각합니다.</span><i class="tail"></i></div>
+  <div class="ds-box ask"><span class="ds-title is-plain">이럴 때 <em>가장 필요한 것</em>은..</span><i class="tail"></i></div>
   <div class="orb"></div>
-  ${sx3Card("i3-play", 175, 335, -6)}${sx3Card("i3-image", 150, 525, 4, 3)}${sx3Card("i-people", 1160, 340, 5, 3)}${sx3Card("i3-chat", 1135, 530, -4)}
+  ${sx3Card("i3-play", 95, 370, -6)}${sx3Card("i3-image", 70, 590, 4, 3)}${sx3Card("i-people", 1215, 375, 5, 3)}${sx3Card("i3-chat", 1240, 595, -4)}
   <img class="boy" src="./media/sx/t62a-boy.webp?v=1" alt="귀를 막은 아이">
-  <div class="ds-box tone-magenta foot"><span>이러한 생각은 확증편향에 <em>더욱 갇히게</em> 합니다.</span></div>
+</div>`,
+  // 55쪽(38-21 새 쪽) 세 가지 전략 소개: 41쪽 짜임, 「3가지 전략」 강조. 아래 빈 칸 셋(멈 · 추 · 다 색, 「?」)이 차례로 켜져 64쪽 「멈 · 추 · 다」로 이어짐 (효과음 없음)
+  t63a: `<div class="ds-stage">
+  <div class="ds-frame"></div>${SX3_TAB}
+  <div class="ds-body is-full is-center">
+    <div class="ds-rule"></div><div class="ds-pixel is-text">스스로가 확증편향에 빠졌는지 인지하기 위한<br><span class="ds-hl">3가지 전략</span>을 소개합니다!</div><div class="ds-rule"></div>
+    <div class="qs"><div class="ds-box tone-magenta">?</div><div class="ds-box">?</div><div class="ds-box tone-green">?</div></div>
+  </div>
 </div>`,
   // 63쪽 확증편향 인지하기: 내 생각을 들여다보기(돋보기 든 머리), 「확증편향」「시작」 강조. ▶ 옆 「전략 알아보기」 = deck.js
   t57a: `<div class="ds-stage">
@@ -185,19 +199,25 @@ Object.assign(SX, {
 </div>`,
     run(stage, done, ctx) { if (!ctx.prev) stage.classList.add("is-still"); }, // shortcut: ctx.prev 가 없는 deck.js 면 늘 끝 모습
   },
-  // 66쪽 처음 영상은 내가 골랐음: 영상을 고르던 순간 떠올리기, 「내가 직접 선택한 것」 강조. 앞 쪽에서 오면 1초 뒤 아래 띠가 왼쪽에서 들어옴 (Rev.23 SLIDE_LAYERS)
-  t65a: `<div class="ds-stage">
+  // 66쪽 처음 영상은 내가 골랐음: 영상을 고르던 순간 떠올리기, 「내가 직접 선택한 것」 강조
+  // 38-22: 차례 40c → t65b → t65a. 앞 쪽(t65b)에서 오면(ctx.prev) 말풍선 「그럼 알고리즘 때문이잖아요!」 먼저 → 0.6초 뒤 그림 · 질문 → 1.6초 띠가 왼쪽에서 · 띠 아래 한 줄. ◀ · 목차로 오면 .is-still = 끝 모습
+  t65a: {
+    html: `<div class="ds-stage">
   <div class="ds-frame"></div>${SX3_HUD}
+  <div class="ds-box say"><span>그럼 알고리즘 때문이잖아요!</span><i class="tail"></i></div>
   <img class="scene" src="./media/sx/t65a-scene.webp?v=1" alt="영상을 고르는 아이">
   <div class="ds-box ask"><p>처음으로 볼 영상을<br><b>선택했던 순간을</b><br>떠올려 봅시다.</p><p>그 영상은 알고리즘이<br><span class="ds-hl">추천해 준 영상이었나요?</span></p></div>
   <div class="ds-box is-row tone-magenta band"><img class="aim" src="./media/sx/t65a-aim.webp?v=1" alt=""><span>첫 영상은 단서 카드의 내용을 바탕으로 추측한 뒤,<br><span class="ds-hl">내가 직접 선택한 것</span>이었습니다.</span></div>
+  <p class="more">이미 카드의 내용만 믿고 다른 가능성은 살펴보지 않은 것이지요.</p>
 </div>`,
-  // 67쪽 추천 알고리즘이 비슷한 영상만 보여 줌: 고름 → 알고리즘 → 비슷한 영상 흐름, 「우리의 생각은 더욱 굳어졌을 수 있습니다」 강조
+    run(stage, done, ctx) { if (!ctx.prev) stage.classList.add("is-still"); },
+  },
+  // 38-22: 65쪽 바로 뒤(40c → t65b → t65a). 학생 말 말풍선 + 고름 → 알고리즘 → 비슷한 영상 흐름 + 알고리즘 설명 띠, 「확증편향을 강화하기 쉽습니다」 강조
   t65b: `<div class="ds-stage">
   <div class="ds-frame"></div>${SX3_HUD}
-  <div class="ds-box ask"><span>그 이후에는 어떤 영상들이 추천되었나요?</span></div>
+  <div class="ds-box ask"><span>추천 영상밖에 볼 수 없어서 다양한 자료를 못 봤어요!</span><i class="tail"></i></div>
   <img class="scene" src="./media/sx/t65b-flow.webp?v=3" alt="고른 영상과 비슷한 영상만 추천되는 흐름">
-  <div class="ds-box tone-magenta foot"><p>추천 알고리즘은 내가 선택한 영상과 비슷한 영상을 보여 주었습니다.<br>그 과정에서 <b>우리의 생각은 더욱 굳어졌을 수 있습니다.</b></p></div>
+  <div class="ds-box tone-magenta foot"><p>알고리즘을 체험한 것입니다.<br>알고리즘은 내가 클릭한 영상과 비슷한 내용을 추천하여,<br><b>확증편향을 강화하기 쉽습니다.</b></p></div>
 </div>`,
   // 68쪽 알고리즘에 갇혀 추가 정보가 안 나옴: 알고리즘 고리 속 아이, 「알고리즘」「추가 정보」 강조 (▶ 옆 「영상으로 알아보기」 = deck.js SLIDE_VIDNEXT)
   "40d": `<div class="ds-stage">
@@ -212,6 +232,7 @@ Object.assign(SX, {
   <div class="ds-box say"><p><b>이제 다양한 정보를</b><br>살펴볼 수 있게<br>되었습니다.</p><p>하지만 어떤 정보를<br>살펴볼지는 여전히<br><span class="ds-hl">여러분의 선택입니다.</span></p></div>
   <img class="scene" src="./media/sx/t68a-scene.webp?v=2" alt="여러 정보 화면 앞에서 고르는 아이">
 </div>`,
+  // 38-23: STEP 1 그림 = 44쪽 네 가지 시선 그림 넷(목줄 사고 · 납치 · 자작극 · 학대), STEP 2 「다른」 노랑, STEP 3 「아직 모르겠다」
   // 72쪽 콩이 사건 다시 조사하기: 37-22 멈·추·다 세 카드(STEP · 큰 글자 · 제목 / 질문 한 줄 / 작은 그림 하나), 지금 할 「추」 카드에 노란 네온 (Rev.23 SLIDE_NEON 41). ▶ 옆 「재수사 시작하기」 = deck.js
   "41": `<div class="ds-stage">
   <div class="ds-frame"></div>${SX3_TAB}
@@ -222,11 +243,11 @@ Object.assign(SX, {
   <div class="ds-box col c1 tone-magenta"><span class="ds-no is-text">STEP 1</span>
     <div class="hd"><strong>멈</strong><span>멈추고 내 생각 확인하기</span></div>
     <div class="q">${sx3Ic("i3-ask")}<p>처음에 나는 무엇을 믿고 있었나요?</p></div>
-    <div class="ph"><img src="./media/sx/41-cctv.webp?v=1" alt="CCTV 속 콩이"><time>2024-05-14&nbsp;&nbsp;18:30:12</time></div>
+    <div class="ph four">${[[1, "목줄 사고"], [2, "납치"], [3, "자작극"], [4, "학대"]].map(([n, t]) => `<figure><img src="./media/sx/29-v${n}.webp?v=1" alt=""><figcaption>${t}</figcaption></figure>`).join("")}</div>
   </div>
   <div class="ds-arrow a1">›</div>
   <div class="ds-box col c2"><span class="ds-no is-text">STEP 2</span>
-    <div class="hd"><strong>추</strong><span>추가로 다른 의견 찾아보기</span></div>
+    <div class="hd"><strong>추</strong><span>추가로 <span class="ds-hl">다른</span> 의견 찾아보기</span></div>
     <div class="q">${sx3Ic("i-find")}<p>아까 보지 못한 영상과 댓글을 확인해요.</p></div>
     <div class="ph"><img src="./media/sx/41-walk.webp?v=1" alt="추가 영상: 콩이를 데리고 걷는 사람"></div>
   </div>
@@ -234,7 +255,7 @@ Object.assign(SX, {
   <div class="ds-box col c3 tone-green"><span class="ds-no is-text">STEP 3</span>
     <div class="hd"><strong>다</strong><span>다시 판단하기</span></div>
     <div class="q">${sx3Ic("i3-ask")}<p>처음 생각과 같나요, 달라졌나요?</p></div>
-    <div class="pick"><span>같다</span><span>달라졌다</span><span>어렵다</span></div>
+    <div class="pick"><span>같다</span><span>달라졌다</span><span>아직 모르겠다</span></div>
   </div>
 </div>`,
 });

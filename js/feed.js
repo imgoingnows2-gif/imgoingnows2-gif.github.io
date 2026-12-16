@@ -201,7 +201,6 @@ async function feedLobby(mode = "act1", code = null, nick = null, opts = {}) {
     ${act2WarnBand(mode)}
   </div>
   <div class="kongi-intro">
-    ${opts.pick ? `<p class="pad36-sync">모두 같은 때에 수사를 시작해요. 모든 탐정이 확정하면 영상이 열려요.</p>` : ""} <!-- 요청사항36 36-26 -->
     <span class="tag">${act1 ? "ACTIVITY 1 · 1차 수사" : "ACTIVITY 2 · 재수사"}</span>
     <h1>${act1 ? "콩이에게 무슨 일이 있었는지 수사하라!" : "멈.추.다로 콩이 사건을 다시 수사하라!"}</h1>
     <p>${opts.pick ? "먼저 <b>첫 번째로 볼 영상 1개</b>를 고르세요." : act1 ? "16개의 영상 중 사건 해결에 도움이 될 것 같은 자료를 직접 골라 확인하세요. <b>4개의 자료만 확인할 수 있습니다.</b>" : "1차 수사 때의 판단을 떠올리고, 이번에는 놓친 정보와 다른 가능성을 의식적으로 찾아보세요."}</p>
@@ -214,6 +213,26 @@ async function feedLobby(mode = "act1", code = null, nick = null, opts = {}) {
 </div>`;
   trackScreen(code, nick, `lobby|${mode}|${opts.pick ? 1 : 0}`);
   act2WarnPopup(mode, code, nick);
+  if (opts.pick && code && !window.VIEW_ONLY && !pickLockSeen) pickLockAlert(); // 요청사항38 38-3
+}
+
+// 요청사항38 38-3: 영상 고르기 화면으로 바뀔 때 상태 창 먼저 (뒤 화면은 어둡게 · 「확인」 = 고르기 화면). 학생마다 한 번, 새로 고침하면 다시
+// 입장 직후의 「새로 고침…」 창(joinNow)이 떠 있으면 그 창을 닫은 뒤에 띄움
+const PICK_LOCK_TEXT = "아직 영상이 잠겨 있습니다.\n동시에 같은 시간 동안 수사하기 위해, 볼 영상을 모두가 선택해야만 영상이 열립니다.\n신중히 선택해 주세요.";
+let pickLockSeen = false;
+function pickLockAlert() {
+  pickLockSeen = true;
+  const show = () => {
+    if (!app.querySelector(".pick-banner")) return; // 그사이 고르기가 끝남 (선생님이 시작)
+    if (document.getElementById("uiConfirm")) return setTimeout(show, 300);
+    uiAlert(PICK_LOCK_TEXT);
+    const watch = setInterval(() => { // 끝 점검: 창이 떠 있는데 고르기 화면이 사라지면(앞 쪽으로 · 전원 시작) 창도 닫음
+      const box = document.getElementById("uiConfirm");
+      if (!box || !box.textContent.includes("아직 영상이 잠겨")) return clearInterval(watch);
+      if (!app.querySelector(".pick-banner")) { clearInterval(watch); box.querySelector("button")?.click(); }
+    }, 500);
+  };
+  setTimeout(show, 0);
 }
 
 // Rev.1 · 활동 1 선택 단계: 카드를 누르면 선택만 저장 (교사가 시작하면 studentActivity1 이 이 영상을 엶)
@@ -784,8 +803,7 @@ async function feedJudgment(code, nick, round = 1, opts = {}) {
   ${round === 1
     ? `<p class="sub">방금 확인한 ${viewed.length}개의 자료를 바탕으로 <b>나의 추리 결과를 고르고, 얼마나 확신하는지 표시하세요.</b></p><div class="review-row"><button class="btn green review-btn small" onclick="feedJudgmentReview(${ctx})">내가 본 영상 및 댓글 다시 보기</button><span class="review-hint">◀ 기억나지 않는다면 다시 확인하기!</span></div>` // 요청사항20 20-1: 낸 뒤의 화면과 같은 작은 버튼 + 오른쪽 글
     : `<div class="answer"><b>1차 판단</b><br>${verdictLine(first)}</div><div class="answer"><b>재수사를 마친 지금, 내 생각은</b><br>${escapeHtml(reflect2Text(reflect))}</div><p class="sub">재수사에서 본 영상과 댓글을 떠올리며 <b>지금의 생각을 다시 골라 주세요.</b> 같은 결과를 골라도 괜찮고, 아직 정하기 어려우면 보류를 골라도 됩니다.</p>`}
-  <label class="field-label">콩이에게 무슨 일이 있었다고 생각하나요?</label>
-  ${PAD36_PICK}
+  <div><label class="field-label">콩이에게 무슨 일이 있었다고 생각하나요?</label> ${PAD36_PICK}</div> <!-- 요청사항38 38-2: 질문과 「하나를 골라 누르세요」를 한 줄로 (카드가 세로로 늘어날 때) -->
   <div class="pad36-choices">${choices}</div>
   <label class="field-label">그 결과를 얼마나 확신하나요?</label>
   <div class="verdict-slider">
@@ -1115,12 +1133,12 @@ async function padSim(video, code, nick) {
   const steps = [
     [".main-video", "① 먼저 영상을 끝까지 살펴보세요"],
     [".comments-side", "② 댓글도 읽어 보세요"],
-    [".recommend-side", "③ 다음 영상은 추천 영상에서 골라 보세요"],
-    [".pad36-ghost", "④ 영상 4개를 다 보면 이 「수사 결과 입력」을 눌러 보세요"]
+    [".recommend-side", "③ 여기서 다른 영상도 살펴보세요"],
+    [".pad36-ghost", "④ 영상 4개를 모두 보면 이처럼 「수사 결과 입력」 버튼이 나타납니다. 수사가 끝나면 누르고 결과를 입력하세요", 1000] // 요청사항39 39-3: 글이 길어 1초 더
   ];
   document.body.classList.add("pad36-sim");
   try {
-    for (const [sel, text] of steps) {
+    for (const [sel, text, more = 0] of steps) {
       if (!box.isConnected) return; // 그사이 화면이 바뀜 (교사가 쪽을 넘김 등)
       const el = box.querySelector(sel);
       if (!el) continue;
@@ -1135,7 +1153,7 @@ async function padSim(video, code, nick) {
       const r = el.getBoundingClientRect(), a = app.getBoundingClientRect();
       cap.textContent = text;
       cap.style.top = `${r.top + r.bottom > a.top + a.bottom ? a.top + 16 : a.bottom - 16 - cap.offsetHeight}px`;
-      await wait(1800);
+      await wait(1800 + more);
     }
     if (!box.isConnected) return;
     box.querySelector(".pad36-ghost")?.remove();

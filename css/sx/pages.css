@@ -46,7 +46,8 @@
 .ds-hud { position:absolute; top:calc(var(--u) * 30); left:calc(var(--u) * 60); display:flex; align-items:center; gap:var(--sp-2); font:800 var(--fs-label)/1 var(--f-label); letter-spacing:.16em; color:var(--c-text); white-space:nowrap; font-style:italic; }
 .ds-hud::before { content:"<"; color:var(--tone); } .ds-hud::after { content:">"; color:var(--tone); }
 .ds-hud.is-right { left:auto; right:calc(var(--u) * 60); } .ds-hud.is-right::before, .ds-hud.is-right::after { content:none; }
-.ds-hud b { color:var(--c-danger); letter-spacing:.1em; font-style:normal; } .ds-hud s { text-decoration:none; color:var(--c-text-sub); font-style:normal; }
+/* 38-17: LIFE 하트 셋 = 같은 SVG 하트(sx-pages-3.js SX_LIFE), 같은 간격. 꽉 찬 = 빨강 채움, 빈 = 같은 모양 테두리만 */
+.ds-hud .hp { display:flex; gap:calc(var(--u) * 8); margin-left:var(--sp-md); } .ds-hud .hp .ic { font-size:1.35em; color:var(--c-danger); fill:currentColor; stroke-width:1.6; } .ds-hud .hp .ic.off { fill:none; color:var(--c-text-sub); }
 
 /* ===== 5. 제목 ===== */
 .ds-title { margin:0; text-align:center; white-space:nowrap; font:400 var(--fs-display)/1.1 var(--f-display); transform:skewX(var(--skew)); color:var(--c-text);

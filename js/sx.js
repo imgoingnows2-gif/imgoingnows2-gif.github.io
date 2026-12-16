@@ -11,7 +11,7 @@ const sxKey = (e) => String(e).replace(/:/g, "-");
 const sxHas = (e) => Object.prototype.hasOwnProperty.call(SX, String(e));
 const sxPage = (e) => (typeof SX[e] === "string" ? { html: SX[e] } : SX[e]); // SX[키] = HTML 글 또는 { html, later?, run? }
 const sxShotSrc = (e) => `./media/sx/shot/${sxKey(e)}.webp?v=${SX_SHOT_VER}`;
-const SX_SHOT_VER = 2; // 요청사항37 마무리: 74장 다시 찍음
+const SX_SHOT_VER = 4; // 요청사항38 끝 점검: 53쪽 t62a · 59쪽 t65a 다시 찍음 // 요청사항38: 바뀐 23장 다시 찍음 (3 = 합친 4쪽의 장면 10개 모음, t63a 새 쪽) // 요청사항37 마무리: 74장 다시 찍음
 function sxMarkup(entry, fly) {
   if (!sxHas(entry)) return null;
   return `<div class="fx-page sx-page${fly ? " enter-fly" : ""}" data-e="${escapeHtml(String(entry))}">${sxPage(entry).html}</div>`;

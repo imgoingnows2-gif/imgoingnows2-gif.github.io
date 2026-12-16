@@ -59,17 +59,12 @@
 .sx-page[data-e="49a"] .tab > span{display:flex;align-items:center;gap:var(--sp-md)}
 .sx-page[data-e="49a"] .tab .ic{font-size:1.2em;color:var(--c-line-soft)}
 .sx-page[data-e="49a"] .chev{position:absolute;left:calc(var(--u) * 548);top:calc(var(--u) * 44);font-size:calc(var(--u) * 48);color:var(--c-line)}
-/* 112쪽(49a): 왼쪽 글 칸 · 오른쪽 단서카드 뒷면 모양 종이 + 연필 (37-28) */
+/* 112쪽(49a): 왼쪽 글 칸 · 오른쪽 실제 단서카드 4쪽 그림 + 연필 (37-28, 38-27) */
 .sx-page[data-e="49a"] .sx4-side{position:absolute;left:calc(var(--u) * 44);top:calc(var(--u) * 120);width:calc(var(--u) * 658);height:calc(var(--u) * 712);--bw:var(--bw-1);--fill:color-mix(in srgb, var(--c-bg-deep) 55%, transparent)}
 .sx-page[data-e="49a"] .head{position:absolute;left:calc(var(--u) * 90);top:calc(var(--u) * 168);text-align:left;white-space:nowrap;font-size:calc(var(--u) * 72);font-weight:700;line-height:1.4}
 .sx-page[data-e="49a"] .head em{color:var(--c-line)}
 .sx-page[data-e="49a"] .sx4-bar{position:absolute;left:calc(var(--u) * 88);top:calc(var(--u) * 598);width:calc(var(--u) * 572)}
 .sx-page[data-e="49a"] .how{position:absolute;left:calc(var(--u) * 72);top:calc(var(--u) * 630);width:calc(var(--u) * 602);height:calc(var(--u) * 174);display:flex;align-items:center;gap:var(--sp-2xl);padding:0 var(--sp-2xl);font-size:calc(var(--u) * 32);line-height:1.45}
 .sx-page[data-e="49a"] .how .ic{font-size:calc(var(--u) * 84);color:var(--c-line-soft)}
-.sx-page[data-e="49a"] .sheet{position:absolute;left:calc(var(--u) * 860);top:calc(var(--u) * 150);width:calc(var(--u) * 470);height:calc(var(--u) * 640);padding:calc(var(--u) * 44) calc(var(--u) * 46);border:calc(var(--u) * 7) solid #1c2f5e;border-radius:calc(var(--u) * 22);background:#fff;box-shadow:inset 0 0 0 calc(var(--u) * 6) #fff, inset 0 0 0 calc(var(--u) * 8) #1c2f5e, 0 calc(var(--u) * 18) calc(var(--u) * 40) rgba(0,0,0,.45);display:grid;grid-template-rows:auto 1fr;gap:calc(var(--u) * 30);transform:rotate(-2deg)}
-.sx-page[data-e="49a"] .sheet::before,.sx-page[data-e="49a"] .sheet::after{content:"";position:absolute;width:calc(var(--u) * 120);height:calc(var(--u) * 34);background:rgba(150,205,245,.75)}
-.sx-page[data-e="49a"] .sheet::before{left:calc(var(--u) * -40);top:calc(var(--u) * 8);transform:rotate(-40deg)}
-.sx-page[data-e="49a"] .sheet::after{right:calc(var(--u) * -40);bottom:calc(var(--u) * 8);transform:rotate(-40deg)}
-.sx-page[data-e="49a"] .sheet header{justify-self:center;padding:calc(var(--u) * 10) calc(var(--u) * 40);border-radius:999px;background:#cfe8fb;color:#1c2f5e;font:900 calc(var(--u) * 40)/1.2 var(--f-body)}
-.sx-page[data-e="49a"] .sheet .lines{background:repeating-linear-gradient(transparent 0 calc(var(--u) * 70), #1c2f5e calc(var(--u) * 70) calc(var(--u) * 72))}
-.sx-page[data-e="49a"] .pen{position:absolute;left:calc(var(--u) * 1340);top:calc(var(--u) * 590);font-size:calc(var(--u) * 150);color:var(--c-line);filter:drop-shadow(0 0 var(--glow-near) var(--c-line))}
+.sx-page[data-e="49a"] .card4{position:absolute;left:calc(var(--u) * 820);top:calc(var(--u) * 62);height:calc(var(--u) * 776);width:auto;filter:drop-shadow(0 calc(var(--u) * 3) calc(var(--u) * 6) rgba(0,0,0,.6))}   /* 38-27: 실제 단서카드 4쪽, 글이 읽히게 칸 높이 가득 */
+.sx-page[data-e="49a"] .pen{position:absolute;left:calc(var(--u) * 1385);top:calc(var(--u) * 650);font-size:calc(var(--u) * 150);color:var(--c-line);filter:drop-shadow(0 0 var(--glow-near) var(--c-line))}

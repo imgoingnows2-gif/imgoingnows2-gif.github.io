@@ -72,6 +72,7 @@ Object.assign(SX, {
     <div class="ds-rule"></div><div class="ds-pixel is-text">화면을 끄고 바른 자세로 앉아주세요.</div><div class="ds-rule"></div>
   </div>
 </div>`,
+  // 38-14: 아래 노란 글 = 「발표를 거부하면 … 들어 봅시다.」 (발표자 뽑기 설명은 보조 화면 체크리스트로)
   // 42쪽 우리 반의 추리 결과: 1차 수사 결과 원 그래프 + 항목별 발표자 뽑기, 「우리 반의 추리 결과」 강조 (채우기 · 뽑기 = deck.js r39Fill · r39Pick, .r39-page 안의 .r39-body · .r39-foot 를 씀)
   // 37-13: 그래프와 범례를 두른 테두리 판은 없음
   "28": {
@@ -80,7 +81,7 @@ Object.assign(SX, {
   <div class="ds-head"><div class="ds-title is-h1">'콩이에게 무슨 일이 있었는지' <em>우리 반의 추리 결과</em></div></div>
   <div class="res"><div class="r39-body"></div></div>
   <div class="r39-foot"></div>
-  <p class="note">「발표자 뽑기」를 누르면 해당 결과를 가장 높게 확신한 탐정님이 발표자로 뽑힙니다. 발표를 거부하면 「다음 학생」을 누릅니다.<br>(발표자는 단서카드의 내용을 공개해도 됩니다.)</p>
+  <p class="note">발표를 거부하면 「다음 학생」을 누릅니다. 그렇게 추리한 이유를 들어 봅시다.</p>
 </div>`,
     run(stage) {
       r39Fill(stage); // 뽑기(r39Pick)는 .deck-stage .r39-page = 이 stage 를 다시 채움
@@ -118,7 +119,7 @@ Object.assign(SX, {
     html: `<div class="ds-stage">
   <div class="ds-frame"></div>${SX2B_TAB}
   <div class="ds-head"><div class="ds-title">우리의 수사 과정에서 발견된 <em>공통점</em></div><div class="ds-rule"></div></div>
-  <div class="step-band s1"><div class="ds-box"><svg class="ic"><use href="#i2b-cards"/></svg><p>처음 받은 단서 카드의<br>관점만 진실이라고 여기고,<br>의심 없이 <span class="ds-mark">그와 맞는</span><br><span class="ds-mark">자료만</span> 찾았습니다.</p></div></div>
+  <div class="step-band s1"><div class="ds-box"><svg class="ic"><use href="#i2b-cards"/></svg><p>단서카드의<br>이야기만 믿고,<br>의심 없이 <span class="ds-mark">그와 맞는</span><br><span class="ds-mark">자료만</span> 찾았습니다.</p></div></div>
   <div class="step-band s2"><span class="ds-arrow">»</span><div class="ds-box"><svg class="ic"><use href="#i2b-check"/></svg><p>내 생각과 <span class="ds-mark">일치하는</span><br>정보에 더<br>주목하였습니다.</p></div></div>
   <div class="step-band s3"><span class="ds-arrow">»</span><div class="ds-box"><svg class="ic"><use href="#i2b-talk"/></svg><p>내 생각과 다른<br>댓글은 <span class="ds-mark">무시하거나</span><br><span class="ds-mark">가볍게</span> 여겼습니다.</p></div></div>
 </div>`,

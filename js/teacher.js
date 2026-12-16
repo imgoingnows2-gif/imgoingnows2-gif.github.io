@@ -367,17 +367,17 @@ const TV_CENTER = {
   pick: "./media/slides/slide-25d.webp?v=3", // 2026-11-19: Data/이미지_73 「첫 번째로 살펴볼 영상을 선택하세요.」 (21-18 의 이미지_68 은 37쪽으로) · 2026-11-10 요청사항7 7-1: 첫 영상 고르는 동안 = 36쪽 그림 Data/이미지_15 「첫 번째로 살펴볼 영상을 선택하세요」
   app1: "./media/slides/slide-app1.webp", // Data/이미지_16 「02 영상 수사 시작」 (16번) — 「전원 시작」 뒤에만
   app2: "./media/slides/slide-41.webp?v=2", // 55쪽 「콩이 사건 다시 조사하기」 그림을 한 번 더 (시안 정할 것 1) · 14-20 뒤로는 재수사 시작 전 · 결과 입력 때만
-  app2watch: "./media/slides/tv-act2-lobby.webp?v=9", // 요청사항37 마무리: SciFi 학생 화면 모양으로 다시 찍음 // 요청사항36 (2026-12-13): 새 버튼 · 선택지 모양으로 다시 찍음 // 27-23: 1280×720 학생 화면에서 양옆 · 위 빈 띠를 뺀 1111×678 로 다시 찍음 // 23-10: 1180×664 로 다시 찍음 // 요청사항20 20-9: 아래 검은 띠 30px 잘라 냄 (태블릿 테두리) // 요청사항17 17-12: a-4 새 제목으로 다시 찍음 // 요청사항15 15-20: c-1 새 제목 · 작은 그림으로 다시 찍음 // 요청사항14 14-20: 재수사 중 = 학생 패드 KONGI VIDEO 영상 목록 (재수사 · 본 영상 0 / 16, 1180 폭에서 찍음)
-  app2input: "./media/slides/tv-act2-input.webp?v=5", // 요청사항37 마무리: SciFi 학생 화면 모양으로 다시 찍음 // 요청사항36 (2026-12-13): 새 선택지 모양으로 다시 찍음 // 요청사항33 33-15: 카드를 패드 화면 위아래 가운데로 (위 빈 곳 101px) // 27-23 · 27-28: 새 제목 「…어떻게 바뀌었나요?」로 1111×678 다시 찍음 // 요청사항20 20-8: 69쪽 재수사 결과 입력 = 학생 패드 「재수사를 마친 지금, 내 생각은 어디에 있나요?」 캡처 (1차 판단을 낸 학생)
+  app2watch: "./media/slides/tv-act2-lobby.webp?v=10", // 요청사항38: 현행 학생 화면(콩이 비디오 = 원본 모양)으로 다시 찍음 // 요청사항37 마무리: SciFi 학생 화면 모양으로 다시 찍음 // 요청사항36 (2026-12-13): 새 버튼 · 선택지 모양으로 다시 찍음 // 27-23: 1280×720 학생 화면에서 양옆 · 위 빈 띠를 뺀 1111×678 로 다시 찍음 // 23-10: 1180×664 로 다시 찍음 // 요청사항20 20-9: 아래 검은 띠 30px 잘라 냄 (태블릿 테두리) // 요청사항17 17-12: a-4 새 제목으로 다시 찍음 // 요청사항15 15-20: c-1 새 제목 · 작은 그림으로 다시 찍음 // 요청사항14 14-20: 재수사 중 = 학생 패드 KONGI VIDEO 영상 목록 (재수사 · 본 영상 0 / 16, 1180 폭에서 찍음)
+  app2input: "./media/slides/tv-act2-input.webp?v=6", // 요청사항38: 현행 학생 화면 · 카드가 화면을 채움(38-2)으로 다시 찍음 // 요청사항37 마무리: SciFi 학생 화면 모양으로 다시 찍음 // 요청사항36 (2026-12-13): 새 선택지 모양으로 다시 찍음 // 요청사항33 33-15: 카드를 패드 화면 위아래 가운데로 (위 빈 곳 101px) // 27-23 · 27-28: 새 제목 「…어떻게 바뀌었나요?」로 1111×678 다시 찍음 // 요청사항20 20-8: 69쪽 재수사 결과 입력 = 학생 패드 「재수사를 마친 지금, 내 생각은 어디에 있나요?」 캡처 (1차 판단을 낸 학생)
   algo: "./media/slides/algo-still.webp" // 요청사항20 20-9: 학생 화면 캡처가 아닌 방송 장면이라 태블릿 테두리 없음 · 59쪽 ② 알고리즘 설정 스틸컷 = Data/이미지_27 (1920×1200 비율 그대로 · 요청사항2_메인 35번)
 };
 // 학생 화면 사진(media/caseN/screen-단계.webp) 아래쪽 빈 곳을 잘라 보이던 TV_SHOT_H 는 요청사항23 23-10 으로 없앰 (16:9 틀 · tvPad)
 // 요청사항26 26-4 (2026-11-22): 학생이 패드를 쓰는 쪽(deck.js isPadEntry)의 가운데 = 그 쪽의 학생 화면 (보기용 캡처 1280×720, 답 · 번호 없음)
 // 이미 학생 화면 사진이 있는 쪽(도전 멈 · 추 · 다, 재수사, 재수사 결과)은 그 사진. 66쪽 알고리즘 설정은 학생이 따라 하는 끄는 순서 그림(방송 장면)이라 그대로. 「2」 = 가장 먼저 낸 학생이 가 있는 단계 (그 쪽에서 한 명이라도 낸 뒤)
-const PAD_SHOT_VER = 4; // 요청사항37 마무리: SciFi 학생 화면 모양(css/sx/app.css)으로 8장 다시 찍음 // 요청사항36 (2026-12-13): 새 화살표 · 선택지 · 버튼 모양으로 8장 다시 찍음 (app1 = 첫 영상 화면) // 27-23: 모두 1111×678 (1280×720 학생 화면의 내용 칸) 로 다시 찍음 · 27-24 app1-input 새로
+const PAD_SHOT_VER = 7; // 요청사항39 39-9: app4 = 멈.추.다 세 칸 여백 · 큰 글자 옆 제목으로 다시 찍음 // 요청사항38 끝 점검: app4 = 「지아강에게 콩이 위치 전송하기」(38-5 노랑)가 틀 아래로 잘려 다시 찍음 // 요청사항38: 현행 학생 화면 · 가운데 배치 · 선택지 크기 하나(38-1 · 38-2)로 7장 다시 찍음 (app1 = 38-12 꾸민 그림) // 요청사항37 마무리: SciFi 학생 화면 모양(css/sx/app.css)으로 8장 다시 찍음 // 요청사항36 (2026-12-13): 새 화살표 · 선택지 · 버튼 모양으로 8장 다시 찍음 (app1 = 첫 영상 화면) // 27-23: 모두 1111×678 (1280×720 학생 화면의 내용 칸) 로 다시 찍음 · 27-24 app1-input 새로
 const PAD_SHOT = Object.fromEntries(["app1a", "app1", "app1-input", "c1-start2", "c3-start2", "c3-real", "c3-wrap", "app4"].map((k) => [k, `./media/pad/${k}.webp?v=${PAD_SHOT_VER}`]));
 // 학생 화면 사진 버전 (사진을 다시 찍으면 올림)
-const TV_SHOT_VER = { 1: 7, 2: 7, 3: 10 }; // 요청사항37 마무리: SciFi 학생 화면 모양으로 11장 다시 찍음 // 요청사항36 (2026-12-13): 새 선택지 · 버튼 모양 · 36-29 도전 2 멈 선택지 글로 11장 다시 찍음 // 27-23: 도전 1~3 모두 1111×678 로 다시 찍음 (5 · 5 · 8) // 23-10: 도전 1 시작 · 도전 2 다 를 1180×664 로 다시 찍음 (4) // 도전 3 = 7 (요청사항12 · 웹툰 없이, 대화와 처음 고른 쪽 줄은 흐리게 · 고른 버튼 표시 없이 찍음)
+const TV_SHOT_VER = { 1: 8, 2: 9, 3: 11 }; // 요청사항39 39-9: 도전 2 추(기사 상자 높이) · 다(세 칸 배치) 2장 다시 찍음 // 요청사항38: 현행 학생 화면 · 가운데 배치 · 선택지 크기 하나로 11장 다시 찍음 // 요청사항37 마무리: SciFi 학생 화면 모양으로 11장 다시 찍음 // 요청사항36 (2026-12-13): 새 선택지 · 버튼 모양 · 36-29 도전 2 멈 선택지 글로 11장 다시 찍음 // 27-23: 도전 1~3 모두 1111×678 로 다시 찍음 (5 · 5 · 8) // 23-10: 도전 1 시작 · 도전 2 다 를 1180×664 로 다시 찍음 (4) // 도전 3 = 7 (요청사항12 · 웹툰 없이, 대화와 처음 고른 쪽 줄은 흐리게 · 고른 버튼 표시 없이 찍음)
 const TV_SHORT = {
   stop: { 1: ["맞지 말아야겠다", "좋은 점도 있지 않나"], 2: ["나쁠 건 없다", "꼭 좋지는 않다"] }, // 도전 3 = data.js ai.sideShort (요청사항11)
   da1: ["맞아선 안 된다", "맞아야 한다", "더 알아보고 싶다"], // 도전 1 다 선택지 (요청사항5)
@@ -406,16 +406,9 @@ function tvBarReport(o) {
   saveAnswer(o.code, DECK_POS_NICK, 0, TVBAR_PHASE, s);
 }
 // 요청사항25 25-8 (2026-11-22): 뷰어(메인 화면) 웹앱 쪽 = PPT 쪽 슬라이드와 같은 자리 · 크기(16:9, 화면 가득). 요청사항24 24-4 의 오른쪽 칸 · 아래 띠는 없앰
-// 화면 위에 작게 겹침: 오른쪽 아래 구석 = 제출 고리(가운데 「18/24」만, 다 차면 하늘색, 낼 것이 없는 쪽은 없음), 아래 가운데 = 자막(노란 상태 글 · 안내 글) + 버튼
+// 화면 위에 작게 겹침: 오른쪽 아래 구석 제출 고리는 요청사항39 39-12로 없앰 (수첩 「입장, 제출, 아직」과 같은 수), 아래 가운데 = 자막(노란 상태 글 · 안내 글) + 버튼
 // 도전 스티커 · 단계 이름 = 맨 위 바(deck.js .deck-head). 단계 줄은 뺌. ▶ 옆 설명 = deck.js deckSidesSync (PPT 쪽과 같은 자리)
 let tvHeadNow = "";
-function tvRingHtml(o) {
-  if (o.progCount === false) return "";
-  const total = o.rows.length;
-  const done = o.rows.filter((r) => !r[2]).length;
-  const pct = total ? Math.round((done / total) * 100) : 0;
-  return `<div class="tv-ring${total && done >= total ? " done" : ""}" style="--p:${pct}" title="${escapeHtml(o.progLabel || "제출")}"><i><b>${done}/${total}</b></i></div>`;
-}
 function tvLayout(o) {
   tvBarReport(o);
   if (tvDeckOn()) {
@@ -440,12 +433,15 @@ function tvLayout(o) {
       const go = Boolean(fl?.tip && !fl.dull && !fl.nextOff); // 요청사항36 36-4: 넘겨도 될 때만 넘김 표시
       const allIn = go && total > 0 && o.progCount !== false && !o.keepSay; // 36-4: 모두 내면 안내말 자리에 「모두 제출하였습니다!」
       const big = allIn ? "모두 제출하였습니다!" : o.say ? o.say : countOnly || !plain ? "패드를 보세요" : String(o.status).replace(/\s*·\s*\d+명 남음$/, ""); // 「N명 남음」은 아래 「아직」 줄과 같음 · 36-20: o.say = 학생이 할 행동 한 줄
+      // 요청사항38 38-13: 형광 = 쪽마다 정한 낱말만 (NB38_MARK, "" = 형광 없음). 표에 없는 쪽 · 그 낱말이 없는 글 · 「모두 제출하였습니다!」 = 지금대로 한 줄 전체
+      const mk = allIn ? undefined : NB38_MARK[deckEntry()];
+      const sayIn = mk === "" ? big : mk && big.includes(mk) ? big.replace(mk, `<u>${mk}</u>`) : `<u>${big}</u>`; // <u> 는 span 안 글줄 = 줄마다 형광 (전: <u> 가 수첩 칸의 한 덩이라 여러 줄이면 맨 아래 줄에만 칠해짐)
       return `<div class="tv-split tv4 tv5">
-  <div class="tv-stage"><div class="tv5-pad">${o.padLive ? TV_LIVE_HTML : o.pad ? tvShot(o.pad, o.padCap || "학생 화면") : o.center}</div><div class="tv5-side nb27"><div class="nb-cover">수사 안내</div><div class="nb-rings" aria-hidden="true">${"<s></s>".repeat(9)}</div><p class="tv5-say${allIn ? " done" : o.statusCls && !countOnly ? " " + o.statusCls : ""}${tvSayCls(big)}">${TV_LOUPE}<u>${big}</u></p>${o.statusSub ? `<p class="tv5-tx">${o.statusSub}</p>` : ""}<ul class="tv5-n">${nums.map(([k, v], i) => `<li${i === 2 && v > 0 ? ' class="left"' : ""}><span>${k}</span><b>${v}명</b></li>`).join("")}</ul>${go ? `<button type="button" class="nav36-go nav36-nb" onclick="deckNav(1)">${escapeHtml(fl.tip)}<i class="nav36-arrow" aria-hidden="true"></i></button>` : fl?.sub ? `<div class="nb-warn">${escapeHtml(fl.sub)}</div>` : ""}${btns ? `<div class="tv-act tv5-act">${btns}</div>` : ""}</div>${todo}</div>
+  <div class="tv-stage"><div class="tv5-pad">${o.padLive ? TV_LIVE_HTML : o.pad ? tvShot(o.pad, o.padCap || "학생 화면") : o.center}</div><div class="tv5-side nb27"><div class="nb-cover">수사 안내</div><div class="nb-rings" aria-hidden="true">${"<s></s>".repeat(9)}</div><p class="tv5-say${allIn ? " done" : o.statusCls && !countOnly ? " " + o.statusCls : ""}${tvSayCls(big)}">${TV_LOUPE}<span>${sayIn}</span></p>${o.statusSub ? `<p class="tv5-tx">${o.statusSub}</p>` : ""}<ul class="tv5-n">${nums.map(([k, v], i) => `<li${i === 2 && v > 0 ? ' class="left"' : ""}><span>${k}</span><b>${v}명</b></li>`).join("")}</ul>${go ? `<button type="button" class="nav36-go nav36-nb" onclick="deckNav(1)">${escapeHtml(fl.tip)}<i class="nav36-arrow" aria-hidden="true"></i></button>` : fl?.sub ? `<div class="nb-warn">${escapeHtml(fl.sub)}</div>` : ""}${btns ? `<div class="tv-act tv5-act">${btns}</div>` : ""}</div>${todo}</div>
 </div>`;
     }
     return `<div class="tv-split tv4">
-  <div class="tv-stage">${o.center}${todo}${say || btns ? `<div class="tv-sub">${say ? `<div class="tv-sub-say">${say}</div>` : ""}${btns ? `<div class="tv-act tv-sub-act">${btns}</div>` : ""}</div>` : ""}${tvRingHtml(o)}</div>
+  <div class="tv-stage">${o.center}${todo}${say || btns ? `<div class="tv-sub">${say ? `<div class="tv-sub-say">${say}</div>` : ""}${btns ? `<div class="tv-act tv-sub-act">${btns}</div>` : ""}</div>` : ""}</div>
 </div>`;
   }
 
@@ -494,6 +490,12 @@ function tvIntroSlide(src, line, alt) {
 // 요청사항23 23-10 (2026-11-19): 태블릿 테두리 안 화면(.tv-scr) = 모든 쪽에서 같은 크기의 16:9. 캡처본은 가로를 꽉 채워 위에 붙이고, 남는 아래는 학생 화면 바탕색
 // (예전 TV_SHOT_H 로 아래 빈 곳을 잘라 내던 것은 없앰. 16:9 보다 높은 캡처본은 1180×664 로 다시 찍음)
 // 요청사항29 29-8 · 29-10 (2026-12-03): 수첩 안내말 = 한 줄 (한글 7~9자는 글씨를 조금 줄임, 10자 넘는 문장은 예전처럼 두 줄)
+// 요청사항38 38-13 (2026-12-15): 수첩 안내말 형광 자리 (쪽 키 → 형광 낱말, "" = 형광 없음). 표에 없는 쪽은 한 줄 전체
+const NB38_MARK = {
+  app1: "수사를 시작하세요", app2a: "시청 기록을 끄세요", "app2:watch": "보지 않은 영상", "app2:input": "", app4: "",
+  "app3:1:start": "기사를 열어", "app3:1:stop": "", "app3:1:chu": "다른 정보", "app3:1:da": "다시 판단하세요", "app3:2:da": "",
+  "app3:3:start": "", "app3:3:stop": "", "app3:3:real": "실제 상황", "app3:3:chu": "반대 가능성", "app3:3:da": ""
+};
 const tvSayCls = (t) => { const n = (String(t).match(/[가-힣]/g) || []).length; return n > 9 ? " wrap" : n > 6 ? " long" : ""; };
 // 요청사항29 29-6 (2026-12-03): 38쪽 태블릿 안 = 내려 보고 눌러 볼 수 있는 연습 학생 화면 (iframe ?role=student&demo=pick · 저장 없음)
 // 교사 화면은 학생이 낼 때마다 다시 그려지므로, iframe 은 body 에 한 번 만들어 두고 태블릿 화면 자리(.tv-live-slot) 위에 겹쳐 맞춤 (옮기면 다시 불러옴)
@@ -582,7 +584,7 @@ async function teacherActivity1(code, room) {
     pad: c03 ? null : atInput ? PAD_SHOT["app1-input"] : PAD_SHOT.app1, // 26-4: 처음 1차 판단을 낸 학생이 생기면 그 학생이 가 있는 단계(단서카드 3쪽 쓰기) = 03 칸 그림 그대로
     head: "① 활동 1 · 1차 수사",
     status: allDone ? "모두 제출했습니다" : atInput ? "수사 결과를 패드에 입력하세요" : "지금부터 수사를 시작하세요",
-    statusCls: "done",
+    statusCls: allDone ? "done" : "", // 요청사항38 38-13: 수첩 형광 초록은 모두 냈을 때만 (전: 늘 "done")
     statusSub: `수사가 끝나면 <b>패드에 결과를 입력</b>한 후,<br><b>단서카드 3쪽</b>에 수사 결과를 정리하세요.`, // 요청사항19 19-31: 모두 낸 뒤에도 남김
     stats: [[joined.length, "입장"], [tvCount(judges.length, joined.length), "1차 판단 제출"]],
     progLabel: "1차 판단 제출", // 23-8
@@ -627,7 +629,7 @@ function teacherPick(code, joined, picks, pickOks = []) {
     status: canStart ? "모두 확정했습니다" : `확정 ${joined.length - notPicked.length} / ${joined.length}`,
     statusCls: canStart ? "done" : "",
     say: "처음 볼 영상을 하나 골라 「확정」을 누르세요.", // 요청사항36 36-26 (전: 「영상 수사하는 법」) · 요청사항33 33-3: 수첩 = 안내말 + 설명 한 문장 (입장 · 제출 · 아직 · 버튼은 그대로)
-    statusSub: "모두 같은 때에 수사를 시작합니다. 모든 탐정이 확정하면 영상이 열립니다.", // 36-26 (전: 「스크롤을 내려 수사하고 싶은 영상을 선택하고, 바꿀 생각이 없다면 '확정'을 누릅니다.」) // 전: 「첫 번째로 볼 영상 1개를 고르세요」 // 요청사항27 27-21: 「패드를 보세요」 아래 한 줄 (수첩 폭에서 「고르세요」만 따로 떨어지지 않게 줄을 나눔)
+    statusSub: "같은 시간 동안 함께 수사하기 위해, 모든 탐정이 영상을 확정하면 영상이 열립니다.", // 요청사항38 38-3 (전: 「모두 같은 때에 수사를 시작합니다. 모든 탐정이 확정하면 영상이 열립니다.」) · 36-26 (전: 「스크롤을 내려 수사하고 싶은 영상을 선택하고, 바꿀 생각이 없다면 '확정'을 누릅니다.」) // 전: 「첫 번째로 볼 영상 1개를 고르세요」 // 요청사항27 27-21: 「패드를 보세요」 아래 한 줄 (수첩 폭에서 「고르세요」만 따로 떨어지지 않게 줄을 나눔)
     stats: [[joined.length, "입장"], [notPicked.length, "아직 확정 안 함"]],
     note: canStart ? "모두 확정했습니다. ▶를 눌러 시작하세요." : "학생들이 첫 번째로 수사할 영상을 선택하는 중입니다. 모든 학생이 영상을 확정하면 다음 슬라이드로 이동하여 영상을 재생시키세요.", // 요청사항13 13-9 · 요청사항14 14-10
     noteCls: canStart ? "done" : "",
@@ -837,9 +839,20 @@ async function teacherActivity4(code, room) {
 // ----- 활동 3 · 사례별 단계 제어 + 실시간 집계 -----
 
 // 2026-11-10 요청사항9 9-4: 도전 탭은 누를 수 없는 표시(지금 도전만 강조). 도전 사이도 화면 오른쪽 ▶ · 왼쪽 ◀ 로 넘어감
-function caseTabs(code, current) {
+function caseTabs(code, current, phase) {
   // 요청사항13 13-31: 교사 검토용으로 다시 누를 수 있게 · 누르면 확인 창 뒤 그 도전의 소개로 (수업 중 잘못 눌러 학생 화면이 바뀌지 않게)
-  return `<div class="case-tabs">${cases.map((c) => `<button type="button" class="case-tab${c.id === current ? " on" : ""}" onclick="caseTabGo('${code}',${c.id})">도전 ${c.id}</button>`).join("")}</div>`;
+  const tabs = `<div class="case-tabs">${cases.map((c) => `<button type="button" class="case-tab${c.id === current ? " on" : ""}" onclick="caseTabGo('${code}',${c.id})">도전 ${c.id}</button>`).join("")}</div>`;
+  // 요청사항38 38-24 (2026-12-15): 도전 탭 아래 작은 줄 「멈 열기」 「추 열기」 「다 열기」 = 지금 도전의 그 단계 쪽으로. 색 = 64쪽 멈 · 추 · 다 (tone-magenta · 기본 파랑 · tone-green), 지금 단계 = 채움
+  const steps = [["stop", "멈", "tone-magenta"], ["chu", "추", ""], ["da", "다", "tone-green"]].map(([k, nm, tone]) => `<button type="button" class="case-step sxc${tone ? " " + tone : ""}${k === phase ? " on" : ""}" onclick="case3Open('${code}',${current},'${phase}','${k}')">${nm} 열기</button>`).join("");
+  return `<div class="case-nav">${tabs}<div class="case-steps">${steps}</div></div>`;
+}
+// 38-24: 앞 단계로 건너뛰면 ▶ 와 같은 확인 창(아직 안 낸 학생 · 여는 단계 이름), 뒤 단계로는 ◀ 처럼 창 없이. 방의 단계가 바뀌면 메인 화면도 그 단계 쪽으로 (deck.js deckFollow)
+async function case3Open(code, n, phase, to) {
+  if (phase === to) return;
+  const steps = case3Steps(n);
+  const warn = steps.indexOf(to) > steps.indexOf(phase) ? case3Warn(n, phase, tvFlow?.left, to) : "";
+  if (warn && !(await uiConfirm(warn, "열기", "취소"))) return;
+  setPhase(code, to);
 }
 async function caseTabGo(code, n) {
   const i = tvDeckOn() ? DECK_ORDER.indexOf(`ch${n}pre`) : -1; // 요청사항36 36-25: 뷰어에서는 그 도전의 첫 쪽(슬라이드 · 학생 패드 기다림)으로
@@ -892,7 +905,7 @@ async function teacherActivity3(code, room) {
   const conf2Of = c.ai ? pairOf("conf2") : {};
   const readyMode = Boolean(c.post) && room.phase === "stop";
   // 요청사항21 21-11 (2026-11-17): 도전 2 추 = 「다 읽었어요!」를 누른 학생 (read_done)
-  const readMode = Boolean(c.resources) && !c.ai && room.phase === "chu";
+  const readMode = Boolean(c.resources?.length) && !c.ai && room.phase === "chu"; // 끝 점검: 도전 1 resources = [] (빈 목록) 이면 추 = 보낸 글(chu)로 셈
   const readDones = readMode ? resp.filter((x) => x.phase === "read_done") : [];
   const readDoneOf = Object.fromEntries(readDones.map((x) => [x.nickname, 1]));
   // 9-1 · 9-2 · 8-1: 지금 단계에서 세는 것. 입장한 학생이 모두 냈으면 ▶가 빛나고, 아니면 ▶를 누를 때 확인 창
@@ -944,7 +957,7 @@ async function teacherActivity3(code, room) {
     code,
     tag: `활동 3 · 확증편향 멈추기 · 도전 ${n}`,
     center,
-    top: caseTabs(code, n),
+    top: caseTabs(code, n, room.phase), // 38-24: 지금 단계 = 채운 버튼
     head: `③ 활동 3 · 도전 ${n} · ${stepName}`,
     // 26-4: 실제 상황 = 학생 화면, 시작 = 한 명이라도 끝내면 그 학생이 가 있는 단계(도전 1 기사 목록 · 도전 3 AI 대화)
     pad: c.ai && room.phase === "real" ? PAD_SHOT["c3-real"] : room.phase === "start" && gateRows?.length && (n === 1 || n === 3) ? PAD_SHOT[`c${n}-start2`] : null,
@@ -971,7 +984,7 @@ async function teacherActivity3(code, room) {
 // 요청사항36 36-20 (2026-12-13): 학생이 패드를 쓰는 단계의 수첩 안내말 = 학생이 할 행동 한 줄 (도전 · 단계별)
 const NB36_SAY = {
   1: { start: "검색 결과에서 기사를 열어 읽으세요", stop: "지금 드는 솔직한 생각을 고르세요", chu: "다른 정보를 찾을 검색어를 쓰세요", da: "장점 기사까지 읽고 다시 판단하세요" },
-  2: { stop: "내 생각을 고르고 댓글을 읽은 뒤 「추!」를 누르세요", chu: "기사 2개를 골라 읽고 「다 읽었어요!」를 누르세요", da: "내 게시글을 어떻게 할지 고르세요" },
+  2: { stop: "생각을 골라 글을 올리고, 달린 댓글을 읽어 보세요", chu: "다른 쪽 기사 2개를 골라 끝까지 읽으세요", da: "내 게시글을 어떻게 할지 고르세요" }, // 요청사항38 38-25 (전: 멈 「내 생각을 고르고 댓글을 읽은 뒤 「추!」를 누르세요」, 추 「기사 2개를 골라 읽고 「다 읽었어요!」를 누르세요」)
   3: { start: "AI와 대화한 뒤 「대화 종료」를 누르세요", stop: "내 생각과 확신을 다시 골라 「확인」을 누르세요", real: "실제 상황을 끝까지 보세요", chu: "AI에게 반대 가능성을 물은 뒤 「대화 종료」를 누르세요", da: "다시 판단을 골라 「확인」을 누르세요", wrap: "질문을 골라 「이대로 질문하기」를 누르세요" }
 };
 
@@ -1135,7 +1148,7 @@ ${core}` // 7-9: 핵심 화면은 위의 질문을 한 줄로
     code,
     tag: `도전 ${n} · 결과 돌아보기`,
     center: centerHtml || `<div class="tv-slide html${n === 1 ? " mid" : ""}${room.phase === "reflect" ? " think" : ""}">${center}</div>`,
-    top: caseTabs(code, n),
+    top: caseTabs(code, n, room.phase), // 38-24: 지금 단계 = 채운 버튼
     pad: applyMode && resp.some((x) => (x.phase === "apply_open" || x.phase === "apply") && joined.some((j) => j.nickname === x.nickname)) ? PAD_SHOT["c3-wrap"] : null, // 26-4: 적용 = 알림을 누른 학생이 생기면 그 학생의 화면. 그 전에는 18-18 대로 글만 (알림에 메시지가 보임)
     padCap: "학생 화면 · 적용",
     say: applyMode ? NB36_SAY[3].wrap : "", // 요청사항36 36-20 (전: 「적용 응답 중」)
@@ -1328,20 +1341,20 @@ function case3Strip(n, phase) {
   return `<div class="tv-strip">${groups.map((g, i) => `<div class="tv-sg">${g.map(chip).join("<i>›</i>")}</div>`).join("")}</div>`;
 }
 // 2026-11-10 요청사항9 9-2 · 요청사항8 8-1: 아직 안 낸 학생이 있을 때 ▶ → 확인 창 [취소] [열기]. 그 밖의 넘김과 ◀ 는 창 없이
-function case3Warn(n, phase, left) {
+function case3Warn(n, phase, left, to) { // to = 38-24 단계 버튼으로 여는 단계 (없으면 다음 단계)
   if (!(left > 0)) return "";
   const c = cases[n - 1] || {};
   const who = `아직 ${left}명이`;
   // 요청사항21 21-14: 다음 단계 이름은 단계 차례에서 (도전 3 멈 다음 = 결과 돌아보기, 다 다음 = 핵심)
-  const nx = case3NextName(n, phase);
+  const nx = to ? CASE3_STEP_NAME[to] : case3NextName(n, phase);
   const nxo = nx + ((nx.charCodeAt(nx.length - 1) - 0xac00) % 28 ? "을" : "를");
   if (n === 2 && phase === "chu" && c.resources) return `${who} 읽는 중입니다.\n그래도 ${nxo} 열까요?`; // 요청사항21 21-11
-  if (phase === "start") return c.ai ? `${who} AI와 대화를 끝내지 않았습니다.\n그래도 멈을 열까요?\n끝내지 않은 학생은 남은 대화를 건너뜁니다.` : `${who} 기사를 보지 않았습니다.\n그래도 멈을 열까요?\n안 본 학생은 기사를 건너뜁니다.`;
+  if (phase === "start") return c.ai ? `${who} AI와 대화를 끝내지 않았습니다.\n그래도 ${nxo} 열까요?\n끝내지 않은 학생은 남은 대화를 건너뜁니다.` : `${who} 기사를 보지 않았습니다.\n그래도 ${nxo} 열까요?\n안 본 학생은 기사를 건너뜁니다.`;
   if (phase === "stop") {
-    if (c.post) return `${who} 「추!」를 누르지 않았습니다.\n그래도 추를 열까요?`;
+    if (c.post) return `${who} 「추!」를 누르지 않았습니다.\n그래도 ${nxo} 열까요?`;
     return `${who} 멈을 내지 않았습니다.\n그래도 ${nxo} 열까요?\n안 낸 학생은 멈을 건너뜁니다.`;
   }
-  if (phase === "chu") return c.ai ? `${who} 추를 끝까지 하지 않았습니다.\n그래도 ${nxo} 열까요?\n끝내지 않은 학생은 추를 건너뜁니다.` : `${who} 추를 내지 않았습니다.\n그래도 다를 열까요?\n안 낸 학생은 추를 건너뜁니다.`;
+  if (phase === "chu") return c.ai ? `${who} 추를 끝까지 하지 않았습니다.\n그래도 ${nxo} 열까요?\n끝내지 않은 학생은 추를 건너뜁니다.` : `${who} 추를 내지 않았습니다.\n그래도 ${nxo} 열까요?\n안 낸 학생은 추를 건너뜁니다.`;
   if (phase === "da") return `${who} 다를 내지 않았습니다.\n그래도 ${nxo} 열까요?\n안 낸 학생은 다를 건너뜁니다.`;
   if (phase === "real") return `${who} 실제 상황을 끝까지 보지 않았습니다.\n그래도 ${nxo} 열까요?\n안 본 학생은 실제 상황을 건너뜁니다.`; // 요청사항12 12-7
   if (phase === "wrap" && c.ai) return `${who} 질문을 보내지 않았습니다.\n그래도 영상을 열까요?`; // 12-10 적용 · 21-16 「이대로 질문하기」
@@ -1371,7 +1384,7 @@ function case3Flow(code, n, phase, o = {}) {
   else prev = tvPrevPage;
   const nm = case3NextName(n, phase);
   const toVideo = steps[i + 1] === "video"; // 요청사항21 21-9: 다음 단계가 영상이면 ▶ 옆 「영상으로 알아보기」 (77쪽 · 93쪽)
-  return { next, prev, dull: Boolean(o.dull), blink: Boolean(o.blink), tip: toVideo ? "영상으로 알아보기" : `다음 · ${nm}${tvDeckOn() && !nm.endsWith("쪽") ? ` · ${deckIndex + 2}쪽` : ""}`, sub: o.sub ?? (o.dull && o.left > 0 ? `아직 ${o.left}명 남음` : "") }; // 16-1: 「다음 · 멈 · 71쪽」 · o.sub = 21-11 등 따로 쓴 글
+  return { left: o.left /* 38-24 */, next, prev, dull: Boolean(o.dull), blink: Boolean(o.blink), tip: toVideo ? "영상으로 알아보기" : `다음 · ${nm}${tvDeckOn() && !nm.endsWith("쪽") ? ` · ${deckIndex + 2}쪽` : ""}`, sub: o.sub ?? (o.dull && o.left > 0 ? `아직 ${o.left}명 남음` : "") }; // 16-1: 「다음 · 멈 · 71쪽」 · o.sub = 21-11 등 따로 쓴 글
 }
 // 핵심 칸 한 줄: [멈·추·다 표시(없으면 ""), 글, 따옴표 예(있으면)]
 // [단계, 큰 글, 예시들, 작은 글] (작은 글 = 요청사항18 18-17 멈 「한쪽으로만 쏠려 있지 않은지…」)

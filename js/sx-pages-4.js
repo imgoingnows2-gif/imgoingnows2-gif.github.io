@@ -53,16 +53,14 @@ Object.assign(SX, {
   ch3pre: sx4Ch(3, "AI 대화", "웹툰을 보고, 그 애가 나를 좋아하는지 AI와 이야기합니다.", ["AI와 대화한 뒤 내 생각과 확신 정도를 다시 골라 보세요.", "AI에게 반대 가능성도 물어보세요.", "다른 가능성까지 살펴보고 다시 판단해 보세요."]),
   // 106쪽 질문과 답: 「본 정보가 모두 거짓이었나?」 → 단서는 맞았고 확증편향에 갇혔던 것 (답 둘째 줄 강조)
   t98a: `<div class="ds-stage">
-  <div class="ds-frame"></div>
-  <div class="ds-hud">MISSION</div><div class="ds-hud is-right">LIFE <b>♥♥</b><s>♡</s></div>
+  <div class="ds-frame"></div>${SX_LIFE}
   <div class="ask ds-box is-row">여러분이 수사하면서 본 정보가 모두 거짓이었나요?</div>
-  <img class="art" src="./media/sx/t98a-scene.webp?v=1" alt="조각 단서들과 CCTV 전체 영상을 맞춰 보는 아이" style="left:calc(var(--u) * 43);top:calc(var(--u) * 232);width:calc(var(--u) * 1527)">
+  <img class="art" src="./media/sx/t98a-scene.webp?v=2" alt="조각 단서들과 CCTV 전체 영상을 맞춰 보는 아이" style="left:calc(var(--u) * 40);top:calc(var(--u) * 232);width:calc(var(--u) * 1532)">
   <div class="ans ds-box">단서에 틀린 내용은 없었습니다. 일부 정보에 살이 붙어 사실이 부풀려졌고,<br><b>우리는 내 생각과 맞는 자료만 찾아보며 확증편향에 갇혔던 것입니다.</b></div>
 </div>`,
   // 107쪽 일상으로 넓히기: 이번엔 CCTV 원본으로 확인했지만 일상(SNS · 기사 · AI)은 증거가 없음 → 더 조심 (노란 줄 강조)
   t98b: `<div class="ds-stage">
-  <div class="ds-frame"></div>
-  <div class="ds-hud">MISSION</div><div class="ds-hud is-right">LIFE <b>♥♥</b><s>♡</s></div>
+  <div class="ds-frame"></div>${SX_LIFE}
   <div class="say ds-box">이번 사건에서는 CCTV 원본을 통해<br><b>진실을 확인할 수 있었습니다.</b><i class="tail"></i></div>
   <img class="art" src="./media/sx/t98b-scene.webp?v=1" alt="CCTV 원본과 SNS · 기사 · AI 사이에서 고민하는 아이" style="left:calc(var(--u) * 36);top:calc(var(--u) * 230);width:calc(var(--u) * 1522)">
   <div class="ans ds-box"><p>하지만 우리가 일상에서 접하는 정보의 진실을 <span class="ds-hl">이렇게 쉽게 확인할 수 있을까요?</span><br>일상에는 CCTV 원본 같은 분명한 증거가 없는 일이 많습니다. <span class="ds-hl">그래서 더 조심해야 합니다.</span></p></div>
@@ -95,14 +93,14 @@ Object.assign(SX, {
 </div>`,
     run: (stage) => videoStart(stage.closest(".sx-page")),
   },
-  // 112쪽 정리: 지금까지의 추리를 돌아보고 느낀 점 쓰기 (단서 카드 뒷면에), 「나의 느낀 점」 · 「적어보세요」 강조. 오른쪽 = 단서카드 뒷면 모양 종이 + 연필 (37-28)
+  // 112쪽 정리: 지금까지의 추리를 돌아보고 느낀 점 쓰기 (단서 카드 뒷면에), 「나의 느낀 점」 · 「적어보세요」 강조. 오른쪽 = 실제 단서카드 4쪽 그림(38-27, 접으면 겉에 오는 뒷면) + 연필
   "49a": `<div class="ds-stage">
   <div class="ds-frame"></div>${sx4Tab}
   <div class="sx4-side ds-cut is-flat"></div>
   <div class="ds-title is-plain head">지금까지의<br>추리를 돌아보고,<br><em>나의 느낀 점</em>을<br><em>적어보세요.</em></div>
   <div class="ds-rule sx4-bar"></div>
   <div class="how ds-box is-row"><svg class="ic"><use href="#i4-pencil"/></svg><span><b>단서 카드 뒷면에</b><br>이번 활동을 하며 느낀 점을<br><b>자유롭게 작성해 주세요.</b></span></div>
-  <div class="sheet"><header>나의 느낀 점</header><div class="lines"></div></div>
+  <img class="card4" src="./media/sx/49a-card4.webp?v=1" alt="단서카드 4쪽: 잠깐, 내 생각 돌아보기">
   <svg class="ic pen"><use href="#i4-pencil"/></svg>
 </div>`,
 });

@@ -20,12 +20,11 @@
 
 /* 2쪽 (1) 표지: 왼쪽 제목 두 줄 + 사건 이름 띠, 오른쪽 문 그림 */
 .sx-page[data-e="1"] .ttl{position:absolute;left:calc(var(--u) * 110);top:calc(var(--u) * 130);display:grid;justify-items:start;transform:rotate(-3deg);transform-origin:left bottom}
-/* 제목 = 원본 글씨(아주 굵은 기울임 고딕)와 가장 닮은 검은고딕(DS Display). 「확증편향」 흰빛~얼음색, 「인지하기」 하늘→파랑→분홍(가로), 짙은 외곽선 · 아래 두께 · 분홍/하늘 색번짐 · 파란 빛 (37-4) */
-.sx-page[data-e="1"] .ttl .ds-title{font-size:calc(var(--u) * 196);line-height:1;letter-spacing:-.03em;display:flex;align-items:center;gap:var(--sp-lg);-webkit-text-stroke:0;text-shadow:none;color:transparent;background:linear-gradient(#fff 35%, #c9ecff 70%, #8cc9ee);-webkit-background-clip:text;background-clip:text;
-  filter:drop-shadow(calc(var(--u) * 4) 0 0 var(--c-ink)) drop-shadow(calc(var(--u) * -4) 0 0 var(--c-ink)) drop-shadow(0 calc(var(--u) * 4) 0 var(--c-ink)) drop-shadow(0 calc(var(--u) * -4) 0 var(--c-ink)) drop-shadow(0 calc(var(--u) * 7) 0 #0b3f8f)
-    drop-shadow(calc(var(--u) * -9) 0 0 color-mix(in srgb, var(--c-magenta) 75%, transparent)) drop-shadow(calc(var(--u) * 9) 0 0 color-mix(in srgb, var(--c-line) 75%, transparent)) drop-shadow(0 0 calc(var(--u) * 6) color-mix(in srgb, var(--c-core) 60%, transparent)) drop-shadow(0 0 calc(var(--u) * 16) var(--c-line-deep)) drop-shadow(0 0 calc(var(--u) * 36) color-mix(in srgb, var(--c-line-deep) 60%, transparent))}
+/* 제목 = 원본 글씨(아주 굵은 기울임 고딕)와 가장 닮은 검은고딕(DS Display). 짙은 외곽선 · 아래 두께 (37-4) · 요청사항38 38-9: 「확증편향」 흰색, 「인지하기」 하늘색 한 색. 색번짐 · 여러 색 빛은 뺌 (글꼴 · 기울임 · 크기 그대로) */
+.sx-page[data-e="1"] .ttl .ds-title{font-size:calc(var(--u) * 196);line-height:1;letter-spacing:-.03em;display:flex;align-items:center;gap:var(--sp-lg);-webkit-text-stroke:0;text-shadow:none;color:#fff;
+  filter:drop-shadow(calc(var(--u) * 4) 0 0 var(--c-ink)) drop-shadow(calc(var(--u) * -4) 0 0 var(--c-ink)) drop-shadow(0 calc(var(--u) * 4) 0 var(--c-ink)) drop-shadow(0 calc(var(--u) * -4) 0 var(--c-ink)) drop-shadow(0 calc(var(--u) * 7) 0 #0b3f8f)}
 .sx-page[data-e="1"] .ttl .ds-title + .ds-title{font-size:calc(var(--u) * 214)}
-.sx-page[data-e="1"] .ttl .ds-title em{background:linear-gradient(90deg, var(--c-line) 5%, #3d7bff 50%, #b04dff 75%, var(--c-magenta));-webkit-background-clip:text;background-clip:text;filter:none}
+.sx-page[data-e="1"] .ttl .ds-title em{color:var(--c-line);filter:none}
 .sx-page[data-e="1"] .ttl .ic{margin-left:var(--sp-xl);font-size:.5em;color:var(--c-line)}
 .sx-page[data-e="1"] .name{position:absolute;left:calc(var(--u) * 130);top:calc(var(--u) * 650);display:flex;align-items:center;gap:var(--sp-xl);font-size:var(--fs-h2)}
 .sx-page[data-e="1"] .name .ic{font-size:1.1em}

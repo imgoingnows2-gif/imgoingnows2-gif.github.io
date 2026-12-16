@@ -25,7 +25,7 @@ const DECK_ORDER = [
   // 2026-11-06 Rev.2 쪽 배치 (Data/요청사항_메인.md): 전체 64쪽 (19번 ② 알고리즘 설정 칸 추가). 번호 = 이 목록의 차례
   // 2026-11-07 요청사항2_메인 29~35번: 활동 2 앞 슬라이드·영상 순서를 바꿔 전체 68쪽
   "0a", // 빈 쪽: 교사용 안내사항 페이지 자리 (14번). 내용은 나중에
-  ...Array.from({ length: 15 }, (_, i) => i + 1), // 1∼15
+  1, 2, 3, 13, 14, 15, // 1∼15 · 요청사항38 38-10 (2026-12-15): 4∼12 는 3(4쪽) 안의 장면으로 (DECK_SCENES) → 4∼13쪽이 한 쪽
   // 요청사항19 19-14 (2026-11-15): 17-17 의 새 쪽 2개(t16a · t16b, 이미지_47 · 48)를 지움 → 전체 100쪽
   // 요청사항19 19-18 (2026-11-15): 주의사항과 약속 다섯 쪽(18 · t20a · 18a · 18b · 18c)을 16쪽 뉴스 기사(15) 바로 뒤로, 그다음 단서카드 안내 세 쪽(16 · 16b · 16a)
   "t17a", // 요청사항20 20-10 (2026-11-15): 16쪽 뉴스 기사 뒤 새 쪽 「탈출 조건 안내」 (Data/이미지_57)
@@ -71,9 +71,10 @@ const DECK_ORDER = [
   "t57c", "t57d", // 요청사항24 24-3 (2026-11-19): 57쪽 바로 뒤 새 쪽 2개 (Data/이미지_73 「뒤집어서 생각하고…」, 이미지_74 「하지만 확증편향에 빠져 있을 땐…」) → 전체 101쪽
   "t62a", // 요청사항33 33-9 (2026-12-08): Data/이미지_90 「심지어 스스로가 확증편향에 빠질 리 없다고 생각합니다.」
   "t57a", // 요청사항17 17-24 새 쪽 · 33-10: 그림 = Data/이미지_91 「확증편향 인지하기」 · 33-12: t57b(탐정 소녀)를 지워 ▶ 옆 「스킬 획득하기」는 이 쪽으로
+  "t63a", // 요청사항38 38-21 (2026-12-15): 「스스로가 확증편향에 빠졌는지 인지하기 위한 3가지 전략을 소개합니다!」 새 SciFi 쪽 (sx-pages-3.js)
   40, // 「멈추다」 (32번)
   "40c", // Data/이미지_25 「멈·추·다 전략」 (33번)
-  "t65a", "t65b", // 요청사항34 34-2 (2026-12-09): Data/이미지_95 「처음으로 볼 영상을 선택했던 순간…」, 이미지_96 「그 이후에는 어떤 영상들이 추천되었나요?」
+  "t65b", "t65a", // 요청사항38 38-22 (2026-12-15): t65b(「추천 영상밖에…」)를 앞으로 → 40c → t65b → t65a → 40d // 요청사항34 34-2 (2026-12-09): Data/이미지_95 「처음으로 볼 영상을 선택했던 순간…」, 이미지_96 「그 이후에는 어떤 영상들이 추천되었나요?」
   // 요청사항13 13-16: 「알고리즘과 여론도…」(38a)를 알고리즘 끄기 영상(40b) 뒤 · ② 알고리즘 설정 앞으로 옮김
   "40d", // Data/이미지_26 「알고리즘에 갇혀서 추가 정보가 안 나왔어요!」 + 「영상으로 알아보기」 (34번)
   "40b", // 유튜브 영상 칸 3:58~6:13: 알고리즘 끄는 법을 큰 화면으로 (34번 · 19번)
@@ -216,12 +217,12 @@ const SLIDE_GLOW = new Set(["t41a", "t39a"]); // 27-1: 39쪽 「02 영상 수사
 const deckGlowLater = (e) => sxHas(e) ? Boolean(sxPage(e).later) : (typeof SLIDE_FX !== "undefined" && SLIDE_FX[e]?.lines.some((l) => l.cuts)) || Boolean(SLIDE_BOOT[e]) || Boolean(SLIDE_STEPS[e]); // 31-3: 상자가 다 나온 뒤 빛남 (◀로 돌아오면 다 보여 바로 빛남)
 // 요청사항36 36-4 (2026-12-13): ▶ 빛남 대신 = 넘겨도 될 때 오른쪽 아래 넘김 표시(글 + 화살표). 36-5: 자동 진행 중이면 표시 없이 1.5초 뒤 다음 쪽
 function deckGlowNext() {
-  const e = deckEntry();
+  const e = deckSceneKey(); // 38-10: 합친 쪽은 지금 장면
   if (isAppEntry(e) || deckIndex >= DECK_ORDER.length - 1) return;
   if (nav36Auto && e !== AUTO36_LAST) {
-    const at = deckIndex;
+    const at = deckIndex, sc = deckScene;
     clearTimeout(deckTimer);
-    deckTimer = setTimeout(() => deckIndex === at && nav36Auto && !document.querySelector(NAV36_OPEN) && deckGo(at + 1), AUTO36_HOLD);
+    deckTimer = setTimeout(() => deckIndex === at && deckScene === sc && nav36Auto && !document.querySelector(NAV36_OPEN) && deckStep(1), AUTO36_HOLD); // 38-10: 다음 장면
     return;
   }
   if (e === AUTO36_LAST) nav36AutoStop(); // 13쪽에서 멈춤
@@ -236,6 +237,24 @@ let nav36Auto = false;
 function nav36AutoStop() {
   nav36Auto = false;
   document.querySelector(".nav36-auto")?.remove();
+}
+// 요청사항38 38-10 (2026-12-15): 4~13쪽을 한 쪽(키 3)으로 합침. 쪽 안의 장면 = 예전 쪽 키 → 효과음 · 글자 소리 · 7쪽 버튼 · 8쪽 막대 · 자동 진행(AUTO36)은 장면 키로 그대로
+// 넘기면(누르기 · 키 · 리모컨) 다음 장면, ◀ 는 앞 장면, 마지막 장면에서 넘기면 다음 쪽. 다음 쪽에서 ◀ 로 오면 마지막 장면, 그 밖(▶ · 목차)은 첫 장면
+const DECK_SCENES = { 3: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] };
+let deckScene = 0;
+const deckSceneKey = () => DECK_SCENES[deckEntry()]?.[deckScene] ?? deckEntry();
+async function deckSceneGo(s) {
+  if (deckBusy) return;
+  deckBusy = true;
+  deckBack = s < deckScene;
+  if (typeof sfx !== "undefined") sfx.cancel();
+  try {
+    await fxExit(); // 떠나는 장면의 퇴장 효과 (쪽을 넘길 때와 같음)
+    deckScene = s;
+  } finally {
+    deckBusy = false;
+  }
+  deckRender();
 }
 // 요청사항27 27-15: 8쪽 「시스템 연결 중 ···」 아래 막대 (1600×900 % 자리). 기계 소리(3초)가 끝날 때 가득 참 · 글에만 지직거림 (42 · 52쪽 지직거림과 같은 색 어긋남)
 const SLIDE_BOOT = { 7: { line: "p07-l01.webp", bar: { x: 33.5, y: 30.2, w: 37.5, h: 2.6 }, from: 0.5, to: 3.0 } };
@@ -562,6 +581,7 @@ const SLIDE_EXTRA = {
   ch1pre: { file: "slide-ch1pre.webp", label: "새 쪽" },
   ch2pre: { file: "slide-ch2pre.webp", label: "새 쪽" },
   ch3pre: { file: "slide-ch3pre.webp", label: "새 쪽" },
+  t63a: { file: "../sx/shot/t63a.webp", label: "새 쪽" }, // 요청사항38 38-21: 그림 쪽으로 (목차 · 보조 화면 그림 = SX_SHOT)
   t62a: { file: "slide-t62a.webp", label: "새 쪽" } // 33-9: Data/이미지_90 · 33-12: t57b 지움 (그림은 Project_Rev.20에서 뺀 파일/) // 59쪽 Data/이미지_51 (54쪽 t54a 와 같은 그림, 19-3 답변 칸 비어 있어 「가」 = 두 쪽 모두에) · ▶ 옆 「스킬 획득하기」 그대로
 };
 // 요청사항35 35-4 (2026-12-09): 38쪽 태블릿 시범(feed.js demoPickAuto)이 첫 바퀴를 마치면 그때 큰 알림 「패드를 보세요」(2초, 한 번)
@@ -577,7 +597,7 @@ const SLIDE_VER = { 17: 2, 29: 2, 43: 3, 37: 3, 16: 4, 18: 5, 19: 3, 22: 2, 23: 
 // 이전 메모: // 16쪽 CASE FILE 단서카드 지급 수정본 (2026-11-01) · 18쪽 단서 카드 안내, 30쪽 탈출 실패 (Data/이미지_03·01), 19쪽 단서카드 지급 (Data/이미지_09) (2026-11-04)
 // 요청사항24 24-10 (2026-11-19): 웹앱 쪽 · 41쪽(원 그래프) = 메인 화면 캡처본 (media/slides/cap-<쪽 이름>.webp, 1920×1080 을 960×540 으로). 영상 단계 쪽은 빼고 영상의 작은 그림 그대로
 // 보조 화면 「현재 화면」 · 「▶ 다음 화면」 · 목차의 작은 그림이 씀. 메인 화면 배치나 글이 바뀌면 다시 찍고 CAP_VER 를 올림
-const CAP_VER = 12; // 요청사항37 마무리 (2026-12-13): 웹앱 쪽 무대 남색(37-21) · SciFi 학생 화면 그림 · 102쪽 알림 판으로 30장 다시 찍음 // 요청사항36 (2026-12-13): ◀ ▶ 없앰 · 넘김 표시 · 수첩 안내말 · 새 버튼 모양 · 학생 화면 그림(새 화살표 · 선택지)으로 30장 다시 찍음 // 요청사항34 (2026-12-09): 새 쪽 다섯으로 전체 108쪽 · 38쪽 시범 글씨로 30장 다시 찍음 // 요청사항33 (2026-12-08): 전체 103쪽 · 38쪽 시범 패드 · 71쪽 패드 가운데 · 발표자 뽑기 설명으로 30장 다시 찍음 // 요청사항32 (2026-12-06): 새 쪽 둘로 쪽 번호(N / 104쪽)가 바뀌어 30장 다시 찍음 // 요청사항30 (2026-12-06): 수첩 글씨체 · 맨 위 바 쪽 번호 자리로 30장 다시 찍음 // 요청사항29 (2026-12-03): 맨 위 바 · 38쪽 연습 화면 · 수첩 한 줄 · 도전 소개 틀로 30장 다시 찍음 // 요청사항28 28-10 (2026-12-02): 맨 위 바 효과음 스위치로 30장 다시 찍음 // 요청사항27 (2026-11-30): 30장 모두 다시 찍음 (27-1 로 쪽 수 102 · 27-16 효과음 버튼 · 27-22 수첩 · 27-23 학생 화면 · 27-26 결과 돌아보기) // 26-4 (2026-11-22): 학생이 패드를 쓰는 쪽 19장을 새 배치(왼쪽 학생 화면 · 오른쪽 안내말과 학생 수)로 다시 찍음
+const CAP_VER = 16; // 요청사항39: 제출 고리 없앰(39-12) · 넘김 표시 구석으로 · 도전 2 추 · 다, 활동 4 패드 그림(39-9)으로 30장 다시 찍음 // 요청사항38 38-26 마저: cap-app3-3-reflect (89쪽 결과 상자 크게) // 요청사항38 끝 점검: cap-app4 (패드 그림 app4 다시 찍음) // 요청사항38: 새 쪽 번호(105쪽) · 수첩 형광 · 도전 버튼 줄 · 현행 학생 화면 그림으로 30장 다시 찍음 // 요청사항37 마무리 (2026-12-13): 웹앱 쪽 무대 남색(37-21) · SciFi 학생 화면 그림 · 102쪽 알림 판으로 30장 다시 찍음 // 요청사항36 (2026-12-13): ◀ ▶ 없앰 · 넘김 표시 · 수첩 안내말 · 새 버튼 모양 · 학생 화면 그림(새 화살표 · 선택지)으로 30장 다시 찍음 // 요청사항34 (2026-12-09): 새 쪽 다섯으로 전체 108쪽 · 38쪽 시범 글씨로 30장 다시 찍음 // 요청사항33 (2026-12-08): 전체 103쪽 · 38쪽 시범 패드 · 71쪽 패드 가운데 · 발표자 뽑기 설명으로 30장 다시 찍음 // 요청사항32 (2026-12-06): 새 쪽 둘로 쪽 번호(N / 104쪽)가 바뀌어 30장 다시 찍음 // 요청사항30 (2026-12-06): 수첩 글씨체 · 맨 위 바 쪽 번호 자리로 30장 다시 찍음 // 요청사항29 (2026-12-03): 맨 위 바 · 38쪽 연습 화면 · 수첩 한 줄 · 도전 소개 틀로 30장 다시 찍음 // 요청사항28 28-10 (2026-12-02): 맨 위 바 효과음 스위치로 30장 다시 찍음 // 요청사항27 (2026-11-30): 30장 모두 다시 찍음 (27-1 로 쪽 수 102 · 27-16 효과음 버튼 · 27-22 수첩 · 27-23 학생 화면 · 27-26 결과 돌아보기) // 26-4 (2026-11-22): 학생이 패드를 쓰는 쪽 19장을 새 배치(왼쪽 학생 화면 · 오른쪽 안내말과 학생 수)로 다시 찍음
 const deckHasCap = (e) => (typeof APP_SLOTS !== "undefined" && APP_SLOTS[e] && APP_SLOTS[e]?.stage?.step !== "video") || (typeof R39_ENTRY !== "undefined" && String(e) === String(R39_ENTRY));
 const deckCapSrc = (e) => `./media/slides/cap-${String(e).replace(/:/g, "-")}.webp?v=${CAP_VER}`;
 const deckSlideSrc = (n) => SX_SHOT.has(String(n)) ? sxShotSrc(n) : (SLIDE_EXTRA[n] ? `./media/slides/${SLIDE_EXTRA[n].file}` : `./media/slides/slide-${pad2(n)}.webp${SLIDE_VER[n] ? `?v=${SLIDE_VER[n]}` : ""}`);
@@ -682,10 +702,12 @@ async function deckStep(d) {
   if (d > 0 && deckNoticeOpen()) return;
   if (d > 0 && deckPreMsg()) return;
   if (deckStepReveal(d)) return;
+  const sc = DECK_SCENES[deckEntry()]; // 38-10: 합친 쪽 안에서는 장면을 넘김
+  if (sc && sc[deckScene + d] !== undefined) return deckSceneGo(deckScene + d);
   const i = deckIndex + d;
   if (i < 0 || i >= DECK_ORDER.length) return;
   if (d < 0 && deckEntry() === "t39a" && typeof tvBackFromT39a === "function") return tvBackFromT39a(); // 27-1: 38쪽으로 = 40쪽에서 ◀ 를 누를 때와 같은 확인
-  deckGo(i); // 요청사항15 15-10 (안내 창 A-13): 패드 쪽으로 들어갈 때 묻는 창 없앰. ▶ 옆 설명 「학생 패드가 열립니다」
+  deckGo(i, d); // 요청사항15 15-10 (안내 창 A-13): 패드 쪽으로 들어갈 때 묻는 창 없앰. ▶ 옆 설명 「학생 패드가 열립니다」
 }
 
 // html 자리에서 나가기: 확인 창
@@ -755,7 +777,7 @@ function deckCanGo(d) {
 // 36-3: 손으로 넘기기 (화면 누르기 · 스와이프 · 키 · 넘김 표시) = 예전 ◀ ▶ 와 같은 일 (슬라이드 쪽 deckStep, 웹앱 쪽 deckAppSide)
 function deckNav(d) {
   if (document.getElementById("uiConfirm")) return;
-  if (d > 0 && deckEntry() === AUTO36_FIRST) nav36Auto = true; // 36-5: 4쪽에서 넘기면 자동 진행
+  if (d > 0 && deckSceneKey() === AUTO36_FIRST) nav36Auto = true; // 36-5: 4쪽에서 넘기면 자동 진행
   else nav36AutoStop();
   if (!isAppEntry(deckEntry())) return deckStep(d);
   if (deckCanGo(d)) deckAppSide(d);
@@ -805,7 +827,7 @@ function deckTipSet(tip, sub, dull) {
 // 14-18: 사이에 슬라이드가 둘(59쪽 알고리즘과 여론 · 60쪽 MISSION 02)이어도 다음 웹앱 칸이 ② 재수사면 그대로
 const deckHoldThrough = (from, i) => (from === "app2a" && i === deckIndex + 1 && DECK_ORDER.slice(i).find(isAppEntry) === "app2:watch") || (deckEntry(i) === "t39a" && (from === "app1a" || from === "app1")); // 20-6: 다음 웹앱 칸 = 재수사 · 27-1: 39쪽 그림(t39a)으로 갈 때도 학생 패드는 영상 재생 그대로
 
-async function deckGo(i) {
+async function deckGo(i, d = 0) { // d < 0 = ◀ (38-10: 합친 쪽에 ◀ 로 오면 마지막 장면)
   if (deckBusy) return;
   i = Math.min(DECK_ORDER.length - 1, Math.max(0, Number(i) || 0));
   const from = deckEntry();
@@ -822,6 +844,7 @@ async function deckGo(i) {
     await fxExit(to); // 떠나는 쪽에 퇴장 효과가 있으면 재생 (보통 0.4초, 16쪽 확대 0.65초)
     if (from === "t39a" && i === deckIndex + 1) await deckSlideLeft(); // 요청사항29 29-7
     if (deckCode && isAppEntry(from) && !isAppEntry(to) && !deckHoldThrough(from, i)) await deckPause();
+    if (i !== deckIndex) deckScene = d < 0 && DECK_SCENES[to] ? DECK_SCENES[to].length - 1 : 0;
     deckIndex = i;
     if (deckCode && isAppEntry(to)) await deckEnterSlot(to);
   } finally {
@@ -905,7 +928,7 @@ function r39State() {
 const r39Votes = (resp) => resp.filter((x) => x.phase === "kongi_judgment").map((x) => ({ nick: x.nickname, v: parseVerdict(x.answer) })).filter((x) => x.v);
 function r39Markup(entry) {
   if (entry !== R39_ENTRY) return null;
-  return `<div class="fx-page r39-page"><div class="r39"><h2>'콩이에게 무슨 일이 있었는지' <b>우리 반의 추리 결과</b></h2><div class="r39-body"></div><div class="r39-foot"></div><p class="r39-note">「발표자 뽑기」를 누르면 해당 결과를 가장 높게 확신한 탐정님이 발표자로 뽑힙니다. 발표를 거부하면 「다음 학생」을 누릅니다.<br>(발표자는 단서카드의 내용을 공개해도 됩니다.)</p></div></div>`; // 요청사항17 17-16 · 요청사항21 21-2: 둘째 문장은 팝업 창으로 · 21-3: 단서카드 줄
+  return `<div class="fx-page r39-page"><div class="r39"><h2>'콩이에게 무슨 일이 있었는지' <b>우리 반의 추리 결과</b></h2><div class="r39-body"></div><div class="r39-foot"></div><p class="r39-note">발표를 거부하면 「다음 학생」을 누릅니다. 그렇게 추리한 이유를 들어 봅시다.</p></div></div>`; // 요청사항38 38-14: 노란 글 바꿈 // 요청사항17 17-16 · 요청사항21 21-2: 둘째 문장은 팝업 창으로 · 21-3: 단서카드 줄
 }
 // 조각 가운데 글자 자리 (위에서 시계 방향, 반지름 32 %). 5 % 아래 조각은 글자 없음
 const r39LabelPos = (from, frac) => {
@@ -1059,7 +1082,7 @@ async function deckPause() {
 function deckRender() {
   const host = document.getElementById("deck");
   if (!host) return;
-  const entry = deckEntry();
+  const entry = deckSceneKey(); // 38-10: 합친 쪽은 지금 장면의 키 (쪽 번호 · 목차 · 보조 화면은 deckEntry = 3)
   const isApp = isAppEntry(entry);
   document.body.classList.toggle("deck-slide", !isApp);
   if (!AUTO36.has(entry)) nav36Auto = false;
@@ -1122,8 +1145,8 @@ function deckRender() {
   <button class="deck-btn alt" onclick="deckMonitor()" ${deckCode ? 'title="보조 화면을 새 창으로 엽니다."' : 'disabled title="Supabase 연결 뒤에 열 수 있습니다"'}>보조 링크</button>
   ${deckSfxBtn()}
   <button class="deck-btn alt" onclick="deckFullscreen()">전체화면</button>`;
-  // 요청사항36 36-3 (2026-12-13): 양옆 ◀ ▶ 버튼은 없앰 = 화면 누르기 · 스와이프 · 키 (deckNav). 36-5: 자동 진행 중 = 왼쪽 위 작은 글
-  host.querySelector(".deck-sides").innerHTML = nav36Auto ? `<div class="nav36-auto">자동 진행 중</div>` : "";
+  // 요청사항36 36-3 (2026-12-13): 양옆 ◀ ▶ 버튼은 없앰 = 화면 누르기 · 스와이프 · 키 (deckNav). 36-5: 자동 진행 중 = 왼쪽 위 · 38-10: 노란 딱지로 크게 + 앞에 깜빡이는 점 (마지막 장면에서 글이 다 나오면 사라지고 넘김 표시)
+  host.querySelector(".deck-sides").innerHTML = nav36Auto ? `<div class="nav36-auto"><i aria-hidden="true"></i>자동 진행 중</div>` : "";
   host.querySelector(".deck-sides").insertAdjacentHTML("beforeend", `<button type="button" class="deck-tip nav36-go" hidden onclick="deckNav(1)"></button>${SLIDE_TODO[entry] && !isApp ? deckTodoHtml(entry) : ""}`);
   // 요청사항25 25-3 (2026-11-22): 학생이 패드로 고르거나 입력하는 쪽 = 도착할 때 가운데 큰 알림 「패드를 보세요」(2초) + 위쪽 가운데 딱지 「패드로 활동 중」(그 쪽에 있는 동안)
   if (isPadEntry(entry)) host.querySelector(".deck-sides").insertAdjacentHTML("beforeend", `${entry === "app1a" ? "" : `<div class="pad-alert" aria-hidden="true">패드를 보세요</div>`}<div class="pad-chip">패드로 활동 중</div>`); // 요청사항35 35-4: 38쪽 큰 알림은 시범 한 바퀴 뒤 (아래 demoLoop) // 14-12 · 웹앱 쪽은 teacher.js tvLayout 이 가운데 그림 위에
@@ -1761,7 +1784,7 @@ async function fxTypeStart(root) {
   const lines = [...root.querySelectorAll(".fx-typecut")];
   if (!lines.length) return;
   const run = deckTypeRun;
-  const voice = TYPE_VOICE[deckEntry()];
+  const voice = TYPE_VOICE[deckSceneKey()];
   const t0 = performance.now();
   let prevEnd = t0; // 앞 줄이 실제로 끝난 시각
   let prevPlan = 0; // 앞 줄이 원래 끝나기로 한 시각(ms, 쪽 도착 기준)

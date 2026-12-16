@@ -65,8 +65,7 @@ async function studentJoin(moved = false) {
   <div class="group-grid student-grid">${numberButtons}</div>
   <input type="hidden" id="groupNo">
   <button class="btn" onclick="joinNow()">입장</button>
-</div>
-<button class="btn alt" onclick="location.href=location.pathname">← 돌아가기</button>`;
+</div>`; // 요청사항39 39-1: 맨 아래 「← 돌아가기」 지움
   if (preset) joinCountWatch(preset, "joinCount");
 }
 
@@ -418,7 +417,7 @@ function mtdPage(mode, code, nick, first, daBlock, opts = {}) {
       <b class="mtd-chu">추</b>
       <h3>추가로 다른 정보 찾아보기</h3>
       <p>${after4 ? "재수사와 CCTV 전체 영상 확인이 끝났습니다. 이 단계에서는 영상을 다시 열지 않습니다." : "아까 보지 못했던 영상과 댓글을 확인하며 놓친 정보와 다른 가능성을 살펴보세요."}</p>
-      <button class="btn${opts.pre ? " pad36-go" : ""}" ${after4 ? "disabled" : ""} onclick="${opts.pre ? `act2Go('${code}','${escapeJs(nick)}')` : `feedLobby('${mode}','${code}','${escapeJs(nick)}')`}">KONGI VIDEO 재수사 열기 →</button>
+      <button class="btn alt${opts.pre ? " pad36-go" : ""}" ${after4 ? "disabled" : ""} onclick="${opts.pre ? `act2Go('${code}','${escapeJs(nick)}')` : `feedLobby('${mode}','${code}','${escapeJs(nick)}')`}">KONGI VIDEO 재수사 열기 →</button>
     </section>
     <section>
       <b class="mtd-da">다</b>
@@ -639,7 +638,7 @@ function s1WebHtml(c, idx, shown, typing, ctx) {
   const openHint = shown && s1ReadSet(idx).size < c.search.news[idx].length;
   // 요청사항21 21-8: 「시작」 검색 화면(추 표시 없음)에도 검색창 바로 위 왼쪽에 같은 글
   const hint = `<span class="s1-open-hint" id="s1OpenHint"${openHint ? "" : " hidden"}>기사를 펼쳐 보세요</span>`;
-  return `${idx === 1 ? `<div class="s1-chu-head"><div class="tag">추</div>${hint}</div>` : `<div class="s1-chu-head s1-start-hint">${hint}</div>`}<div class="s1-web">
+  return `${idx === 1 ? `<div class="s1-chu-head"><div class="tag t-chu">추</div>${hint}</div>` : `<div class="s1-chu-head s1-start-hint">${hint}</div>`}<div class="s1-web">
   <div class="s1-sbox"><span class="s1-logo">${escapeHtml(c.search.logo)}</span><span class="s1-q" id="s1Q">${typing ? "" : escapeHtml(q)}</span>${btn}</div>
   ${lead}
   <div id="s1Res">${shown ? s1NewsHtml(c, idx) : ""}</div>
@@ -730,7 +729,7 @@ async function s1Stop(code, nick, c) {
   const mine = await fetchAnswer(code, nick, c.id, "stop");
   if (mine) return s1WaitHtml();
   const buttons = c.stop.map((o, i) => `<button class="choice" onclick="s1StopPick(${s1Ctx(code, nick, c.id)},${i})">${escapeHtml(o)}</button>`).join("");
-  return `<div class="tag">멈</div><h2>${escapeHtml(c.stopQ)}</h2><p class="s1-sub">${escapeHtml(c.stopSub)}</p>${PAD36_PICK}${buttons}`;
+  return `<div class="tag t-stop">멈</div><h2>${escapeHtml(c.stopQ)}</h2><p class="s1-sub">${escapeHtml(c.stopSub)}</p>${PAD36_PICK}${buttons}`;
 }
 async function s1StopPick(code, nick, caseNo, i) {
   document.querySelectorAll(".panel .choice").forEach((b) => (b.disabled = true));
@@ -754,7 +753,7 @@ async function s1Chu(code, nick, c) {
   return [s1AskHtml(c, ctx), null];
 }
 function s1AskHtml(c, ctx) {
-  return `<div class="tag">추</div>
+  return `<div class="tag t-chu">추</div>
 <p class="s1-lead-dark">${escapeHtml(c.search.chuLead)}</p>
 <h2>${escapeHtml(c.chuQ)}</h2>
 <textarea id="s1Ask" class="s1-ask" maxlength="50" placeholder="50자 안으로 적어 보세요." oninput="s1AskInput()"></textarea>
@@ -783,14 +782,14 @@ async function s1AskSend(code, nick, caseNo) {
 async function s1Da(code, nick, c) {
   const judge = await fetchAnswer(code, nick, c.id, "da_judgment");
   if (judge) {
-    return `<div class="tag">다</div>
+    return `<div class="tag t-da">다</div>
 <h2>다시 판단하기</h2>
 <div class="answer"><b>내 판단</b><br>${escapeHtml(c.daOptions[Number(judge.answer)] || "")}</div>
 <p class="notice">선생님과 함께 결과를 돌아보세요.</p>`;
   }
   daStancePick.k = null;
   const buttons = c.daOptions.map((o, i) => `<button class="choice da-choice" data-k="${i}" onclick="daStancePick(${i})"><b>${escapeHtml(o)}</b></button>`).join("");
-  return `<div class="tag">다</div>
+  return `<div class="tag t-da">다</div>
 <h2>다시 판단하기</h2>
 <p class="s1-sub">${escapeHtml(c.daQ)}</p>
 ${PAD36_PICK}<div class="da-choices">${buttons}</div>
@@ -849,7 +848,7 @@ async function postStop(code, nick, c) {
   // 보조 화면(보기 전용): 올린 게시글이 있으면 댓글까지 다 달린 모습으로
   if (window.VIEW_ONLY && mine) return postCardHtml(c, Number(mine.answer), nick, true);
   const buttons = c.stop.map((o, i) => `<button class="choice" onclick="postDraft('${code}','${escapeJs(nick)}',${c.id},${i})">${escapeHtml(o)}</button>`).join("");
-  return `<div class="tag">멈 · 멈추고 내 생각 확인하기</div><h2>${c.stopQ}</h2>${PAD36_PICK}${buttons}`;
+  return `<div class="tag t-stop">멈 · 멈추고 내 생각 확인하기</div><h2>${c.stopQ}</h2>${PAD36_PICK}${buttons}`;
 }
 
 // 동그라미 = 학생 번호, 오른쪽 굵은 글씨 = 게시글 제목
@@ -861,7 +860,7 @@ function postHead(nick, title, time) {
 
 function postDraft(code, nick, caseNo, i) {
   const c = cases[caseNo - 1];
-  postPanel().innerHTML = `<div class="tag">멈 · 내 생각 올리기</div>
+  postPanel().innerHTML = `<div class="tag t-stop">멈 · 내 생각 올리기</div>
 <div class="sns-post sns-compose">
   <div class="sns-top"><b>새 게시글</b></div>
   ${postHead(nick, c.post.titles[i], false)}
@@ -973,10 +972,11 @@ function chatShell(inner, inputText, sendBtn) {
 </div>`;
 }
 // 단계 안내 창 (도전 1 「멈!」 등에서 씀)
+const stepTone = (title) => ({ 멈: " t-stop", 추: " t-chu", 다: " t-da" })[String(title)[0]] || ""; // 요청사항38 38-4: 멈 · 추 · 다 꼬리표 색 (app.css 9-1절)
 function stepModal(title, html, onOk) {
   const panel = postPanel();
   if (!panel || document.getElementById("snsModal")) return;
-  panel.insertAdjacentHTML("beforeend", `<div class="sns-modal-bg" id="snsModal"><div class="sns-modal"><b class="sns-modal-title">${title}</b><p>${html}</p><button class="btn" onclick="${onOk}">확인</button></div></div>`);
+  panel.insertAdjacentHTML("beforeend", `<div class="sns-modal-bg" id="snsModal"><div class="sns-modal"><b class="sns-modal-title${stepTone(title)}">${title}</b><p>${html}</p><button class="btn" onclick="${onOk}">확인</button></div></div>`);
 }
 // AI 답 = 말풍선 하나에 글만 (8-4)
 function c3Bot(text) {
@@ -1063,7 +1063,7 @@ function c3Modal(title, html, wide) {
   const box = app.querySelector(".c3-talk");
   if (!box) return;
   document.getElementById("c3Modal")?.remove();
-  box.insertAdjacentHTML("beforeend", `<div class="sns-modal-bg c3-modal-bg" id="c3Modal"><div class="sns-modal c3-modal${wide ? " wide" : ""}${wide === "full" ? " pad36-full" : ""}" role="dialog" aria-modal="true"><b class="sns-modal-title">${title}</b>${html}</div></div>`);
+  box.insertAdjacentHTML("beforeend", `<div class="sns-modal-bg c3-modal-bg" id="c3Modal"><div class="sns-modal c3-modal${wide ? " wide" : ""}${wide === "full" ? " pad36-full" : ""}" role="dialog" aria-modal="true"><b class="sns-modal-title${stepTone(title)}">${title}</b>${html}</div></div>`);
 }
 const c3ModalClose = () => document.getElementById("c3Modal")?.remove();
 const c3Slider = (id, pct, oninput) => `<div class="verdict-slider c3-slider">${PAD36_SLIDE}<input type="range" id="${id}" min="0" max="100" step="10" value="${pct}" oninput="${oninput}"><div class="pct-row"><span>0 %</span><b class="pct-big" id="${id}Text">${pct} %</b><span>100 %</span></div></div>`;
@@ -1078,7 +1078,7 @@ const c3WhoLine = (c, who) => (c.ai.toonWho?.[who] ? `<p class="pad36-who">${esc
 // 15-7 창 「누구의 이야기로 볼까요?」: 누르면 바로 「웹툰 보기」. 한 번 고르면 도전 3 끝까지 그대로 (학생 기록 who)
 function c3WhoModal() {
   const w = c3Cur.c.ai.who;
-  c3Modal(escapeHtml(w.title), `<p class="sub">${escapeHtml(w.sub)}</p><div class="c3-who">${["m", "f"].map((k) => `<button class="choice c3-who-btn" onclick="c3PickWho('${k}')"><img src="./media/case3/who-${k}.webp" alt=""><span>${escapeHtml(w[k])}</span></button>`).join("")}</div>`);
+  c3Modal(escapeHtml(w.title), `<p class="sub">${escapeHtml(w.sub)}</p><div class="c3-who">${["m", "f"].map((k) => `<button class="choice c3-who-btn" onclick="c3PickWho('${k}')"><img src="./media/case3/who-${k}.webp?v=2" alt=""><span>${escapeHtml(w[k])}</span></button>`).join("")}</div>`);
 }
 async function c3PickWho(k) {
   if (window.VIEW_ONLY || !c3Cur) return;
@@ -1255,7 +1255,7 @@ function c3RealModal(end) {
   const pane = (pos, k) => `<div class="c3-real-p p${pos}"><span class="c3-mine">${escapeHtml(pos === 0 ? a.real.mine : a.real.other)}</span>${c3ToonHtml(c, k, r.who)}${cap(k)}</div>`;
   const shown = end === true;
   // 요청사항35 35-5: 안내 글은 웹툰 칸(#c3Real) 안 오른쪽에 (합친 웹툰은 왼쪽으로 옮겨 감 · side)
-  c3Modal(shown ? "실제 상황" : "", `${c3WhoLine(c, r.who)}<div class="c3-real pad36-stack${shown ? " merged fixed side" : ""}" id="c3Real">${pane(0, v)}${pane(1, 1 - v)}<div class="c3-real-fix"><span class="c3-mine blank"></span>${c3ToonHtml(c, 2, r.who)}</div><p class="c3-real-end"${shown ? "" : " hidden"}>${escapeHtml(a.real.end)}</p></div>
+  c3Modal(shown ? "실제 상황" : "", `${c3WhoLine(c, r.who)}<div class="c3-real${shown ? " merged fixed side" : ""}" id="c3Real">${pane(0, v)}${pane(1, 1 - v)}<div class="c3-real-fix"><span class="c3-mine blank"></span>${c3ToonHtml(c, 2, r.who)}</div><p class="c3-real-end"${shown ? "" : " hidden"}>${escapeHtml(a.real.end)}<br><br>${escapeHtml(a.real.endAi)}</p></div>
 ${shown ? "" : `<button class="btn green pad36-go" id="c3RealMerge" onclick="c3RealMerge(this)">${escapeHtml(a.real.cap.merge)}</button>`}`, "full");
   if (shown) c3RealDone();
 }
@@ -1440,7 +1440,7 @@ function daStancePick(k) {
 // 멈 · 선택지 폼
 function choiceForm(code, nick, caseNo, phase, question, options) {
   const buttons = options.map((o, i) => `<button class="choice" onclick="submitChoice('${code}','${escapeJs(nick)}',${caseNo},'${phase}',${i})">${escapeHtml(o)}</button>`).join("");
-  return `<div class="tag">${phase === "stop" ? "멈 · 멈추고 내 생각 확인하기" : "다 · 다시 판단하기"}</div><h2>${question}</h2>${PAD36_PICK}${buttons}`;
+  return `<div class="tag ${phase === "stop" ? "t-stop" : "t-da"}">${phase === "stop" ? "멈 · 멈추고 내 생각 확인하기" : "다 · 다시 판단하기"}</div><h2>${question}</h2>${PAD36_PICK}${buttons}`;
 }
 
 async function submitChoice(code, nick, caseNo, phase, i) {
@@ -1458,7 +1458,7 @@ async function resourceChu(code, nick, c) {
     // 요청사항21 21-11 (2026-11-17): 맨 아래 「다 읽었어요!」 (두 자료가 모두 화면에 나온 뒤 켜짐) → 누르면 기다림 글 (read_done, 메인 화면 「다 읽음」)
     const done = window.VIEW_ONLY ? null : await fetchAnswer(code, nick, c.id, "read_done");
     postTimers.push(setTimeout(readDoneWatch, 0));
-    return `<div class="tag">추 · 추가로 다른 정보 찾아보기</div>
+    return `<div class="tag t-chu">추 · 추가로 다른 정보 찾아보기</div>
 <h2>선택한 자료를 확인해 보세요.</h2>
 ${selectedResources(c, mine.answer)}
 <p class="notice">선생님이 ‘다’를 열면 이 자료를 바탕으로 다시 판단합니다.</p>
@@ -1466,7 +1466,7 @@ ${done ? `<p class="notice read-done-wait">선생님을 기다려 주세요.</p>
   }
 
   const resources = c.resources.map((r, i) => `<button class="resource-card" data-i="${i}" onclick="toggleResource(this)"><span class="resource-no">자료 ${i + 1}</span><b>${escapeHtml(r.title)}</b></button>`).join("");
-  return `<div class="tag">추 · 추가로 다른 정보 찾아보기</div>
+  return `<div class="tag t-chu">추 · 추가로 다른 정보 찾아보기</div>
 <h2>${c.chuQ}</h2>
 <p class="sub">제목을 보고 2개를 선택하세요. 선택한 뒤 실제 자료가 열립니다.</p>
 <div class="resource-grid">${resources}</div>
@@ -1541,7 +1541,7 @@ async function twoStageDa(code, nick, c) {
   if (c.daChoice) return daChoiceStep(code, nick, c, chu, judge);
 
   if (change) {
-    return `<div class="tag">다 · 다시 판단하기</div>
+    return `<div class="tag t-da">다 · 다시 판단하기</div>
 <h2>제출 완료</h2>
 <div class="answer"><b>나의 최종 판단</b><br>${escapeHtml(judge?.answer || "")}</div>
 <div class="answer"><b>처음과 비교하면</b><br>${escapeHtml(changeOptions[Number(change.answer)] || "")}</div>
@@ -1550,13 +1550,13 @@ async function twoStageDa(code, nick, c) {
 
   if (judge) {
     const buttons = changeOptions.map((o, i) => `<button class="choice" onclick="submitChange(${ctx},${i})">${escapeHtml(o)}</button>`).join("");
-    return `<div class="tag">다 · 다시 판단하기 · 2/2</div>
+    return `<div class="tag t-da">다 · 다시 판단하기 · 2/2</div>
 <h2>처음 생각과 비교하면 어떤가요?</h2>
 <div class="answer"><b>방금 적은 최종 판단</b><br>${escapeHtml(judge.answer)}</div>
 ${buttons}`;
   }
 
-  return `<div class="tag">다 · 다시 판단하기 · 1/2</div>
+  return `<div class="tag t-da">다 · 다시 판단하기 · 1/2</div>
 <h2>${c.daQ}</h2>
 ${selectedResources(c, chu.answer)}
 <textarea id="daFreeAnswer" placeholder="나의 최종 판단을 짧게 적어 보세요."></textarea>
@@ -1598,7 +1598,7 @@ async function daChoiceStep(code, nick, c, chu, judge) {
     // 0 = 그대로(내 게시글), 1 = 반대 방향 글, 2 = 중립 글
     const postIdx = k === 2 ? 2 : k === 1 ? (mine === null ? null : 1 - mine) : mine;
     const finalPost = postIdx === null ? "" : postPlainHtml(c, postIdx, nick, k !== 0);
-    return `<div class="tag">다 · 다시 판단하기</div>
+    return `<div class="tag t-da">다 · 다시 판단하기</div>
 <h2>${escapeHtml(d.done)}</h2>
 <p class="da-label">내 판단: ${escapeHtml(d.mine[k] || "")}</p>
 ${finalPost}
@@ -1614,7 +1614,7 @@ ${finalPost}
   <div><p class="da-label">내가 올린 게시글</p>${postPlainHtml(c, mine, nick, false)}</div>
   <div><p class="da-label">미리보기 <span id="daPreviewNote" class="da-note"></span></p><div id="daPreview"><div class="da-empty">아래 선택지를 누르면<br>바뀐 게시글이 여기에 보여요.</div></div></div>
 </div>`;
-  return `<div class="tag">다 · 다시 판단하기</div>
+  return `<div class="tag t-da">다 · 다시 판단하기</div>
 <h2>${escapeHtml(d.q)}</h2>
 <p class="da-label">추에서 확인한 자료 <span class="da-note">눌러서 다시 볼 수 있어요</span></p>
 ${resourceToggles(c, chu.answer)}
