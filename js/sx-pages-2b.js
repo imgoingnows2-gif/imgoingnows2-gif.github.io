@@ -114,12 +114,13 @@ Object.assign(SX, {
   <div class="ds-box is-row q q2"><span class="ds-cut">?</span><span><b>다른 가능성</b>을 놓치고 있지는 않은가요?</span></div>
 </div>`,
   // 47쪽 우리의 수사 과정에서 발견된 공통점: 확증편향 행동 셋. 도착하면 제목만, ▶ 마다 상자 하나씩 (deck.js SLIDE_STEPS · deckStepReveal)
+  // 요청사항42 42-16: 첫 상자 형광 = 「의심 없이」 (전: 「그와 맞는 / 자료만」)
   "34": {
     later: true,
     html: `<div class="ds-stage">
   <div class="ds-frame"></div>${SX2B_TAB}
   <div class="ds-head"><div class="ds-title">우리의 수사 과정에서 발견된 <em>공통점</em></div><div class="ds-rule"></div></div>
-  <div class="step-band s1"><div class="ds-box"><svg class="ic"><use href="#i2b-cards"/></svg><p>단서카드의<br>이야기만 믿고,<br>의심 없이 <span class="ds-mark">그와 맞는</span><br><span class="ds-mark">자료만</span> 찾았습니다.</p></div></div>
+  <div class="step-band s1"><div class="ds-box"><svg class="ic"><use href="#i2b-cards"/></svg><p>단서카드의<br>이야기만 믿고,<br><span class="ds-mark">의심 없이</span> 그와 맞는<br>자료만 찾았습니다.</p></div></div>
   <div class="step-band s2"><span class="ds-arrow">»</span><div class="ds-box"><svg class="ic"><use href="#i2b-check"/></svg><p>내 생각과 <span class="ds-mark">일치하는</span><br>정보에 더<br>주목하였습니다.</p></div></div>
   <div class="step-band s3"><span class="ds-arrow">»</span><div class="ds-box"><svg class="ic"><use href="#i2b-talk"/></svg><p>내 생각과 다른<br>댓글은 <span class="ds-mark">무시하거나</span><br><span class="ds-mark">가볍게</span> 여겼습니다.</p></div></div>
 </div>`,
@@ -141,11 +142,12 @@ Object.assign(SX, {
   </div>
 </div>`,
   // 35a (39쪽) · 요청사항40 40-25: 제목 「진짜 미션」 40 아래로 (전: 위에서 120)
+  // 요청사항42 42-17: 제목 글씨(과녁 그림 포함) 1.3배, 위에서 185 (전: 기본 크기, 160). 아래 두 칸 둥근 표시 위(347)에 닿지 않음
   "35a": `<div class="ds-stage">
   <div class="ds-frame"></div>${SX2B_TAB}
   <img class="pic" src="./media/sx/35a-photo.webp?v=1" alt="콩이 사진" style="left:calc(var(--u) * 70);top:calc(var(--u) * 122);width:calc(var(--u) * 240);transform:rotate(-4deg)">
   <img class="pic" src="./media/sx/35a-file.webp?v=1" alt="사건 파일" style="right:calc(var(--u) * 60);top:calc(var(--u) * 90);width:calc(var(--u) * 280)">
-  <div class="ds-head" style="top:calc(var(--u) * 160)"><div class="ds-title" style="display:flex;align-items:center;gap:var(--sp-xl)"><svg class="ic" style="font-size:.7em;color:var(--c-text)"><use href="#i-aim"/></svg>진짜 <em>미션</em></div></div>
+  <div class="ds-head" style="top:calc(var(--u) * 185)"><div class="ds-title" style="display:flex;align-items:center;gap:var(--sp-xl);font-size:calc(var(--fs-display) * 1.3)"><svg class="ic" style="font-size:.7em;color:var(--c-text)"><use href="#i-aim"/></svg>진짜 <em>미션</em></div></div>
   <div class="goals">
     <div class="ds-box"><span class="ds-no tone-accent"><svg class="ic"><use href="#i-warn"/></svg></span><p>탈출을 방해한<br><b>함정의 정체</b>를 밝히고</p></div>
     <div class="ds-box"><span class="ds-no"><svg class="ic"><use href="#i-pin"/></svg></span><p>콩이의<br><b>정확한 위치</b>를 찾아</p></div>

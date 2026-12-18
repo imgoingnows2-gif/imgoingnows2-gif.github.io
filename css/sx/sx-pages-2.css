@@ -56,7 +56,7 @@
 .sx-page[data-e="15"] .foot{position:absolute;right:calc(var(--u) * 52);top:calc(var(--u) * 842);margin:0;font:400 calc(var(--u) * 22)/1.2 var(--f-pixel);opacity:0;animation:fx-fadein .4s ease-out .95s forwards}   /* Rev.23 .news-foot */
 .sx-page[data-e="15"].fx-hold :is(.news, .badge, .foot){animation-play-state:paused}
 /* 요청사항40 40-7: 안내 글 상자 (js sx2Hint). 화면 전체가 누름 자리(누르면 사라짐), 상자는 가운데. 기사가 들어온 뒤(0.6초) 0.3초 나타나고, 4초 뒤 0.5초 흐려지며 사라짐 */
-.sx-page[data-e="15"] .sx2-hint{position:absolute;inset:0;z-index:5;display:grid;place-items:center;animation:sx2-hint-in .3s ease .6s both, sx2-hint-out .5s ease 4.9s forwards}
+.sx-page[data-e="15"] .sx2-hint{position:absolute;inset:0;z-index:5;display:grid;place-items:center;animation:sx2-hint-in .3s ease .6s both, sx2-hint-out .5s ease 2.4s forwards}   /* 요청사항42 42-10: 다 뜬 뒤(0.9초) 1.5초만 떠 있다가 흐려짐 (전: 4.9초) */
 .sx-page[data-e="15"] .sx2-hint .ds-box{--fill:var(--c-bg-deep);padding:var(--sp-3xl) var(--sp-5xl);font-size:var(--fs-lead);line-height:1.3;white-space:nowrap}
 @keyframes sx2-hint-in { from { opacity:0; } }
 @keyframes sx2-hint-out { to { opacity:0; } }

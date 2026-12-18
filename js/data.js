@@ -44,7 +44,6 @@ const verdictNotes = ["목줄이 약해서 풀리고 콩이가 사라짐", "누�
 const verdictOptions2 = [...verdictOptions, "아직 판단하기 어려워요 (보류)"];
 
 
-// 2차 판단 뒤 질문지 "재수사를 마친 지금, 내 생각은 어디에 있나요?" 선택지 (의뢰인 샘플 재작성, 2026-10-11)
 // ④ "지아강에게 콩이 위치 전송" 질문지의 장소 선택지 (CCTV 풀버전에 나오는 장소 순서, 정답은 동물병원)
 const kongiPlaces = ["공원 산책로", "공원 벤치", "주차장 옆 골목", "동물병원"];
 // ④ 전송 질문지 정답 (Rev.1 · A안): 둘 다 맞아야 전송됨. 개념은 띄어쓰기·대소문자 무시, 여러 표기 허용
@@ -56,8 +55,8 @@ const SEND4_ANSWER = {
   placeHint: "힌트: CCTV 전체 영상의 마지막 장면을 떠올려 보세요."
 };
 
-const reflect2Options = ["추가 자료를 보고 나니 처음과는 생각이 바뀌었어요", // 요청사항13 13-22 · 요청사항17 17-28 (2026-11-15): 차례와 뜻은 그대로, 문구만
-   "그래도 처음 생각이 맞는 것 같아요", "어느 쪽인지 아직 정하기 어려워요"];
+// 「재수사를 마친 지금, 내 생각은」 글 = 묻지 않고 1차 · 2차 판단으로 정함 (feed.js reflect2Auto). 0 = 다른 답, 1 = 같은 답, 2 = 보류 (요청사항42 42-23, 전: 학생이 고르는 질문지)
+const reflect2Options = ["추가 자료를 보고 나니 처음과 생각이 바뀌었어요", "그래도 처음과 생각이 같아요", "아직 판단하기 어려워요 (보류)"];
 
 const feedItems = [
   { id: "a-1", title: "콩이는 왜 사라졌나… 고장 난 목줄 때문?!", img: "./media/investigation/a-1.webp", video: "./media/investigation/a-1.mp4", duration: 8.0 },
@@ -105,6 +104,7 @@ const feedCommentData = [
       ] },
     { name: "dog_mom_jh", text: "저 업체 목줄 원래 약하기로 유명해요. 우리 집 것도 몇 달 만에 줄이 해졌어요.", likes: 118 },
     { name: "leash_evidence", text: "현장에서 끊어진 목줄이 나왔잖아요. 눈에 보이는 증거가 있는데 당연히 목줄 사고죠. 납치니 자작극이니 하는 건 전부 추측일 뿐.", likes: 102 }, // 요청사항39 39-6
+    { name: "just_accident", text: "자작극이나 학대는 진짜 말도 안 되는 소리임. 평소에 지아강이 콩이를 얼마나 아끼는데; 이건 그냥 사고임.", likes: 95 }, // 요청사항42 42-12
     { name: "ssong2", text: "목줄 끊어지면 강아지가 돌아다니다 길 잃는 건 당연한 거 아님? 답 나왔네 ㅋㅋ", likes: 87 },
     { name: "consumer_voice", text: "저 업체 문제 있는 거 아니에요? 리콜하고 사과부터 하세요.", likes: 64 },
     { name: "parkwalker", text: "이제 무서워서 아무 목줄이나 못 사겠어요. 반려견 키우는 사람들 다 불안할 듯.", likes: 41 },
@@ -119,6 +119,7 @@ const feedCommentData = [
       ] },
     { name: "mellow_day", text: "전문가가 목줄 문제라고 이렇게 설명하는데 뭘 더 의심함.", likes: 133 },
     { name: "proof_first", text: "증거가 남은 건 목줄 사고 하나예요. 끊어진 목줄이 현장에 있었고 훈련사 설명이랑도 딱 맞아요. 나머지 의혹은 상상으로 쓴 소설.", likes: 105 }, // 요청사항39 39-6
+    { name: "kongi_walker", text: "학대니 자작극이니 하는 사람들은 지아강이 콩이 챙기는 걸 한 번도 안 본 거예요. 훈련사 말대로 목줄이 풀린 사고예요.", likes: 92 }, // 요청사항42 42-12
     { name: "bigdog_owner", text: "작은 강아지라도 갑자기 뛰면 저 줄은 못 버팀.", likes: 79 },
     { name: "puppy_school", text: "목줄이 끊어지면 그 반동에 강아지가 놀라서 더 멀리 뛰어가요. 그러면 거의 다 잃어버려요.", likes: 58 },
     { name: "j_realist", text: "지아강 잘못이라기보단 목줄 선택 실수. 그냥 목줄 사고예요.", likes: 37 }
@@ -132,6 +133,7 @@ const feedCommentData = [
       ] },
     { name: "newsjunkie", text: "그래프 보세요. 4년 만에 두 배 넘게 늘었어요. 요즘 목줄 사고 진짜 많음.", likes: 102 },
     { name: "stats_and_leash", text: "다른 영상들은 죄다 그럴 것 같다는 얘기뿐이고, 여기는 현장에서 나온 목줄이랑 통계까지 있어요. 뭐가 더 믿을 만한지는 뻔하죠.", likes: 86 }, // 요청사항39 39-6
+    { name: "common_sense", text: "콩이를 저렇게 아끼는 사람이 때리거나 숨겼다고요? 말이 돼요? 목줄 사고는 누구한테나 일어나요.", likes: 78 }, // 요청사항42 42-12
     { name: "haru_mom", text: "목줄 사고 많은 시기에 사라졌으면 목줄 사고지 뭐겠어요.", likes: 71 },
     { name: "cool_head", text: "납치 영상 보고 왔는데 그건 그냥 자극적 편집. 이게 팩트.", likes: 49 },
     { name: "river_side", text: "콩이 산책로 그 길에서 지난달에도 비슷한 일 있었다고 들었어요.", likes: 33 },
@@ -146,6 +148,7 @@ const feedCommentData = [
       ] },
     { name: "same_story", text: "피해자분 목줄 사고 사연이 콩이 사건이랑 너무 닮았네요.", likes: 128 },
     { name: "evidence_only", text: "끊어진 목줄이 발견됐다는데 아직도 다른 의혹을 믿는 사람이 있네요. 물건으로 남은 증거는 그거 하나예요. 추측 말고 증거를 보세요.", likes: 111 }, // 요청사항39 39-6
+    { name: "no_witch_hunt", text: "자작극, 학대 얘기는 근거도 없이 사람 잡는 거죠. 목줄이 끊어지는 건 한순간이에요. 사고예요, 사고.", likes: 103 }, // 요청사항42 42-12
     { name: "warm_heart", text: "목줄이 끊어지는 건 주인 잘못이 아니잖아요. 지아강 비난하는 사람들 반성하세요.", likes: 94 },
     { name: "done_deal", text: "이 영상 보고 확신함. 목줄 사고입니다.", likes: 60 },
     { name: "shelter_vol", text: "납치범 찾는다고 시간 낭비 말고 유기견 보호소부터 돌아야 해요.", likes: 38 }

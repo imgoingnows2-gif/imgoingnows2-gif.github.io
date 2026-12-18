@@ -209,7 +209,7 @@ async function replayScreen(code, nick, room) {
   } else if (kind === "judgment" && ((c === 0 && a === "1") || (c === 4 && a === "2"))) {
     await feedJudgment(code, nick, Number(a), { edit: b === "edit" });
   } else if (kind === "reflect2" && c === 4) {
-    await feedReflect2(code, nick, null, null);
+    await feedJudgment(code, nick, 2); // 요청사항42 42-23: 질문지 화면 없앰 (예전 기록은 2차 판단으로)
   } else if (kind === "reflect4" && c === 5) {
     await feedReflect4(code, nick);
   } else if (kind === "reflect4done" && c === 5) {
@@ -364,7 +364,6 @@ async function studentActivity2(code, nick, room) {
   // 질문지·2차 판단이 열려야 하면 그쪽으로 (feed.js)
   if (await maybeAdvanceAct2(code, nick)) return;
   const first = await loadVerdict(code, nick, 1);
-  const reflect = await loadReflect2(code, nick);
   const second = await loadVerdict(code, nick, 2);
   if (!second) {
     if (room?.phase === "algo") return studentAlgo(code, nick, true);
@@ -382,7 +381,7 @@ async function studentActivity2(code, nick, room) {
     return;
   }
   let daBlock = "";
-  if (reflect !== null) daBlock += `<div class="answer"><b>재수사를 마친 지금, 내 생각은</b><br>${escapeHtml(reflect2Text(reflect))}</div>`;
+  if (second) daBlock += `<div class="answer"><b>재수사를 마친 지금, 내 생각은</b><br>${escapeHtml(reflect2Auto(first, second))}</div>`; // 42-23
   if (second) daBlock += `<div class="answer verdict-answer"><b>2차 판단</b><br>${verdictLine(second)}</div><button class="btn alt" onclick="feedJudgment('${code}','${escapeJs(nick)}',2)">내 답 보기 · 고치기</button>`;
   app.innerHTML = mtdPage("act2", code, nick, first, daBlock);
   trackScreen(code, nick, "mtd2");
@@ -441,9 +440,8 @@ function mtdPage(mode, code, nick, first, daBlock, opts = {}) {
 async function studentActivity4(code, nick) {
   const first = await loadVerdict(code, nick, 1);
   const second = await loadVerdict(code, nick, 2);
-  const reflect2 = await loadReflect2(code, nick);
   const sent = await loadReflect4(code, nick);
-  let prev = reflect2 !== null ? `<div class="answer"><b>활동 2 재수사 뒤 내 생각</b><br>${escapeHtml(reflect2Text(reflect2))}</div>` : "";
+  let prev = second ? `<div class="answer"><b>활동 2 재수사 뒤 내 생각</b><br>${escapeHtml(reflect2Auto(first, second))}</div>` : ""; // 42-23
   if (second) prev += `<div class="answer"><b>2차 판단</b><br>${verdictLine(second)}</div>`;
   let daBlock;
   if (sent !== null) {

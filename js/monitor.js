@@ -294,7 +294,10 @@ function monitorProgPane(d) {
   const left = byNo.filter((x) => x[1] !== "ok").map(([r]) => r[0]);
   const byAns = `<div class="pgs">${keys.sort((a, b) => groups[b].length - groups[a].length).map((k) => grp(k, groups[k])).join("")}${left.length ? grp("아직 내지 않음", left, " left") : ""}</div>`;
   const tables = `<div class="tbls">${tbl(part(byNo.slice(0, half)))}${tbl(part(byNo.slice(half)))}</div>`;
-  el.innerHTML = rows.length ? sw + (mode === "ans" && !free ? byAns : tables) : `<p class="mon-awaynone">아직 입장한 학생이 없습니다.</p>`;
+  // 요청사항42 42-23: 재수사 쪽 = 표 위에 세 줄(판단을 정한 학생들의 평균 확신도 · ○○% · 응답 ○명 · 판단 보류 ○명), 2차 판단이 하나라도 들어온 뒤
+  const sec42 = slotOf(entry) === "app2" ? d.nicks.map((n) => d.get("kongi_judgment2", n)).filter(Boolean) : [];
+  const conf42 = sec42.length ? `<div class="mon42-conf">${conf2Lines(conf2Sum(sec42)).map((x) => `<span>${escapeHtml(x)}</span>`).join("")}</div>` : "";
+  el.innerHTML = rows.length ? conf42 + sw + (mode === "ans" && !free ? byAns : tables) : `<p class="mon-awaynone">아직 입장한 학생이 없습니다.</p>`;
 }
 // 요청사항36 36-19: 학생 줄 ▸ = 같은 묶음(첫 수사와 재수사 / 도전 1 / 도전 2 / 도전 3) 안에서 낸 답을 차례로. 다음 묶음 쪽으로 가면 앞 묶음은 안 보임
 // 묶음 = 메인 화면 지금 쪽으로 정함 (위치 전송 ④ 등 묶음 밖 쪽은 ▸ 없음). 답 = 이미 받는 responses 기록 (한 명 뽑기 카드 cuePickResult 와 같은 글)
@@ -350,7 +353,7 @@ function monitorAway(d) {
     const away = !off && awayNow.includes(n);
     return `<button type="button" class="mon-dropnum${off ? " off" : ""}${away ? " away" : ""}" onclick="monDrop('${escapeJs(n)}',${off ? "false" : "true"})" title="${off ? "누르면 제외 취소" : "누르면 제외"}">${escapeHtml(n)}${off ? "<small>제외</small>" : away ? "<small>다른 화면</small>" : ""}</button>`;
   };
-  el.innerHTML = `<p class="mon36-dropwhy"><b>제외</b>: 들어와 있지만 수업에 참여할 수 없는 학생을 기다리지 않게 합니다. 예: 지각한 학생의 패드를 조원이 미리 켜 두었는데 학생이 오지 않을 때</p><!-- 36-17 -->
+  el.innerHTML = `<p class="mon36-dropwhy"><b>제외</b>: 접속은 되어 있지만 수업에 참여할 수 없는 학생을 집계에서 제외합니다. 예: 수업 도중 조퇴한 학생</p><!-- 36-17, 42-4 -->
 <div class="mon-sec mon-awaybox">
   <p>붉은 번호: 패드에 수업 화면이 보이지 않습니다. 패드를 덮거나 화면을 꺼도 잡히니 먼저 확인해 보세요.</p>
   <p>번호를 누르면 인원과 제출 수에서 빠집니다. 다시 누르면 돌아옵니다.</p>
@@ -710,7 +713,7 @@ function monPace() {
 }
 // ----- 요청사항24 24-7 (2026-11-19): 왼쪽 세로 「수업 흐름」 칸 (예전 가로 타임라인 17-23 · 19-11 대신) -----
 // 구간 = TIME_PLAN 한 줄에 칸 하나 (높이 = 계획 분). 「지금」 = 메인 화면이 있는 구간 칸(하늘색 · 「지금」 딱지), 지난 구간은 흐리게
-// 「계획」 = 칸 왼쪽 세로 선이 지난 시간만큼 위에서부터 노랗게 차오름 (끝에 화살촉). 「시작」 전에는 노란 선 없음. 칸은 누를 수 없음 (보기만)
+// 「계획」 = 칸 왼쪽 바깥의 노란 화살표(안에 「계획」)가 계획상 지금 있어야 할 자리를 가리킴, 시간이 지나면 아래로 (요청사항42 42-3, 전: 지난 시간만큼 차오르는 노란 선). 「시작」 전에는 화살표 없음. 칸은 누를 수 없음 (보기만)
 // 요청사항27 27-11 (2026-11-30): 하늘색 칸 = 늘 구간 목록의 한가운데 (노래 가사 화면처럼). 맨 앞 · 맨 끝 구간은 목록 위 끝 · 아래 끝에 붙음
 // 교사가 손으로 넘겨 다른 칸을 보면 5초 뒤 다시 가운데로 (26-9 의 「위에서 둘째 자리 · 같은 칸이면 그대로」 대신)
 let monSegAuto = 0; // 저절로 넘기는 중인 때(ms)까지 = 교사가 넘긴 것으로 보지 않음
@@ -755,7 +758,7 @@ function monFlowDraw() {
 <div class="timer"><span>지난 시간</span><b data-c="run"></b></div>
 <div class="timer"><button type="button" class="tbtn" data-c="go" onclick="monClockToggle()"></button><button type="button" class="tbtn" onclick="monClockReset()">리셋</button><button type="button" class="tbtn" onclick="monPlanToggle()">시간 배분 표</button></div>
 <p class="mon-autohint" data-c="hint">${MON_AUTO_TEXT}</p></div>
-<div class="legend legend27"><p><i class="lg-n" aria-hidden="true"></i><span><b class="n">하늘색 칸 「지금」</b>: 지금 수업하고 있는 곳</span></p><p><i class="lg-p" aria-hidden="true"></i><span><b class="p">노란 선 「계획」</b>: 계획대로라면 지금 있어야 할 곳</span></p></div>
+<div class="legend legend27"><p><i class="lg-n" aria-hidden="true"></i><span><b class="n">하늘색 칸 「지금」</b>: 지금 수업하고 있는 곳</span></p><p><i class="lg-p" aria-hidden="true"></i><span><b class="p">노란 화살표 「계획」</b>: 계획상 수업 진행 위치</span></p></div>
 <p class="mon36-pace" data-c="pace" hidden></p>
 <div class="segs"><div class="segs-in"><span class="elapsed" data-c="line"><b class="mon36-plan">계획</b></span>${segs}</div></div>`; // 27-9: 읽는 법 = 타이머 자리 바로 아래 · 크게 · 실제 모양 견본
     const box = el.querySelector(".segs");
@@ -782,7 +785,7 @@ function monFlowDraw() {
   pace.textContent = p ? p.txt : "";
   pace.className = `mon36-pace ${p ? p.cls : ""}`; // 36-15: 칸 위 한 줄 (예전 지난 시간 옆 딱지)
   pace.hidden = !p;
-  // 노란 선 = 지난 시간(분)이 들어가는 구간 칸 안에서 지난 만큼 내려간 곳 (26-5: 칸 높이가 같아도 칸 안에서 지난 만큼)
+  // 노란 화살표 = 지난 시간(분)이 들어가는 구간 칸 안에서 지난 만큼 내려간 곳 (26-5: 칸 높이가 같아도 칸 안에서 지난 만큼 · 42-3: 화살표 가운데가 그 자리, 목록 끝에서 잘리지 않게)
   const line = el.querySelector('[data-c="line"]');
   const m = monElapsedMin();
   line.hidden = !started;
@@ -799,7 +802,8 @@ function monFlowDraw() {
       }
       start += g.min;
     }
-    line.style.height = `${Math.max(0, y - line.offsetTop)}px`;
+    const half = line.offsetHeight / 2;
+    line.style.top = `${Math.min(Math.max(y, half), line.parentElement.scrollHeight - half)}px`;
   }
 }
 function monClockStart() {
@@ -874,12 +878,10 @@ function cueLive(name) {
     const first = rows("kongi_judgment");
     const second = rows("kongi_judgment2");
     if (!second.length) return ["(2차 판단이 들어오면 우리 반 확신 변화가 여기에 나옵니다.)"];
-    const avg = (rs) => {
-      const v = rs.map((x) => parseVerdict(x.answer)).filter(Boolean);
-      return v.length ? Math.round(v.reduce((a, b) => a + b.pct, 0) / v.length) : null;
-    };
-    const a = avg(first);
-    const b = avg(second);
+    const a = conf2Sum(first.map((x) => x.answer)).avg; // 1차는 보류가 없어 모든 학생
+    const s2 = conf2Sum(second.map((x) => x.answer)); // 요청사항42 42-23: 재수사 = 판단을 정한 학생만
+    const b = s2.avg;
+    const base = `판단을 정한 ${s2.n}명 기준, 보류 ${s2.hold}명`;
     const changed = second.filter((s2) => {
       const f = first.find((x) => x.nickname === s2.nickname);
       const v1 = f && parseVerdict(f.answer);
@@ -888,11 +890,11 @@ function cueLive(name) {
     }).length;
     const out = [];
     if (a !== null && b !== null) {
-      out.push(`「1차 수사 때 우리 반 평균 확신은 ${a}%였는데, 재수사 뒤에는 ${b}%가 되었습니다.」`);
+      out.push(`「1차 수사 때 우리 반 평균 확신은 ${a}%였는데, 재수사 뒤에는 ${b}%가 되었습니다(${base}).」`);
       if (b - a <= -5) out.push("「더 많은 자료를 볼수록 오히려 확신이 낮아졌네요.」");
       else if (b - a >= 5) out.push("「자료를 더 보고 나서 확신이 더 높아졌네요. 어떤 자료가 확신을 키웠을까요?」");
       else out.push(`「확신은 거의 그대로입니다. 판단을 바꾼 친구는 ${changed}명입니다.」`);
-    }
+    } else if (a !== null) out.push(`「1차 수사 때 우리 반 평균 확신은 ${a}%였는데, 재수사 뒤에는 모두 판단을 보류했습니다(보류 ${s2.hold}명).」`); // 42-23: 판단을 정한 학생이 없으면 평균을 말하지 않음
     out.push(`(2차 판단 ${second.length} / ${d.N}명 기준입니다.)`);
     return out;
   }

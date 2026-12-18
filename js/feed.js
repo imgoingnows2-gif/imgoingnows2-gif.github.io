@@ -371,7 +371,7 @@ function demoPickAuto() {
       feedLobby("act1", null, null, { pick: true });
       app.scrollTop = 0;
       cur.classList.remove("on");
-      await wait(2000);
+      await wait(looped ? 2000 : 100); // 요청사항42 42-11: 첫 바퀴는 바로 내려가기 시작 (전: 2초 쉼 → 메인 화면 29쪽에 들어온 뒤 2.2초 가만히 있었음)
       const card = app.querySelectorAll(".kongi-grid .kongi-card")[6];
       const pick = FEED_ORDER[6]; // 요청사항34 34-1: 목록은 섞인 차례 → 7번째 칸에 놓인 영상 번호로 창을 띄움
       if (!card) { await wait(1000); continue; }
@@ -700,7 +700,7 @@ async function feedReview(code, nick) {
 
 // ----- 활동 2 · 질문지 / 2차 판단이 열리는 조건 (Rev.1) -----
 // - 입력 화면은 16개를 모두 봤거나(활동 1 + 활동 2), 교사가 열었을 때(rooms.extra_open)만 열림. 그 전에는 영상만 자유롭게 봄
-// - 순서: 질문지(3지선다) → 2차 판단(5지선다 + 확신 %)
+// - 2차 판단(5지선다 + 확신 %) 한 단계 (요청사항42 42-23: 앞의 질문지는 없앰, 「내 생각은」 글은 reflect2Auto 로 정함)
 // 열렸으면 그 화면으로 이동하고 true, 아니면 false
 
 async function judgment2Open(code, nick) {
@@ -715,12 +715,7 @@ async function judgment2Open(code, nick) {
 async function maybeAdvanceAct2(code, nick) {
   if (!code || !nick || !sb) return false;
   if (!(await judgment2Open(code, nick))) return false;
-  const reflect = await loadReflect2(code, nick);
-  if (reflect === null) {
-    feedReflect2(code, nick, await loadVerdict(code, nick, 1), null);
-    return true;
-  }
-  if (!(await loadVerdict(code, nick, 2))) {
+  if (!(await loadVerdict(code, nick, 2))) { // 요청사항42 42-23: 질문지(내 생각 고르기) 단계 없앰 → 바로 2차 판단
     feedJudgment(code, nick, 2);
     return true;
   }
@@ -738,23 +733,22 @@ async function maybeAdvanceAct2(code, nick) {
 
 const VERDICT_PHASE = { 1: "kongi_judgment", 2: "kongi_judgment2" };
 const VERDICT_DEMO_KEY = { 1: "k_judgment", 2: "k_judgment2" };
-// 2차 판단 뒤 질문지: phase "kongi_reflect2", answer = 선택 번호 (demo 는 sessionStorage k_reflect2)
-const REFLECT2_PHASE = "kongi_reflect2";
-const REFLECT2_DEMO_KEY = "k_reflect2";
 
-// "1|||80" → { choice: 1, pct: 80, label: "납치" } (형식이 다르면 null). 번호 4 = 보류(2차만)
+// "1|||80" → { choice: 1, pct: 80, label: "납치" } (형식이 다르면 null). 번호 4 = 보류(2차만) · 요청사항42 42-23: 보류는 "4|||"(확신 없음, pct null). 예전 방의 "4|||0" 도 확신 없음으로 읽음
 function parseVerdict(answer) {
   const parts = String(answer || "").split("|||");
   const choice = Number(parts[0]);
   const pct = Number(parts[1]);
   if (!Number.isInteger(choice) || !verdictOptions2[choice] || !Number.isFinite(pct)) return null;
-  return { choice, pct: Math.round(pct), label: verdictOptions2[choice], hold: choice === verdictOptions.length };
+  const hold = choice === verdictOptions.length;
+  return { choice, pct: hold ? null : Math.round(pct), label: verdictOptions2[choice], hold };
 }
 
 // "납치 · 확신 80 %" (옛 자유 서술 답은 그대로 표시)
 function verdictLine(answer) {
   if (!answer) return "아직 내지 않았습니다"; // 요청사항20 20-16: 늦게 들어온 학생 등 앞 답이 없으면 빈칸 대신
   const v = parseVerdict(answer);
+  if (v?.hold) return "보류 · 확신 -"; // 요청사항42 42-23
   return v ? `${escapeHtml(v.label)} · 확신 ${v.pct} %` : escapeHtml(String(answer || "").split("|||")[0]);
 }
 
@@ -764,20 +758,23 @@ async function loadVerdict(code, nick, round = 1) {
   return row?.answer || null;
 }
 
-async function loadReflect2(code, nick) {
-  if (!code || !nick || !sb) return sessionStorage.getItem(REFLECT2_DEMO_KEY);
-  const row = await fetchAnswer(code, nick, 0, REFLECT2_PHASE);
-  return row?.answer ?? null;
+// 요청사항42 42-23: 「재수사를 마친 지금, 내 생각은」 = 묻지 않고 1차 · 2차 판단으로 정함 (보류 / 1차와 같은 답 / 다른 답). 2차가 없거나 1차가 없으면 ""
+function reflect2Auto(first, second) {
+  const v1 = parseVerdict(first);
+  const v2 = parseVerdict(second);
+  if (!v2) return "";
+  if (v2.hold) return reflect2Options[2];
+  return v1 ? reflect2Options[v1.choice === v2.choice ? 1 : 0] : "";
 }
 
-async function saveReflect2(code, nick, answer) {
-  if (!code || !nick || !sb) return sessionStorage.setItem(REFLECT2_DEMO_KEY, answer);
-  await saveAnswer(code, nick, 0, REFLECT2_PHASE, answer);
+// 요청사항42 42-23: 재수사 평균 확신 = 판단을 정한 학생만 (보류는 확신이 없어 뺌). answers = 2차 판단 답 목록
+function conf2Sum(answers) {
+  const v = answers.map(parseVerdict).filter(Boolean);
+  const set = v.filter((x) => !x.hold);
+  return { avg: set.length ? Math.round(set.reduce((a, b) => a + b.pct, 0) / set.length) : null, n: set.length, hold: v.length - set.length };
 }
-
-function reflect2Text(answer) {
-  return reflect2Options[Number(answer)] || "";
-}
+// 세 줄 표기 (모두 보류해 판단을 정한 학생이 없으면 「— · 응답 0명」, avgConfidence 의 「—」와 같게)
+const conf2Lines = (s) => ["판단을 정한 학생들의 평균 확신도", `${s.avg === null ? "—" : `${s.avg}%`} · 응답 ${s.n}명`, `판단 보류 ${s.hold}명`];
 
 async function saveVerdict(code, nick, round, answer) {
   if (!code || !nick || !sb) return sessionStorage.setItem(VERDICT_DEMO_KEY[round], answer);
@@ -797,9 +794,7 @@ async function feedJudgment(code, nick, round = 1, opts = {}) {
   const done = await loadVerdict(code, nick, round);
   const first = round === 2 ? await loadVerdict(code, nick, 1) : null;
 
-  // 2차: 질문지(생각의 변화)가 먼저. 아직이면 질문지로
-  const reflect = round === 2 ? await loadReflect2(code, nick) : null;
-  if (round === 2 && reflect === null) return feedReflect2(code, nick, first, done);
+  const reflect = round === 2 ? reflect2Auto(first, done) : ""; // 요청사항42 42-23: 질문지 없음 · 낸 뒤에만 저절로 정한 글
 
   // 2차 판단을 낸 뒤: "내 답" 화면 (영상 다시 보러 가기 · 답 고치기)
   // 38번: 교사가 결과 입력으로 넘긴 뒤(extra_open)에는 두 버튼과 안내를 빼고 버튼 없는 기다림 창
@@ -809,7 +804,7 @@ async function feedJudgment(code, nick, round = 1, opts = {}) {
   <span class="tag">ACTIVITY 2 · 내 답</span>
   <h1>2차 판단이 제출되었습니다.</h1>
   <div class="answer"><b>1차 판단</b><br>${verdictLine(first)}</div>
-  <div class="answer"><b>재수사를 마친 지금, 내 생각은</b><br>${escapeHtml(reflect2Text(reflect))}</div>
+  <div class="answer"><b>재수사를 마친 지금, 내 생각은</b><br>${escapeHtml(reflect)}</div>
   <div class="answer verdict-answer"><b>2차 판단</b><br>${verdictLine(done)}</div>
   ${locked ? `<div class="kv-modal algo-hold act2-done" role="dialog" aria-modal="true"><div class="kv-dialog">
   <h2>재수사가 끝났습니다.</h2>
@@ -817,7 +812,7 @@ async function feedJudgment(code, nick, round = 1, opts = {}) {
 </div></div>` : `<div class="guide-box">영상을 더 살펴보고 생각이 달라지면 <b>언제든 답을 고칠 수 있어요.</b></div>
   <div class="mine-actions">
     <button class="btn" onclick="feedLobby('act2',${ctx})">영상 다시 보러 가기</button>
-    <button class="btn alt" onclick="feedReflect2(${ctx},null,null)">답 고치기</button>
+    <button class="btn alt" onclick="feedJudgment(${ctx},2,{edit:true})">답 고치기</button>
   </div>
   <p class="waiting">선생님의 다음 지시를 기다려 주세요.</p>`}
 </div>`;
@@ -832,7 +827,7 @@ async function feedJudgment(code, nick, round = 1, opts = {}) {
   <h1>${round === 1 ? "1차 수사 결과가 제출되었습니다." : "2차 판단이 제출되었습니다."}</h1>
   ${round === 2 ? `<div class="answer"><b>1차 판단</b><br>${verdictLine(first)}</div>` : ""}
   <div class="answer verdict-answer"><b>${round === 1 ? "나의 판단" : "2차 판단"}</b><br>${verdictLine(done)}</div>
-  ${round === 2 ? `<div class="answer"><b>재수사를 마친 지금, 내 생각은</b><br>${escapeHtml(reflect2Text(reflect))}</div>` : ""}
+  ${round === 2 ? `<div class="answer"><b>재수사를 마친 지금, 내 생각은</b><br>${escapeHtml(reflect)}</div>` : ""}
   <p class="waiting">🔒 선생님의 다음 지시를 기다려 주세요.</p>
 </div>`;
     if (code) subscribeStudent(code, nick);
@@ -854,19 +849,19 @@ async function feedJudgment(code, nick, round = 1, opts = {}) {
   <h1>${round === 1 ? "확인할 수 있는 자료를 모두 확인했습니다." : "재수사 결과를 바탕으로 다시 판단해 보세요."}</h1>
   ${round === 1
     ? `<p class="sub">방금 확인한 ${viewed.length}개의 자료를 바탕으로 <b>나의 추리 결과를 고르고, 얼마나 확신하는지 표시하세요.</b></p><div class="review-row"><button class="btn green review-btn small" onclick="feedJudgmentReview(${ctx})">내가 본 영상 및 댓글 다시 보기</button><span class="review-hint">◀ 기억나지 않는다면 다시 확인하기!</span></div>` // 요청사항20 20-1: 낸 뒤의 화면과 같은 작은 버튼 + 오른쪽 글
-    : `<div class="act2-was"><div class="answer"><span class="was-tag">1차 판단</span><b>${verdictLine(first)}</b></div><div class="answer"><span class="was-tag">재수사를 마친 지금, 내 생각은</span><b>${escapeHtml(reflect2Text(reflect))}</b></div></div><p class="sub">재수사에서 본 영상과 댓글을 떠올리며 <b>지금의 생각을 다시 골라 주세요.</b></p>`} <!-- 요청사항41 41-10: 두 상자 좌우(꼬리표 + 큰 글), 안내 한 줄 -->
-  <div><label class="field-label">콩이에게 무슨 일이 있었다고 생각하나요?</label> ${PAD36_PICK}</div> <!-- 요청사항38 38-2: 질문과 「하나를 골라 누르세요」를 한 줄로 (카드가 세로로 늘어날 때) -->
+    : `<div class="act2-was"><div class="answer"><span class="was-tag">1차 판단</span><b>${verdictLine(first)}</b></div></div><p class="sub">재수사에서 본 영상과 댓글을 떠올리며 <b>지금의 생각을 다시 골라 주세요.</b></p>`} <!-- 요청사항41 41-10: 두 상자 좌우(꼬리표 + 큰 글), 안내 한 줄 -->
+  <div><label class="field-label">${round === 2 ? "재수사를 마친 지금, " : ""}콩이에게 무슨 일이 있었다고 생각하나요?</label> ${PAD36_PICK}</div> <!-- 요청사항38 38-2: 질문과 「하나를 골라 누르세요」를 한 줄로 (카드가 세로로 늘어날 때) -->
   <div class="pad36-choices">${choices}</div>
   <label class="field-label">그 결과를 얼마나 확신하나요?</label>
   <div class="verdict-slider">
     ${PAD36_SLIDE}
-    <input type="range" id="vPct" min="0" max="100" step="1" value="${prev ? prev.pct : 50}" oninput="onVerdictPct(this.value)">
-    <div class="pct-row"><span>0 %</span><b id="vPctText" class="pct-big">${prev ? `${prev.pct} %` : "— %"}</b><span>100 %</span></div>
+    <input type="range" id="vPct" min="0" max="100" step="1" value="${prev && !prev.hold ? prev.pct : 50}" oninput="onVerdictPct(this.value)">
+    <div class="pct-row"><span>0 %</span><b id="vPctText" class="pct-big">${prev && !prev.hold ? `${prev.pct} %` : "— %"}</b><span>100 %</span></div>
   </div>
   <button class="btn green full pad36-go" id="vSubmit" ${prev ? "" : "disabled"} onclick="submitFeedJudgment(${ctx},${round})">${round === 1 ? "수사 결과 제출하기" : edit ? "고친 재수사 결과 제출하기" : "재수사 결과 제출하기"}</button>
   ${edit ? `<button class="btn alt full mine-cancel" onclick="feedJudgment(${ctx},2)">취소 · 내 답으로 돌아가기</button>` : ""}
 </div>`;
-  applyHoldSlider(); // 37번: 보류로 낸 답을 고칠 때도 막대 0 % 고정
+  applyHoldSlider(); // 37번 · 42-23: 보류로 낸 답을 고칠 때도 막대 숨김
   // 요청사항7 7-15: 다시 보고 돌아오면 고르던 판단 · 확신을 그대로
   if (round === 1 && !done && verdictDraft1) {
     const d = verdictDraft1;
@@ -879,38 +874,6 @@ async function feedJudgment(code, nick, round = 1, opts = {}) {
     }
   }
   if (code) subscribeStudent(code, nick);
-}
-
-// 2차 질문지: 재수사 뒤 생각의 변화 (3지선다, 정답 없음)
-// 2차 판단까지 낸 뒤 다시 열면 "고치기": 지금 답이 선택된 채로 열리고, 고르면 2차 판단 고치기로 이어짐
-async function feedReflect2(code, nick, first, second) {
-  const ctx = ctxArgs(code, nick);
-  if (first == null) first = await loadVerdict(code, nick, 1);
-  if (second == null) second = await loadVerdict(code, nick, 2);
-  const edit = Boolean(second);
-  const cur = edit ? await loadReflect2(code, nick) : null;
-  trackScreen(code, nick, "reflect2");
-  const choices = reflect2Options
-    .map((o, i) => `<button class="choice${cur !== null && String(i) === String(cur) ? " selected" : ""}" onclick="submitReflect2(${ctx},${i})">${escapeHtml(o)}</button>`)
-    .join("");
-  app.innerHTML = `<div class="activity-shell act2-input">
-  <span class="tag">ACTIVITY 2 · 재수사 결과</span>
-  <h1>재수사를 마친 지금, 내 생각은 어떻게 바뀌었나요?</h1> <!-- 요청사항27 27-28 (2026-11-30): 「어디에 있나요?」 → 「어떻게 바뀌었나요?」 -->
-  <div class="answer"><b>1차 판단</b> ${verdictLine(first)}${second ? ` → <b>2차 판단</b> ${verdictLine(second)}` : ""}</div>
-  <p class="sub">새로 본 영상과 댓글을 떠올려 보세요. <b>정답은 없습니다.</b> 지금 내 생각과 가장 가까운 것을 하나 고르세요.${edit ? " 고르면 2차 판단 고치기로 이어집니다." : ""}</p>
-  ${PAD36_PICK}
-  ${choices}
-  ${edit ? `<button class="btn alt full mine-cancel" onclick="feedJudgment(${ctx},2)">취소 · 내 답으로 돌아가기</button>` : ""}
-</div>`;
-  if (code) subscribeStudent(code, nick);
-}
-
-// 질문지 제출 → 2차 판단 (이미 낸 2차 판단이 있으면 고치기 화면으로)
-async function submitReflect2(code, nick, i) {
-  await saveReflect2(code, nick, String(i));
-  if (await loadVerdict(code, nick, 2)) return feedJudgment(code, nick, 2, { edit: true });
-  if (await judgment2Open(code, nick)) return feedJudgment(code, nick, 2);
-  return feedLobby("act2", code, nick); // (16개 미만 · 교사 미개방이면 여기로 오지 않음)
 }
 
 // ----- ④ 질문지 · 지아강에게 콩이 위치 전송 (CCTV 풀버전 뒤 멈.추.다 복사본의 "다" 버튼) -----
@@ -1047,25 +1010,24 @@ function pickVerdict(i) {
   refreshVerdictSubmit();
 }
 
-// 요청사항2 37번: 2차 판단에서 「보류」를 고르면 확신 막대가 0 %로 가고 흐려져 움직이지 않음 (막대를 건드리지 않아도 제출 가능)
-// 다른 선택지를 다시 고르면 막대가 다시 움직이고, 확신을 새로 표시해야 제출 가능
+// 요청사항2 37번 → 요청사항42 42-23: 2차 판단에서 「보류」를 고르면 확신 질문과 막대가 사라짐 (확신 없이 제출, "4|||")
+// 다른 선택지를 다시 고르면 막대가 다시 나오고, 확신을 새로 표시해야 제출 가능
 function applyHoldSlider() {
   const range = document.getElementById("vPct");
   const text = document.getElementById("vPctText");
   if (!range) return;
   const hold = verdictPick !== null && Boolean(document.getElementById(`vc${verdictPick}`)?.classList.contains("hold"));
   if (hold) {
-    range.value = 0;
     range.disabled = true;
     verdictPctTouched = true;
-    if (text) text.textContent = "0 %";
   } else if (range.disabled) {
     range.disabled = false;
     range.value = 50;
     verdictPctTouched = false;
     if (text) text.textContent = "— %";
   }
-  range.closest(".verdict-slider")?.classList.toggle("held", hold);
+  const box = range.closest(".verdict-slider");
+  for (const el of [box, box?.previousElementSibling]) if (el) el.style.display = hold ? "none" : ""; // 막대 + 위 질문 「그 결과를 얼마나 확신하나요?」
 }
 
 function onVerdictPct(v) {
@@ -1086,7 +1048,8 @@ async function submitFeedJudgment(code, nick, round = 1) {
     alert("추리 결과를 고르고, 확신 정도를 슬라이더로 표시해 주세요.");
     return;
   }
-  await saveVerdict(code, nick, round, `${verdictPick}|||${Math.round(pct)}`);
+  const hold = round === 2 && verdictPick === verdictOptions.length; // 42-23: 보류 = 확신 칸 비움
+  await saveVerdict(code, nick, round, `${verdictPick}|||${hold ? "" : Math.round(pct)}`);
   return feedJudgment(code, nick, round);
 }
 

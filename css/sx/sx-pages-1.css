@@ -19,7 +19,7 @@
 .sx-page[data-e="0a"] .btns{position:absolute;left:0;right:0;top:calc(var(--u) * 730);display:flex;align-items:center;justify-content:center;gap:var(--sp-xl)}
 
 /* 2쪽 (1) 표지: 왼쪽 제목 두 줄 + 사건 이름 띠, 오른쪽 문 그림 */
-.sx-page[data-e="1"] .ttl{position:absolute;left:calc(var(--u) * 110);top:calc(var(--u) * 130);display:grid;justify-items:start;transform:rotate(-3deg);transform-origin:left bottom}
+.sx-page[data-e="1"] .ttl{position:absolute;left:calc(var(--u) * 150);top:calc(var(--u) * 160);display:grid;justify-items:start;transform:rotate(-3deg);transform-origin:left bottom}   /* 요청사항42 42-9: 아래로 30, 오른쪽으로 40 (전: 110, 130). 문 그림 · 「콩이 실종 사건」 띠는 그대로 */
 /* 제목 = 원본 글씨(아주 굵은 기울임 고딕)와 가장 닮은 검은고딕(DS Display). 짙은 외곽선 · 아래 두께 (37-4) · 요청사항38 38-9: 「확증편향」 흰색, 「인지하기」 하늘색 한 색. 색번짐 · 여러 색 빛은 뺌 (글꼴 · 기울임 · 크기 그대로) */
 .sx-page[data-e="1"] .ttl .ds-title{font-size:calc(var(--u) * 196);line-height:1;letter-spacing:-.03em;display:flex;align-items:center;gap:var(--sp-lg);-webkit-text-stroke:0;text-shadow:none;color:#fff;
   filter:drop-shadow(calc(var(--u) * 4) 0 0 var(--c-ink)) drop-shadow(calc(var(--u) * -4) 0 0 var(--c-ink)) drop-shadow(0 calc(var(--u) * 4) 0 var(--c-ink)) drop-shadow(0 calc(var(--u) * -4) 0 var(--c-ink)) drop-shadow(0 calc(var(--u) * 7) 0 #0b3f8f)}

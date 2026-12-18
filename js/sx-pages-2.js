@@ -60,7 +60,7 @@ const sxPickZoom = (to) => (stage) => {
   page.style.setProperty("--zy", `${50 - cy}%`);
   page.style.setProperty("--zz", (Math.min(s.width / b.width, s.height / b.height) * 0.92).toFixed(3));
 };
-// 요청사항40 40-7: 7쪽(15) 안내 글 상자 = 기사가 들어온 뒤 가운데에 떴다가 4초 뒤 흐려지며 사라짐 (때 = sx-pages-2.css .sx2-hint)
+// 요청사항40 40-7: 7쪽(15) 안내 글 상자 = 기사가 들어온 뒤 가운데에 떴다가 흐려지며 사라짐 (때 = sx-pages-2.css .sx2-hint). 요청사항42 42-10: 다 뜬 뒤 1.5초만 떠 있음 (전: 4초)
 // 떠 있는 동안 화면 어디를 눌러도 바로 사라지고 쪽은 그대로 (onclick 이 있어 deck.js 화면 누르기에서 빠짐). ◀ 로 오면 띄우지 않음
 const sx2Hint = (stage, done, ctx) => {
   if (ctx.back) return;

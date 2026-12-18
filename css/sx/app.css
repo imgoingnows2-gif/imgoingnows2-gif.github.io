@@ -168,7 +168,7 @@ input.wrong:not(.deck-stage *) { --sx-l:var(--c-danger); }
 /* ===== 8. 둥근 모서리 없앰 (규칙서 「모양」: 둥근 모서리와 원은 쓰지 않음). 크기 · 자리는 그대로
    뺀 것: 슬라이드(.deck-stage, 1쪽 홈 빼고) · 이야기 속 앱 흉내(.avatar, 메신저 s1- · msgr, SNS 글, 영상 앱 설정 화면 .algo-set) · 실물 흉내(태블릿 테두리, 수첩) · 진행 고리 · 라디오 단추 ===== */
 body *:not(.deck-stage *, .avatar, .ai-av, [class*="s1-"], [class*="s1-"] *, [class*="msgr"], [class*="msgr"] *, .sns-post, .sns-post *, .sns-thread, .sns-thread *, .sns-av,
-  .algo-set, .algo-set *, .tv-tablet, .tv-tablet *, .tv5-side, .tv5-side *, .c3-noti-card, .c3-noti-card *, input[type=radio], input[type=checkbox], .role-student *),
+  .algo-set, .algo-set *, .tv-tablet, .tv-tablet *, .tv5-side, .tv5-side *, .c3-noti-card, .c3-noti-card *, .tut-tap, .tc-tap, input[type=radio], input[type=checkbox], .role-student *), /* 42-2 · 42-7: 튜토리얼 손가락 표시 = 29쪽 시범과 같은 동그라미 */
 .deck-stage .guide-page * { border-radius:0 !important; }
 
 /* ===== 9. 보조 화면에도 쓰는 부품 (학생 화면 모양은 9-1절) ===== */
@@ -384,9 +384,9 @@ body:has(.c3-noti) .pad-alert { left:calc(50% - var(--tvsw) * .142); top:calc(56
 .hint40 .hint40-dlg { position:absolute; width:740px; padding:24px 30px 22px; }
 .hint40-row { margin:0; height:var(--rh, 58px); display:flex; align-items:center; gap:.35em; font-size:27px; font-weight:700; }
 .hint40-row b { color:var(--c-accent); }
-.hint40-tx { margin:14px 0 0; font-size:21px; line-height:1.5; }
+.hint40-tx { margin:10px 0 0; font-size:21px; line-height:1.5; } /* 42-11: 29쪽 수첩 버튼이 빠져 수첩이 짧아지고(가운데 맞춤이라 줄이 33px 내려감) 창 아래가 틀 밖으로 1px 나감 → 글 사이 · 버튼 위를 14px 줄임 */
 .hint40-tx b { color:var(--c-accent); }
-.hint40 .ui-row { margin-top:20px; }
+.hint40 .ui-row { margin-top:14px; }
 .hint40 .ui-row .btn { min-width:140px; font-size:20px; }
 /* 요청사항40 40-3: 보조 화면 「학생 현황」 탭 노란 테두리 깜박임 (monitor.js · 설명 창이 떠 있는 동안과 닫은 뒤 3초) */
 .mon2 .mon-ltab.mon40-blink { outline:3px solid var(--c-accent); outline-offset:-3px; animation:mon40-blink 1s steps(1) infinite; }
@@ -527,3 +527,14 @@ body.role-student .c3-real .c3-real-end { top:0; }
 /* 요청사항41 41-13: 도전 3 추 끝 알림 = 앞 두 문장은 문장마다 줄(data.js ai.note 의 \n), 「* AI의 답이 언제나 정확한 것은 아닙니다.」는 아래 따로 한 줄 작은 글(20 · 40-20 의 작은 글 기준, 앞 두 문장은 23) */
 body.role-student #app p.notice.c3-note { white-space:pre-line; font-size:23px; }
 body.role-student #app .c3-note > .c3-note-small { display:block; margin-top:8px; font-size:20px; font-weight:400; opacity:.85; }
+/* 요청사항42 42-13: 1차 수사 결과를 낸 뒤 「내가 본 영상과 댓글 참고하기」(.pad36-ref) · 내기 전 「내가 본 영상 및 댓글 다시 보기」(.pad36-judge .review-btn) = 밝은 하늘색(--c-line-soft) 채움 + 어두운 남색(--c-ink) 글, 폭은 틀(1280)의 절반 넘게. 노란 채움은 제출 버튼 몫이라 쓰지 않음 */
+body.role-student #app :is(.pad36-ref, .pad36-judge .review-btn) { --tone:var(--c-line-soft); --tone-deep:var(--c-line-deep); --tone-core:var(--c-core); background:var(--c-line-soft) !important; color:var(--c-ink) !important; }
+body.role-student #app .pad36-judge .review-row .review-btn { flex:0 0 auto; min-width:620px; }   /* 620 = 틀 폭의 약 59 %, 오른쪽 「◀ 기억나지 않는다면 다시 확인하기!」가 한 줄로 남는 가장 큰 폭 (660 부터 두 줄 · 스크롤) */
+/* 요청사항42 42-23: 재수사 결과 입력 = 위에 「1차 판단」 상자 하나만 한 줄(꼬리표 · 답) */
+body.role-student #app .act2-was:has(> .answer:only-child) { grid-template-columns:1fr; }
+body.role-student #app .act2-was > .answer:only-child { display:flex; align-items:baseline; gap:16px; }
+/* 요청사항42 42-14: 31쪽 수첩 「단서카드 3쪽」 빨간 색연필 동그라미 (teacher.js nb42Circ). 쪽에 들어올 때 0.3초 뒤 0.6초 동안 한 번 그려짐 · 수첩을 다시 그리면 --d(음수 = 지난 시간)로 이어서 그리거나 다 그린 모습 */
+.nb27 .tv5-tx b.nb42-circ { position:relative; display:inline-block; margin:.14em .34em .14em .3em; white-space:nowrap; } /* 둘레 여백 = 동그라미가 앞뒤 글 · 위아래 줄을 지나지 않게 */
+.nb42-circ svg { position:absolute; left:-.36em; top:-.26em; width:calc(100% + .68em); height:calc(100% + .52em); overflow:visible; pointer-events:none; }
+.nb42-circ path { fill:none; stroke:#d92b2b; stroke-width:3.9; stroke-linecap:round; stroke-linejoin:round; opacity:.9; stroke-dasharray:1 1; stroke-dashoffset:1; animation:nb42Draw .6s cubic-bezier(.45,.1,.4,1) var(--d, .3s) forwards; }
+@keyframes nb42Draw { to { stroke-dashoffset:0; } }
