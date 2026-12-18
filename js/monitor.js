@@ -619,7 +619,7 @@ const TIME_PLAN = [
   { group: "활동 3", name: "활동3. 도전3", to: "app3:clear", work: "도전 3 (AI 채팅), 모든 도전 완료", min: 8 },
   { group: "정리", name: "정리. CCTV 풀버전 확인", to: "t98b" /* 34-2: 새 쪽 둘 */, work: "CCTV 영상(52초)", min: 2 },
   { group: "정리", name: "정리. 다시 판단하기", to: "app4", work: "위치 보내기", min: 2 },
-  { group: "정리", name: "정리. 단서 카드 4쪽", to: "49b", work: "우리 반의 변화, MISSION RESULT, 단서카드 4쪽, 마무리" /* 36-28: classdiff */, min: 5 }
+  { group: "정리", name: "정리. 단서 카드 4쪽", to: "49b", work: "진짜 미션 해결, 같은 결론과 진실, 우리 반의 변화, MISSION RESULT, 단서카드 4쪽, 마무리" /* 36-28: classdiff · 43-6 · 43-7: app4 뒤 새 쪽 둘(t100a · t100b)도 이 구간 */, min: 5 }
 ].map((s, i) => ({ ...s, toKey: s.to, get from() { return i ? TIME_PLAN[i - 1].to + 1 : 1; }, get to() { return entryNo(this.toKey); } }));
 // 요청사항36 36-25 · 36-28: 구간 시작 = 앞 구간 끝 다음 쪽 (예전 from 키는 늘 이 값과 같았음). 구간 사이에 새 쪽(a3pre · ch1~3pre · classdiff)이 들어가도 빈틈 없이 다음 구간에 들어감
 // 지금 구간 { i, group, name, start, end } (분). 쪽 정보가 없으면 null

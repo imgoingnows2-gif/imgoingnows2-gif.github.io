@@ -6,16 +6,23 @@
 .sx-page[data-e="43"] .ds-rule{width:calc(var(--u) * 360);margin:calc(var(--u) * 56) 0 calc(var(--u) * 48)}
 .sx-page[data-e="43"] .sx4-sub{color:var(--c-text-sub);font-weight:500}
 /* 76쪽(a3pre): 도전 카드 셋 */
-.sx-page[data-e="a3pre"] .ds-head{top:calc(var(--u) * 96);gap:var(--sp-lg)}
+.sx-page[data-e="a3pre"] .ds-head{top:calc(var(--u) * 224);gap:var(--sp-lg)}   /* 요청사항43 43-2: 묻는 문장(올라간 뒤 112~206) 아래로 (전: 96) */
 .sx-page[data-e="a3pre"] .ds-chip{font-size:var(--t-body1)}
-.sx-page[data-e="a3pre"] .ds-title.is-plain{font-size:calc(var(--u) * 56);font-weight:700;white-space:nowrap;margin-top:calc(var(--u) * 33)}   /* 요청사항40 40-17: 「활동 3」 상자와 「도전 1」 라벨 위 끝 사이 가운데로 33 내림 */
+.sx-page[data-e="a3pre"] .ds-title.is-plain{font-size:calc(var(--u) * 56);font-weight:700;white-space:nowrap;margin-top:calc(var(--u) * 22)}   /* 요청사항40 40-17: 「활동 3」 상자와 「도전 1」 라벨 위 끝 사이 가운데 (43-2: 상자 · 카드를 내려 33 → 22) */
 .sx-page[data-e="a3pre"] .ds-title b{color:var(--c-green)}
-.sx-page[data-e="a3pre"] .cards{position:absolute;left:calc(var(--u) * 100);right:calc(var(--u) * 100);top:calc(var(--u) * 350);height:calc(var(--u) * 320);display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u) * 42)}
-.sx-page[data-e="a3pre"] .cards .ds-box{display:grid;align-content:center;grid-template-rows:auto 2.7em;gap:var(--sp-lg);padding:calc(var(--u) * 50) var(--sp-md) var(--sp-xl);font-size:calc(var(--u) * 28)}
-.sx-page[data-e="a3pre"] .cards .ds-no{font-size:var(--t-body1);font-weight:700;color:var(--tone)}
+.sx-page[data-e="a3pre"] .cards{position:absolute;left:calc(var(--u) * 100);right:calc(var(--u) * 100);top:calc(var(--u) * 455);height:calc(var(--u) * 280);display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u) * 42)}
+.sx-page[data-e="a3pre"] .cards .ds-box{display:grid;align-content:center;grid-template-rows:auto 2.7em;gap:var(--sp-lg);padding:calc(var(--u) * 40) var(--sp-md) var(--sp-xl);font-size:calc(var(--u) * 28)}   /* 43-2: 카드 높이 320 → 280 (위 여백 50 → 40) */
+.sx-page[data-e="a3pre"] .cards .ds-no{font-size:var(--t-body1);font-weight:700;--fill:var(--tone);color:var(--c-ink)}   /* 요청사항43 43-1: 「도전 N」 = 노란 채움 + 어두운 남색 글 (전: 초록 선 · 초록 글) */
 .sx-page[data-e="a3pre"] .cards strong{font:400 calc(var(--u) * 72)/1.1 var(--f-display)}
 .sx-page[data-e="a3pre"] .cards p{margin:0;font-size:calc(var(--u) * 28);font-weight:500;line-height:1.35;color:var(--c-text-sub);white-space:nowrap}
-.sx-page[data-e="a3pre"] .ds-foot{bottom:calc(var(--u) * 100);height:calc(var(--u) * 110)}
+.sx-page[data-e="a3pre"] .ds-foot{bottom:calc(var(--u) * 34);height:calc(var(--u) * 110)}   /* 43-2: 100 → 34 (카드와 띠 사이 ≈ 전과 같은 38) */
+/* 요청사항43 43-2: 68쪽 묻는 문장 = 처음 가운데 두 줄 → .step-band(제목 · 카드 · 띠)가 켜지면 위로 작아지며 올라감, 제목 · 카드 · 띠는 그 뒤 0.5초부터 나타남. ◀ = 끝 모습 그대로 */
+.sx-page[data-e="a3pre"] .sx4-ask{position:absolute;left:0;right:0;top:calc(var(--u) * 383);margin:0;text-align:center;white-space:nowrap;font-size:calc(var(--u) * 48);font-weight:700;line-height:1.4;transform-origin:50% 0;transition:transform .8s cubic-bezier(.2,.7,.25,1)}
+.sx-page[data-e="a3pre"] .ds-stage:has(.step-band.on) .sx4-ask{transform:translateY(calc(var(--u) * -271)) scale(.7)}
+.sx-page[data-e="a3pre"] .sx4-m{color:var(--c-magenta)} .sx-page[data-e="a3pre"] .sx4-c{color:var(--c-line)} .sx-page[data-e="a3pre"] .sx4-d{color:var(--c-green)} .sx-page[data-e="a3pre"] .sx4-y{color:var(--c-accent)}
+.sx-page[data-e="a3pre"] .step-band{position:absolute;inset:0;opacity:0;transition:opacity .5s ease .5s}
+.sx-page[data-e="a3pre"] .step-band.on{opacity:1}
+.sx-page[data-e="a3pre"] .is-back :is(.sx4-ask, .step-band){transition:none}
 /* 77 · 86 · 93쪽(ch1pre · ch2pre · ch3pre): 도전 첫 쪽 한 틀. 제목 구역 = 현행 hx (37-23: 큰 제목 + 양옆 가는 선 안내 줄) */
 .sx-page:is([data-e="ch1pre"],[data-e="ch2pre"],[data-e="ch3pre"]) .ds-label:not(.is-left){min-width:calc(var(--u) * 300)} /* 왼쪽 활동 탭과 줄무늬가 닿지 않게 */
 .sx-page:is([data-e="ch1pre"],[data-e="ch2pre"],[data-e="ch3pre"]) .ds-head{top:calc(var(--u) * 120);gap:var(--sp-xl)}
@@ -25,6 +32,39 @@
 .sx-page:is([data-e="ch1pre"],[data-e="ch2pre"],[data-e="ch3pre"]) .ds-box.is-row{display:grid;grid-template-columns:calc(var(--u) * 110) 1fr;align-items:center;gap:var(--sp-2xl);padding:0 var(--sp-3xl);font-size:calc(var(--u) * 36)}
 .sx-page:is([data-e="ch1pre"],[data-e="ch2pre"],[data-e="ch3pre"]) .ds-box.is-row strong{font:400 calc(var(--u) * 76)/1 var(--f-display);color:var(--tone);text-align:center}
 .sx-page:is([data-e="ch1pre"],[data-e="ch2pre"],[data-e="ch3pre"]) .ds-box.is-row span{padding-left:var(--sp-2xl);border-left:var(--bw-1) solid var(--c-line-dim)}
+/* 요청사항43 43-6: 101쪽(t100a) 진짜 미션 해결 = 39쪽(35a) 자리 · 46쪽(t55a) 도장(그림 = sx-pages-3.css). 상자 아래 답 자리만큼 제목 · 상자를 올리고 상자를 줄임 */
+.sx-page[data-e="t100a"] .pic{position:absolute;filter:drop-shadow(0 calc(var(--u) * 12) calc(var(--u) * 20) rgba(0,0,0,.55))}
+.sx-page[data-e="t100a"] .ds-head{top:calc(var(--u) * 170)}
+.sx-page[data-e="t100a"] .ds-head .ds-title{display:flex;align-items:center;gap:var(--sp-xl);font-size:calc(var(--fs-display) * 1.3)}
+.sx-page[data-e="t100a"] .ds-head .ic{font-size:.7em;color:var(--c-text)}
+.sx-page[data-e="t100a"] .goals{position:absolute;left:calc(var(--u) * 200);right:calc(var(--u) * 200);top:calc(var(--u) * 380);display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3xl)}
+.sx-page[data-e="t100a"] .goal{position:relative}
+.sx-page[data-e="t100a"] .goal > .ds-box{min-height:calc(var(--u) * 260);padding:calc(var(--u) * 70) var(--sp-2xl) var(--sp-2xl);display:grid;place-content:center;text-align:center;font-size:calc(var(--u) * 52);line-height:1.35}
+.sx-page[data-e="t100a"] .goal p{margin:0}
+.sx-page[data-e="t100a"] .ds-no .ic{font-size:calc(var(--u) * 56)}
+.sx-page[data-e="t100a"] .done{filter:grayscale(1) brightness(.7)}
+.sx-page[data-e="t100a"] .stamp{position:absolute;z-index:2;left:50%;top:calc(var(--u) * 55);width:calc(var(--u) * 150);height:calc(var(--u) * 150);margin-left:calc(var(--u) * -75)}   /* 40-10: 상자 한가운데 */
+.sx-page[data-e="t100a"] .goal .got{margin-top:var(--sp-md);text-align:center;font-size:calc(var(--u) * 40);font-weight:700;color:var(--c-accent)}
+.sx-page[data-e="t100a"] .go{position:absolute;left:50%;bottom:calc(var(--u) * 62);transform:translateX(-50%);--fill:var(--tone);color:var(--c-ink);font-size:calc(var(--u) * 54);min-width:calc(var(--u) * 900);padding:var(--sp-xl) calc(var(--u) * 100);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:var(--sp-xl)}
+.sx-page[data-e="t100a"] .go .ic{font-size:1.1em}
+/* 앞 쪽에서 올 때: 1초 둘째 상자 도장(0.3초, 46쪽 stampDrop) → 1.3초 흔들림(stampShake) · 둘째 상자 색 낮춤 → 1.5초 답 둘. 소리 없음 = 46쪽과 같음 */
+@keyframes sx4-in { from { opacity:0; } }
+.deck-stage .sx-page[data-e="t100a"] .ds-stage:not(.is-back) .g2 .stamp{animation:stampDrop .3s cubic-bezier(.55,0,.9,.45) 1s both}
+.deck-stage .sx-page[data-e="t100a"] .ds-stage:not(.is-back){animation:stampShake .28s linear 1.3s}
+.deck-stage .sx-page[data-e="t100a"] .ds-stage:not(.is-back) .g2 .done{animation:sx3-gray .5s ease 1.3s both}
+.deck-stage .sx-page[data-e="t100a"] .ds-stage:not(.is-back) .got{animation:sx4-in .4s ease 1.5s both}
+.deck-stage .sx-page.fx-hold[data-e="t100a"] *{animation-play-state:paused !important}
+/* 요청사항43 43-7: 102쪽(t100b) 세 문장 (.step-band 둘 = sx4Steps). 첫 문장 보통 글씨, 둘째 큰 글씨 · 「진실인 것은 아닙니다」 붉은 분홍, 셋째 노란 선 상자 · 「다른 가능성과 근거」 노랑 */
+.sx-page[data-e="t100b"] .sx4-says{position:absolute;left:calc(var(--u) * 80);right:calc(var(--u) * 80);top:calc(var(--u) * 80);bottom:calc(var(--u) * 80);display:grid;align-content:center;justify-items:center;gap:calc(var(--u) * 80);text-align:center}
+.sx-page[data-e="t100b"] .sx4-says p{margin:0;white-space:nowrap}
+.sx-page[data-e="t100b"] .s1{font-size:calc(var(--u) * 46);font-weight:500}
+.sx-page[data-e="t100b"] .s2{font-size:calc(var(--u) * 60);font-weight:800}
+.sx-page[data-e="t100b"] .s2 em{font-style:normal;color:var(--c-magenta)}
+.sx-page[data-e="t100b"] .s3{--tone-core:var(--c-accent);padding:var(--sp-xl) var(--sp-3xl);font-size:calc(var(--u) * 48);font-weight:700}
+.sx-page[data-e="t100b"] .s3 b{color:var(--c-accent)}
+.sx-page[data-e="t100b"] .step-band{position:relative;inset:auto;width:auto;height:auto;opacity:0;transition:opacity .5s ease}
+.sx-page[data-e="t100b"] .step-band.on{opacity:1}
+.sx-page[data-e="t100b"] .is-back .step-band{transition:none}
 /* 106쪽(t98a): 질문 · 삽화 · 답 */
 .sx-page:is([data-e="t98a"],[data-e="t98b"]) .art{position:absolute}
 .sx-page[data-e="t98a"] .ask{position:absolute;left:calc(var(--u) * 135);right:calc(var(--u) * 135);top:calc(var(--u) * 110);height:calc(var(--u) * 112);display:grid;place-items:center;font-size:var(--t-h3);text-align:center}

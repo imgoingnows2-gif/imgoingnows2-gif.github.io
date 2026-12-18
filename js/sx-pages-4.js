@@ -11,16 +11,39 @@ SX_ICON_ADD.push(
 );
 // 37-2: 76~104쪽 SX 쪽 왼쪽 위 활동 탭 (웹앱 쪽 app3:… 은 탭 없음)
 const sx4A3 = `<div class="ds-label is-left"><span><b>활동 3.</b> 확증편향 멈추기</span></div>`;
-// 도전 1 · 2 · 3 첫 쪽(ch1pre · ch2pre · ch3pre)은 한 틀: 가운데 도전 탭 · 제목과 안내 줄(37-23 현행 hxBoxCh) · 멈 · 추 · 다 세 줄
+// 도전 1 · 2 · 3 첫 쪽(ch1pre · ch2pre · ch3pre)은 한 틀: 가운데 도전 탭 · 제목과 안내 줄(37-23 현행 hxBoxCh) · 멈 · 추 · 다 세 줄 · 요청사항43 43-1: 제목 「도전 N」 노랑 (전: 초록 = 다 색)
 const sx4Ch = (n, name, scene, [m, c, d]) => `<div class="ds-stage">
   <div class="ds-frame"></div>${sx4A3}<div class="ds-label"><i></i>도전 ${n}<i></i></div>
-  <div class="ds-head"><div class="ds-title tone-green"><em>도전 ${n}</em> ${name}</div><div class="ds-sub">${scene}</div></div>
+  <div class="ds-head"><div class="ds-title tone-accent"><em>도전 ${n}</em> ${name}</div><div class="ds-sub">${scene}</div></div>
   <div class="rows">
     <div class="ds-box is-row tone-magenta"><strong>멈</strong><span>${m}</span></div>
     <div class="ds-box is-row"><strong>추</strong><span>${c}</span></div>
     <div class="ds-box is-row tone-green"><strong>다</strong><span>${d}</span></div>
   </div>
 </div>`;
+// 요청사항43 43-2 · 43-7: 차례로 나오는 칸(.step-band)을 47쪽(34)처럼 deck.js deckStepReveal 이 켬 = 화면을 누르면 바로 다음 칸.
+// 도착 first ms 뒤부터 gap ms 마다 저절로 (그사이 눌러 켰으면 그때부터 gap 을 다시 기다림). ◀로 돌아오면 다 켠 채로. ◀ = 늘 앞 쪽 (켠 칸을 거두지 않음)
+const sx4Steps = (first, gap) => (stage, done, ctx) => {
+  const page = stage.parentElement;
+  const n = stage.querySelectorAll(".step-band").length;
+  const on = () => stage.querySelectorAll(".step-band.on").length;
+  page.classList.add("steps-page");
+  page.dataset.min = n;
+  if (ctx.back) {
+    stage.querySelectorAll(".step-band").forEach((b) => b.classList.add("on"));
+    return done();
+  }
+  let seen = 0;
+  const tick = () => {
+    if (!ctx.alive()) return;
+    if (on() === seen) deckStepReveal(1); // 마지막 칸이 켜지면 deckStepReveal 이 넘김 표시를 띄움
+    seen = on();
+    if (seen < n) setTimeout(tick, gap);
+  };
+  setTimeout(tick, first);
+};
+// 101쪽(t100a) 도장 = 46쪽(t55a) 도장 그대로
+const sx4Stamp = SX.t55a.match(/<div class="stamp">[\s\S]*?<\/div>/)[0];
 // 49a 왼쪽 위 탭: 「정리. 나의 느낀 점 작성하기 ›››」
 const sx4Tab = `<div class="ds-label is-left tab"><span><svg class="ic"><use href="#i4-folder"/></svg><b>정리.</b> 나의 느낀 점 작성하기</span></div><svg class="ic chev"><use href="#i4-chev"/></svg>`;
 Object.assign(SX, {
@@ -35,16 +58,25 @@ Object.assign(SX, {
   </div>
 </div>`,
   // 76쪽 활동 3 안내: 멈·추·다를 세 도전(검색 · SNS · AI 대화)에 적용, 도전 카드 셋 강조
-  "a3pre": `<div class="ds-stage">
+  // 요청사항43 43-1: 「활동 3」 상자 · 「도전 N」 꼬리표 = 노랑 (멈 · 추 · 다 색과 겹치지 않게, 전: 초록)
+  // 요청사항43 43-2: 68쪽 먼저 가운데 묻는 문장 → 2.5초 뒤(누르면 바로) 문장이 위로 작아지며 올라가고 제목 · 카드 · 띠(.step-band)가 나옴. ◀ = 다 뜬 모습
+  "a3pre": {
+    later: true,
+    html: `<div class="ds-stage">
   <div class="ds-frame"></div>${sx4A3}
-  <div class="ds-head"><span class="ds-chip tone-green">활동 3</span><div class="ds-title is-plain"><b>멈·추·다</b> 전략을 실제 상황에 적용해 봅시다.</div></div>
+  <p class="sx4-ask">콩이 사건에서 연습한 <b class="sx4-m">멈</b>·<b class="sx4-c">추</b>·<b class="sx4-d">다</b>를,<br>우리가 매일 만나는 <b class="sx4-y">검색·SNS·AI</b>에서도 사용할 수 있을까요?</p>
+  <div class="step-band">
+  <div class="ds-head"><span class="ds-chip tone-accent">활동 3</span><div class="ds-title is-plain"><b>멈·추·다</b> 전략을 실제 상황에 적용해 봅시다.</div></div>
   <div class="cards">
-    <div class="ds-box"><span class="ds-no is-text tone-green">도전 1</span><strong>검색</strong><p>예방 접종, 맞아도 될까?</p></div>
-    <div class="ds-box"><span class="ds-no is-text tone-green">도전 2</span><strong>SNS</strong><p>제로 음료, 정말 건강에 좋을까?</p></div>
-    <div class="ds-box"><span class="ds-no is-text tone-green">도전 3</span><strong>AI 대화</strong><p>그 애는 나를 어떻게<br>생각하고 있을까?</p></div>
+    <div class="ds-box"><span class="ds-no is-text tone-accent">도전 1</span><strong>검색</strong><p>예방 접종, 맞아도 될까?</p></div>
+    <div class="ds-box"><span class="ds-no is-text tone-accent">도전 2</span><strong>SNS</strong><p>제로 음료, 정말 건강에 좋을까?</p></div>
+    <div class="ds-box"><span class="ds-no is-text tone-accent">도전 3</span><strong>AI 대화</strong><p>그 애는 나를 어떻게<br>생각하고 있을까?</p></div>
   </div>
   <div class="ds-foot"><div class="ds-strip">도전마다 멈·추·다를 차례로 해 봅니다.</div></div>
+  </div>
 </div>`,
+    run: sx4Steps(2500, 2500),
+  },
   // 77쪽 도전 1 검색: 상황 한 줄 + 멈 · 추 · 다 할 일 세 줄
   ch1pre: sx4Ch(1, "검색", "친구와 예방 접종 이야기를 하다 궁금한 것을 검색했습니다.", ["기사를 읽고, 지금 드는 내 생각을 골라 보세요.", "다른 정보를 찾을 수 있는 검색어를 써 보세요.", "새로 나온 기사까지 읽고 다시 판단해 보세요."]),
   // 86쪽 도전 2 SNS: 같은 틀
@@ -65,6 +97,32 @@ Object.assign(SX, {
   <img class="art" src="./media/sx/t98b-scene.webp?v=1" alt="CCTV 원본과 SNS · 기사 · AI 사이에서 고민하는 아이" style="left:calc(var(--u) * 36);top:calc(var(--u) * 230);width:calc(var(--u) * 1522)">
   <div class="ans ds-box"><p>하지만 우리가 일상에서 접하는 정보의 진실을 <span class="ds-hl">이렇게 쉽게 확인할 수 있을까요?</span><br>일상에는 CCTV 원본 같은 분명한 증거가 없는 일이 많습니다. <span class="ds-hl">그래서 더 조심해야 합니다.</span></p></div>
 </div>`,
+  // 요청사항43 43-6: 101쪽 진짜 미션 해결 = 39쪽(35a) 모양 + 46쪽(t55a) CLEAR 도장. 첫 상자는 처음부터 색을 낮춘 채 도장,
+  // 1초 뒤 둘째 상자에 도장(46쪽과 같은 움직임 · 소리 없음) → 색 낮춤 → 상자 아래 답. ◀ = 끝 모습. 학생 패드 = 100쪽 제출 뒤 화면 그대로 (deck.js deckHoldThrough)
+  t100a: `<div class="ds-stage">
+  <div class="ds-frame"></div>
+  <img class="pic" src="./media/sx/35a-photo.webp?v=1" alt="콩이 사진" style="left:calc(var(--u) * 70);top:calc(var(--u) * 112);width:calc(var(--u) * 240);transform:rotate(-4deg)">
+  <img class="pic" src="./media/sx/35a-file.webp?v=1" alt="사건 파일" style="right:calc(var(--u) * 60);top:calc(var(--u) * 90);width:calc(var(--u) * 280)">
+  <div class="ds-head"><div class="ds-title"><svg class="ic"><use href="#i-aim"/></svg>진짜 <em>미션</em></div></div>
+  <div class="goals">
+    <div class="goal"><div class="ds-box done"><span class="ds-no tone-accent"><svg class="ic"><use href="#i-warn"/></svg></span><p>탈출을 방해한<br><b>함정의 정체</b>를 밝히고</p></div>${sx4Stamp}<p class="got">확증편향</p></div>
+    <div class="goal g2"><div class="ds-box done"><span class="ds-no"><svg class="ic"><use href="#i-pin"/></svg></span><p>콩이의<br><b>정확한 위치</b>를 찾아</p></div>${sx4Stamp}<p class="got">동물병원</p></div>
+  </div>
+  <div class="ds-strip go"><svg class="ic"><use href="#i-send"/></svg>지아강에게 전송 완료!</div>
+</div>`,
+  // 요청사항43 43-7: 102쪽 같은 결론이라고 진실인 것은 아님. 세 문장이 위에서부터 2초 간격(누르면 바로 다음 문장). ◀ = 다 뜬 모습. 학생 패드 = 기다림
+  t100b: {
+    later: true,
+    html: `<div class="ds-stage">
+  <div class="ds-frame"></div>
+  <div class="sx4-says">
+    <p class="s1">처음에는 같은 결론을 내려야 한다고 했습니다.</p>
+    <p class="s2 step-band">하지만 같은 결론이라고 해서 <em>진실인 것은 아닙니다.</em></p>
+    <p class="s3 step-band ds-box tone-accent">중요한 것은 <b>다른 가능성과 근거</b>까지 확인했는가입니다.</p>
+  </div>
+</div>`,
+    run: sx4Steps(2000, 2000),
+  },
   // 110쪽 MISSION RESULT: 경고 해제, 결과가 달랐던 이유 = 확증편향 (해제 초록, 확증편향 보색 분홍 강조 37-27)
   // 도착 소리(cleared) · 앞 쪽이 갈라지며 들어옴(SLIDE_SPLIT_IN) · ▶ 때 지아강 메시지(SLIDE_PRE_MSG)는 deck.js 가 그대로 함
   "35": `<div class="ds-stage">

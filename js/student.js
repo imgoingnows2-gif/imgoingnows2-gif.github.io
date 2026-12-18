@@ -1033,7 +1033,7 @@ async function c3Ver(code, nick, c, r) {
   r.ver = v;
   await saveAnswer(code, nick, c.id, "ver", String(v));
 }
-const c3NoteHtml = (c) => `<p class="notice c3-note">${escapeHtml(c.ai.note)}${c.ai.noteSmall ? `<small class="c3-note-small">${escapeHtml(c.ai.noteSmall)}</small>` : ""}</p>`; // 요청사항41 41-13: 앞 두 문장은 문장마다 줄(note 의 \n), 「* AI의 답이…」는 아래 따로 작은 글 (app.css 41-13)
+const c3NoteHtml = (c, up) => `<p class="notice c3-note${up ? " c3-up" : ""}">${escapeHtml(c.ai.note).replace("반대 가능성", '<span class="c3-hl">반대 가능성</span>')}${c.ai.noteSmall ? `<small class="c3-note-small">${escapeHtml(c.ai.noteSmall)}</small>` : ""}</p>`; // 요청사항41 41-13: 앞 두 문장은 문장마다 줄(note 의 \n), 「* AI의 답이…」는 아래 따로 작은 글 (app.css 41-13)
 // 끝낸 데까지의 대화 (효과 없이)
 function c3LogHtml(c, r) {
   const a = c.ai;
@@ -1044,6 +1044,8 @@ function c3LogHtml(c, r) {
   if (r.chu) h += c3Bot(a.askLast[r.side] || a.askLast[0]);
   return h;
 }
+// 43-5: 알림이 뜨면 대화 칸이 줄어 안에서 넘어가므로(app.css 43-5) AI 마지막 말이 보이게 맨 아래로
+const c3LogEnd = () => { const lg = document.getElementById("aiLog"); if (lg) lg.scrollTop = lg.scrollHeight; };
 const c3WaitHtml = (text) => `<p class="notice c3-wait">${escapeHtml(text)}</p>`;
 function c3ScreenHtml(c, r, wait) {
   return `<div class="c3-talk">${chatShell(c3LogHtml(c, r), "", "")}${r.chu ? c3NoteHtml(c) : ""}${wait ? c3WaitHtml(wait) : ""}</div>`;
@@ -1322,8 +1324,9 @@ function c3Ask(k) {
 function c3AskEnd() {
   const { code, nick, c, r } = c3Cur;
   c3Reply(c.ai.askLast[r.side] || c.ai.askLast[0], () => {
-    app.querySelector(".c3-talk .ai-chat")?.insertAdjacentHTML("afterend", c3NoteHtml(c)); // 알림 = 앱 안내라 대화 칸 밖
+    app.querySelector(".c3-talk .ai-chat")?.insertAdjacentHTML("afterend", c3NoteHtml(c, true)); // 알림 = 앱 안내라 대화 칸 밖 · 43-5: 아래에서 올라옴
     c3EndBtn(true); // 21-24: 「대화 종료」를 누르면 chu "1" (교사 화면 「추」)
+    c3LogEnd(); // 알림 · 「대화 종료」가 자리를 차지해 줄어든 대화 칸
   });
 }
 
@@ -1366,6 +1369,7 @@ async function c3Step(code, nick, c, phase) {
   const done = { start: r.side !== null && r.talk >= 3 && (r.talkEnd || view), stop: r.pct2 !== null, real: r.real === "1", chu: r.chu, da: r.da !== null }[phase];
   const body = c3ScreenHtml(c, r, done ? C3_WAIT[phase] : "");
   const after = () => {
+    if (r.chu) c3LogEnd();
     if (r.side === null) return r.who === null ? c3WhoModal() : c3ToonModal(); // 15-7: 주인공을 먼저 고름
     if (done) return phase === "real" ? c3RealModal(true) : undefined; // 20-13: 끝까지 본 뒤에도 실제 상황 창은 그대로
     if (phase === "start") return view ? null : r.talk >= 3 ? c3EndBtn() : c3Talk(r.talk);
@@ -1597,23 +1601,17 @@ async function daChoiceStep(code, nick, c, chu, judge) {
     // 0 = 그대로(내 게시글), 1 = 반대 방향 글, 2 = 중립 글
     const postIdx = k === 2 ? 2 : k === 1 ? (mine === null ? null : 1 - mine) : mine;
     const finalPost = postIdx === null ? "" : postPlainHtml(c, postIdx, nick, k !== 0);
+    // 요청사항43 43-4: 멈에서 게시글을 올렸으면 고를 때와 같은 「내가 올린 게시글 → 바뀐 게시글」 (그대로 두기 = 「그대로 둔 게시글」). 안 올렸으면 최종 게시글 하나
     return `<div class="tag t-da">다 · 다시 판단하기</div>
 <h2>${escapeHtml(d.done)}</h2>
 <p class="da-label">내 판단: ${escapeHtml(d.mine[k] || "")}</p>
-${finalPost}
+${mine === null ? finalPost : `<div class="da-mid da-done">${daCompareHtml(c, mine, nick, k === 0 ? "그대로 둔 게시글" : "바뀐 게시글", finalPost)}</div>`}
 <p class="notice">선생님과 함께 결과를 돌아보세요.</p>`;
   }
   const ctx = `'${code}','${escapeJs(nick)}',${c.id}`;
   daPickState = { caseNo: c.id, nick, mine, pick: null };
   const buttons = d.options.map((o, i) => `<button class="choice da-choice" data-k="${i}" onclick="daPick(${i})"><b>${escapeHtml(o.label)}</b>${o.sub ? `<span>${escapeHtml(o.sub)}</span>` : ""}</button>`).join(""); // 27-29: 작은 글이 없는 선택지 = 한 줄
-  const compare =
-    mine === null
-      ? ""
-      : `<div class="da-compare">
-  <div><p class="da-label">내가 올린 게시글</p>${postPlainHtml(c, mine, nick, false)}</div>
-  <div class="da-arrow" aria-hidden="true"></div>
-  <div class="da-after"><p class="da-label">바뀐 게시글 <span id="daPreviewNote" class="da-note"></span></p><div id="daPreview"><div class="da-empty">아래 선택지를 누르면<br>바뀐 게시글이 여기에 보여요.</div></div></div>
-</div>`;
+  const compare = mine === null ? "" : daCompareHtml(c, mine, nick, `바뀐 게시글 <span id="daPreviewNote" class="da-note"></span>`, `<div id="daPreview"><div class="da-empty">아래 선택지를 누르면<br>바뀐 게시글이 여기에 보여요.</div></div>`);
   // 요청사항40 40-22: 질문 → [왼쪽 좁은 칸 자료 | 내가 올린 게시글 → 바뀐 게시글(고르기 전 흐림)] → 선택지 한 줄 → 결정 (모양은 app.css 40-22)
   return `<div class="tag t-da">다 · 다시 판단하기</div>
 <h2>${escapeHtml(d.q)}</h2>
@@ -1623,6 +1621,13 @@ ${compare}</div>
 ${PAD36_PICK}<div class="da-choices">${buttons}</div>
 <button id="daDecide" class="btn green da-decide pad36-go" disabled onclick="if (daPickState && daPickState.pick !== null) submitDaChoice(${ctx}, daPickState.pick)">이대로 결정하기</button>`;
 }
+
+// 「내가 올린 게시글 → (오른쪽 이름) 오른쪽 칸」: 고르는 동안(미리보기) · 결정 뒤(43-4) 같이 씀
+const daCompareHtml = (c, mine, nick, afterLabel, afterHtml) => `<div class="da-compare">
+  <div><p class="da-label">내가 올린 게시글</p>${postPlainHtml(c, mine, nick, false)}</div>
+  <div class="da-arrow" aria-hidden="true"></div>
+  <div class="da-after"><p class="da-label">${afterLabel}</p>${afterHtml}</div>
+</div>`;
 
 // 추에서 고른 자료를 접었다 펼 수 있는 막대로 (처음엔 접힘)
 function resourceToggles(c, answer) {
@@ -1668,7 +1673,7 @@ async function submitDaChoice(code, nick, caseNo, i) {
   await student(code, nick);
   scrollTopAll();
   // 60번 (답: 다른 안): 게시글을 고쳐 다시 올렸으면 완료 화면의 최종 게시글 본문이 한 글자씩
-  const cap = i !== 0 ? app.querySelector(".sns-plain .sns-cap") : null;
+  const cap = i !== 0 ? [...app.querySelectorAll(".sns-plain .sns-cap")].pop() : null; // 43-4: 왼쪽 「내가 올린 게시글」이 앞에 있으므로 마지막(최종 게시글)
   if (cap) {
     postClearTimers();
     typeLines(cap, cap.innerText.split("\n"));
